@@ -1,7 +1,7 @@
 "use client";
 
 import { useLang, useT } from "@/context/LanguageContext";
-import { ABOUT, HERO } from "@/data/content";
+import { ABOUT } from "@/data/content";
 import Reveal, { RevealHeading } from "./Reveal";
 
 export default function About() {
@@ -12,29 +12,9 @@ export default function About() {
   return (
     <section id="about" className="scroll-mt-16 border-t border-line py-28 md:py-44">
       <div className="mx-auto grid max-w-[88rem] gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-x-10">
-        {/* Left column: label and a small crop of the portrait */}
+        {/* Left column: section label */}
         <div className="lg:col-span-3">
           <p className="eyebrow">02 — {t(ABOUT.label)}</p>
-
-          <Reveal className="mt-8 hidden sm:block">
-            <figure className="w-44 md:w-52">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#E7DFD0]">
-                {/* Replace public/about.jpg to change this photo */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/about.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover grayscale-[0.95] contrast-[1.06] sepia-[0.12]"
-                />
-              </div>
-              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                {t(HERO.location)}
-              </figcaption>
-            </figure>
-          </Reveal>
         </div>
 
         {/* Right column: lead, body, goal and focus */}
