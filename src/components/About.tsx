@@ -19,15 +19,15 @@ export default function About() {
           <Reveal className="mt-8 hidden sm:block">
             <figure className="w-44 md:w-52">
               <div className="relative aspect-[4/5] overflow-hidden bg-[#E7DFD0]">
-                {/* Same cut-out as the hero, cropped to the face */}
+                {/* Replace public/about.jpg to change this photo */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/portrait.webp"
+                  src="/about.jpg"
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
                   decoding="async"
-                  className="absolute left-[-52%] top-[-2%] w-[205%] max-w-none grayscale-[0.95] contrast-[1.06] sepia-[0.12]"
+                  className="absolute inset-0 h-full w-full object-cover grayscale-[0.95] contrast-[1.06] sepia-[0.12]"
                 />
               </div>
               <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
