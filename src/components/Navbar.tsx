@@ -69,7 +69,7 @@ export default function Navbar() {
         <a href="#home" className="font-serif text-2xl italic leading-none tracking-tight">
           {SITE.shortName}
           <span className="text-accent">.</span>
-          <span className="sr-only"> Ã¢â‚¬â€ {SITE.name}</span>
+          <span className="sr-only"> — {SITE.name}</span>
         </a>
 
         <div className="flex items-center gap-8">
@@ -97,7 +97,7 @@ export default function Navbar() {
               download
               className="hidden rounded-full border border-ink px-4 py-1.5 text-sm transition-colors hover:bg-ink hover:text-paper md:inline-block"
             >
-              {t(RESUME_LABEL)} <span aria-hidden="true">Ã¢â€ â€œ</span>
+              {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
             </a>
           )}
 
@@ -142,7 +142,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block py-4 font-serif text-3xl"
               >
-                {t(RESUME_LABEL)} Ã¢â€ â€œ
+                {t(RESUME_LABEL)} ↓
               </a>
             </li>
           )}
