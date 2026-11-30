@@ -137,8 +137,8 @@ export const ABOUT = {
     de: { pre: "Ich lerne, indem ich ", em: "echte Probleme löse", post: ": Ich nehme einen konkreten Bedarf, zerlege ihn und baue mit Python, SQL und Git eine funktionierende Lösung." },
   },
   body: {
-    en: "My background in commerce and administration shapes how I work: structured, accurate and focused on practical results. I'm building on it with software development, with databases, APIs and clean, readable code.",
-    de: "Mein Hintergrund in Handel und Verwaltung prägt meine Arbeitsweise: strukturiert, genau und auf praktische Ergebnisse ausgerichtet. Darauf baue ich mit Softwareentwicklung auf, mit Datenbanken, APIs und sauberem, lesbarem Code.",
+    en: "With a bachelor's degree in Marketing and Commerce, I'm now focused on software development. I enjoy building practical applications, exploring databases and APIs, and writing clean, readable code. I'm working toward an Ausbildung as a Fachinformatiker für Anwendungsentwicklung in Germany.",
+    de: "Mit einem Bachelorabschluss in Marketing und Handel konzentriere ich mich nun auf die Softwareentwicklung. Ich entwickle gerne praktische Anwendungen, beschäftige mich mit Datenbanken und APIs und schreibe sauberen, gut lesbaren Code. Mein Ziel ist es, eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland zu absolvieren.",
   } as Text,
   goalLabel: { en: "Goal", de: "Ziel" } as Text,
   goal: {
