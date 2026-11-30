@@ -178,21 +178,23 @@ export default function Hero() {
             ))}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href="#projects" className="pill bg-ink text-paper hover:bg-accent">
               {t(HERO.explore)} <span aria-hidden="true">↓</span>
             </a>
+            {SITE.resumeUrl && (
+              <a href={SITE.resumeUrl} download className="link text-sm">
+                {t(RESUME_LABEL)} ↓
+              </a>
+            )}
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
               GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
             </a>
             {SITE.linkedinUrl && (
               <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
                 LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-            {SITE.resumeUrl && (
-              <a href={SITE.resumeUrl} download className="link text-sm">
-                {t(RESUME_LABEL)} ↓
               </a>
             )}
             <a href={`mailto:${SITE.email}`} className="link text-sm">
