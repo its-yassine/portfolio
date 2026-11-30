@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useT } from "@/context/LanguageContext";
-import { HERO } from "@/data/content";
+import { HERO, RESUME_LABEL } from "@/data/content";
 import { SITE } from "@/data/site";
 
 /**
@@ -188,6 +188,11 @@ export default function Hero() {
             {SITE.linkedinUrl && (
               <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
                 LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+            {SITE.resumeUrl && (
+              <a href={SITE.resumeUrl} download className="link text-sm">
+                {t(RESUME_LABEL)} ↓
               </a>
             )}
             <a href={`mailto:${SITE.email}`} className="link text-sm">
