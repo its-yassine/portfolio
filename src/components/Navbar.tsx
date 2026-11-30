@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/context/LanguageContext";
-import { NAV_LINKS } from "@/data/content";
+import { NAV_LINKS, RESUME_LABEL } from "@/data/content";
 import { SITE } from "@/data/site";
 import LanguageToggle from "./LanguageToggle";
 
@@ -69,7 +69,7 @@ export default function Navbar() {
         <a href="#home" className="font-serif text-2xl italic leading-none tracking-tight">
           {SITE.shortName}
           <span className="text-accent">.</span>
-          <span className="sr-only"> — {SITE.name}</span>
+          <span className="sr-only"> Ã¢â‚¬â€ {SITE.name}</span>
         </a>
 
         <div className="flex items-center gap-8">
@@ -90,6 +90,16 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+
+          {SITE.resumeUrl && (
+            <a
+              href={SITE.resumeUrl}
+              download
+              className="hidden rounded-full border border-ink px-4 py-1.5 text-sm transition-colors hover:bg-ink hover:text-paper md:inline-block"
+            >
+              {t(RESUME_LABEL)} <span aria-hidden="true">Ã¢â€ â€œ</span>
+            </a>
+          )}
 
           <LanguageToggle />
 
@@ -124,6 +134,18 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          {SITE.resumeUrl && (
+            <li>
+              <a
+                href={SITE.resumeUrl}
+                download
+                onClick={() => setOpen(false)}
+                className="block py-4 font-serif text-3xl"
+              >
+                {t(RESUME_LABEL)} Ã¢â€ â€œ
+              </a>
+            </li>
+          )}
         </ul>
       )}
     </header>
