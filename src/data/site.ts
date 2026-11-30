@@ -12,6 +12,10 @@ export const SITE = {
   // Your LinkedIn profile. Leave empty ("") to hide the link.
   linkedinUrl: "https://www.linkedin.com/in/yassine-elmourabit/",
 
+  // Your resume (PDF). Upload the file into the "public" folder, then put its
+  // name here, e.g. "/Yassine-El-Mourabit-Resume.pdf". Leave empty ("") to hide the buttons.
+  resumeUrl: "",
+
   title: "Yassine El Mourabit — Aspiring Software Developer (Python)",
   description:
     "Portfolio of Yassine El Mourabit: live Python web apps and courses. Looking for an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
