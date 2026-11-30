@@ -14,7 +14,7 @@ export const SITE = {
 
   // Your resume (PDF). Upload the file into the "public" folder, then put its
   // name here, e.g. "/Yassine-El-Mourabit-Resume.pdf". Leave empty ("") to hide the buttons.
-  resumeUrl: "",
+  resumeUrl: "/yassine-resume.pdf",
 
   title: "Yassine El Mourabit — Aspiring Software Developer (Python)",
   description:
