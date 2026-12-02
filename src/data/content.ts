@@ -81,13 +81,13 @@ export const PROJECTS: Project[] = [
   {
     name: "German Invoice Generator",
     summary: {
-      en: "Generates professional German invoices (Rechnungen) with automatic MwSt. calculation and a printable export.",
-      de: "Erstellt professionelle deutsche Rechnungen mit automatischer MwSt.-Berechnung und druckbarem Export.",
+      en: "A Streamlit app that builds printable German invoices (Rechnungen) from editable sender, client and line-item data. The calculation logic lives in its own Python module: it computes net, VAT and gross totals at 19%, 7% or 0% (with the § 19 UStG note), formats amounts the German way and escapes all input before generating the HTML invoice.",
+      de: "Eine Streamlit-App, die aus frei bearbeitbaren Absender-, Kunden- und Leistungsdaten druckbare deutsche Rechnungen erstellt. Die Berechnungslogik liegt in einem eigenen Python-Modul: Es ermittelt Netto-, MwSt.- und Bruttobetrag bei 19 %, 7 % oder 0 % (mit Hinweis nach § 19 UStG), formatiert Beträge nach deutscher Schreibweise und maskiert alle Eingaben, bevor die HTML-Rechnung erzeugt wird.",
     },
     points: [
       { en: "MwSt. at 19%, 7% or 0% (§ 19 UStG)", de: "MwSt. mit 19 %, 7 % oder 0 % (§ 19 UStG)" },
-      { en: "Automatic VAT calculation", de: "Automatische Steuerberechnung" },
-      { en: "Printable invoice export", de: "Druckbarer Rechnungsexport" },
+      { en: "Live preview and HTML download (print to PDF)", de: "Live-Vorschau und HTML-Download (als PDF druckbar)" },
+      { en: "Separate calculation module, German number format", de: "Eigenes Rechenmodul, deutsches Zahlenformat" },
     ],
     stack: ["Python", "Streamlit", "HTML/CSS"],
     liveUrl: "https://german-invoice-generator.streamlit.app/",
@@ -97,13 +97,13 @@ export const PROJECTS: Project[] = [
   {
     name: "Ausbildung Tracker",
     summary: {
-      en: "A full-stack web app to organize Ausbildung applications, follow interview stages and keep track of target cities in Germany.",
-      de: "Eine Full-Stack-Web-App, um Bewerbungen zu organisieren, Bewerbungsphasen zu verfolgen und Zielstädte in Deutschland im Blick zu behalten.",
+      en: "A Streamlit app for managing Ausbildung applications, backed by a SQLite database. It implements full CRUD operations with parameterized SQL queries, stores the entries in a SQLite file and calculates the status overview with SQL GROUP BY. The database layer is kept in its own module, separate from the interface.",
+      de: "Eine Streamlit-App zur Verwaltung von Ausbildungsbewerbungen mit SQLite-Datenbank. Sie setzt vollständige CRUD-Operationen mit parametrisierten SQL-Abfragen um, speichert die Einträge in einer SQLite-Datei und berechnet die Statusübersicht per SQL GROUP BY. Die Datenbankschicht liegt getrennt von der Oberfläche in einem eigenen Modul.",
     },
     points: [
-      { en: "Create and manage applications (CRUD)", de: "Bewerbungen anlegen und verwalten (CRUD)" },
-      { en: "Track application and interview stages", de: "Bewerbungs- und Gesprächsphasen verfolgen" },
-      { en: "Monitor target cities", de: "Zielstädte im Blick behalten" },
+      { en: "Create, change status and delete applications (CRUD)", de: "Bewerbungen anlegen, Status ändern und löschen (CRUD)" },
+      { en: "Status overview with SQL GROUP BY", de: "Statusübersicht per SQL GROUP BY" },
+      { en: "Filter by city, data stored in SQLite", de: "Nach Stadt filtern, Daten in SQLite gespeichert" },
     ],
     stack: ["Python", "Streamlit", "SQLite"],
     liveUrl: "https://ausbildung-tracker.streamlit.app/",
@@ -113,13 +113,13 @@ export const PROJECTS: Project[] = [
   {
     name: "GitHub Repository Explorer",
     summary: {
-      en: "An interactive dashboard that uses the GitHub REST API to explore public profiles, languages and repository metrics.",
-      de: "Ein interaktives Dashboard, das die GitHub-REST-API nutzt, um öffentliche Profile, Sprachen und Repository-Kennzahlen zu erkunden.",
+      en: "A Streamlit dashboard that loads public GitHub profiles and repositories from the GitHub REST API and processes the JSON responses with Requests and Pandas. It handles errors such as unknown users, rate limits and connection problems, and lets users filter by language and stars, sort the results and view a language chart. The API calls are kept in a separate module.",
+      de: "Ein Streamlit-Dashboard, das öffentliche GitHub-Profile und Repositories über die GitHub-REST-API lädt und die JSON-Antworten mit Requests und Pandas verarbeitet. Es behandelt Fehler wie unbekannte Nutzer, Rate-Limits und Verbindungsprobleme und erlaubt Filter nach Sprache und Sternen, Sortierung sowie ein Sprachdiagramm. Die API-Aufrufe liegen in einem eigenen Modul.",
     },
     points: [
-      { en: "Search GitHub users", de: "GitHub-Nutzer suchen" },
-      { en: "Filter by language, sort repositories", de: "Nach Sprache filtern, Repositories sortieren" },
-      { en: "Repository statistics", de: "Repository-Statistiken" },
+      { en: "Search public GitHub users", de: "Öffentliche GitHub-Nutzer suchen" },
+      { en: "Filter by language and stars, sort results", de: "Nach Sprache und Sternen filtern, Ergebnisse sortieren" },
+      { en: "Error handling for 404, rate limit and network issues", de: "Fehlerbehandlung für 404, Rate-Limit und Netzwerkprobleme" },
     ],
     stack: ["Python", "Streamlit", "REST API", "Requests", "Pandas"],
     liveUrl: "https://repository-explorer.streamlit.app/",
