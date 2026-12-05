@@ -11,7 +11,7 @@ Goal: present my Python projects and skills to recruiters while I apply for an A
 - Tailwind CSS 3
 - Inter and JetBrains Mono, self-hosted via `@fontsource-variable` (no external requests)
 
-No API keys, no environment variables required.
+
 
 ## What's inside
 
@@ -27,7 +27,7 @@ No API keys, no environment variables required.
 yassine-portfolio/
 ├── public/
 │   ├── portrait.webp          cut-out portrait used in the hero
-│   └── projects/              OPTIONAL: real screenshots of your apps
+│   └── projects/             
 ├── src/
 │   ├── app/                   layout, page, styles, favicon, share image, robots, sitemap
 │   ├── components/            Navbar, Hero, Projects, BrowserMockup, About, Skills,
