@@ -196,6 +196,11 @@ export const COURSES: Course[] = [
     institution: "Google · Coursera",
     url: "https://coursera.org/share/49795d32d41660ba3263715a314ecb3c",
   },
+   {
+    title: "SQL for Data Science",
+    institution: "University of California, Davis · Coursera",
+    url: "https://coursera.org/share/8ef6ca08dd8feb3dd29fab96c2f1870a",
+  },
 ];
 
 export const RESUME_LABEL = { en: "Resume", de: "Lebenslauf" } as Text;
