@@ -2,7 +2,8 @@
 
 import { useLang, useT } from "@/context/LanguageContext";
 import { ABOUT } from "@/data/content";
-import Reveal, { RevealHeading } from "./Reveal";
+import Reveal from "./Reveal";
+import ScrollText from "./ScrollText";
 
 export default function About() {
   const t = useT();
@@ -10,47 +11,49 @@ export default function About() {
   const lead = ABOUT.lead[lang];
 
   return (
-    <section id="about" className="scroll-mt-16 border-t border-line py-28 md:py-44">
-      <div className="mx-auto grid max-w-[88rem] gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-x-10">
-        {/* Left column: section label */}
-        <div className="lg:col-span-3">
-          <p className="eyebrow">02 — {t(ABOUT.label)}</p>
-        </div>
+    <section id="about" className="scroll-mt-16 py-28 md:py-44">
+      <div className="mx-auto max-w-[88rem] px-6 md:px-10">
+        <p className="eyebrow">02 — {t(ABOUT.label)}</p>
 
-        {/* Right column: lead, body, goal and focus */}
-        <div className="lg:col-span-9">
-          <h2 className="font-serif text-[clamp(1.9rem,3.6vw,3.5rem)] leading-[1.12] tracking-[-0.01em]">
-            <RevealHeading>
-              {lead.pre}
-              <em className="text-accent">{lead.em}</em>
-              {lead.post}
-            </RevealHeading>
-          </h2>
+        {/* The statement fills in while you scroll */}
+        <ScrollText
+          className="mt-10 max-w-6xl font-serif text-[clamp(2.1rem,5.2vw,5.4rem)] leading-[1.05] tracking-[-0.015em]"
+          parts={[
+            { text: lead.pre },
+            { text: lead.em, em: true },
+            { text: lead.post },
+          ]}
+        />
 
-          <Reveal>
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-ink/80 md:text-lg">
-              {t(ABOUT.body)}
-            </p>
+        <div className="mt-20 grid gap-14 border-t border-line pt-10 md:mt-28 lg:grid-cols-12 lg:gap-x-10">
+          <Reveal className="lg:col-span-5">
+            <p className="text-base leading-relaxed text-ink/80 md:text-lg">{t(ABOUT.body)}</p>
 
-            <div className="mt-16 grid gap-12 border-t border-line pt-10 md:grid-cols-2 md:gap-14">
-              <div>
-                <p className="eyebrow">{t(ABOUT.goalLabel)}</p>
-                <p className="mt-5 font-serif text-[clamp(1.6rem,2.4vw,2.4rem)] leading-[1.15]">
-                  {t(ABOUT.goal)}
-                </p>
-              </div>
-              <div>
-                <p className="eyebrow">{t(ABOUT.focusLabel)}</p>
-                <ul className="mt-5 text-sm md:text-base">
-                  {ABOUT.focus.map((f, i) => (
-                    <li key={i} className="flex items-baseline gap-4 border-b border-line py-2.5 first:pt-0">
-                      <span className="font-mono text-[11px] text-muted">{String(i + 1).padStart(2, "0")}</span>
-                      {t(f)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="mt-12">
+              <p className="eyebrow">{t(ABOUT.goalLabel)}</p>
+              <p className="mt-3 font-serif text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.12]">
+                {t(ABOUT.goal)}
+              </p>
             </div>
+          </Reveal>
+
+          <Reveal className="lg:col-span-6 lg:col-start-7" delay={120}>
+            <p className="eyebrow">{t(ABOUT.focusLabel)}</p>
+            <ol className="mt-5">
+              {ABOUT.focus.map((f, i) => (
+                <li
+                  key={i}
+                  className="group flex items-baseline gap-5 border-b border-line py-4 first:border-t transition-[padding] duration-300 hover:pl-3"
+                >
+                  <span className="font-mono text-[11px] text-muted">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-base transition-colors group-hover:text-accent md:text-lg">
+                    {t(f)}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </Reveal>
         </div>
       </div>

@@ -8,7 +8,7 @@ const OPTIONS: { value: Lang; label: string; full: string }[] = [
 ];
 
 /** Small EN / DE switch for the navbar. */
-export default function LanguageToggle() {
+export default function LanguageToggle({ dark = false }: { dark?: boolean }) {
   const { lang, setLang } = useLang();
 
   return (
@@ -16,7 +16,7 @@ export default function LanguageToggle() {
       {OPTIONS.map((o, i) => (
         <span key={o.value} className="flex items-center gap-1">
           {i > 0 && (
-            <span aria-hidden="true" className="text-line">
+            <span aria-hidden="true" className={dark ? "text-nightline" : "text-line"}>
               /
             </span>
           )}
@@ -27,7 +27,11 @@ export default function LanguageToggle() {
             aria-label={o.full}
             onClick={() => setLang(o.value)}
             className={`px-1 py-1 tracking-wider transition-colors ${
-              lang === o.value ? "text-ink underline underline-offset-4" : "text-muted hover:text-ink"
+              lang === o.value
+                ? `${dark ? "text-paper" : "text-ink"} underline underline-offset-4`
+                : dark
+                  ? "text-sand hover:text-paper"
+                  : "text-muted hover:text-ink"
             }`}
           >
             {o.label}

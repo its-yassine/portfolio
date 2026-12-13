@@ -9,65 +9,68 @@ export default function Courses() {
 
   return (
     <section id="courses" className="scroll-mt-16 border-t border-line py-28 md:py-44">
-      <div className="mx-auto grid max-w-[88rem] gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-x-10">
-        <p className="eyebrow lg:col-span-3">04 — {t(COURSES_UI.label)}</p>
+      <div className="mx-auto max-w-[88rem] px-6 md:px-10">
+        <p className="eyebrow">04 — {t(COURSES_UI.label)}</p>
 
-        <div className="lg:col-span-9">
-          <ol className="grid gap-x-10 gap-y-12 md:grid-cols-2">
-            {COURSES.map((c, i) => (
-              <Reveal key={c.title} delay={i * 90}>
-                <CourseItem course={c} number={String(i + 1).padStart(2, "0")} />
-              </Reveal>
-            ))}
-          </ol>
-          <p className="mt-14 text-sm text-muted">{t(COURSES_UI.note)}</p>
-        </div>
+        <ol className="mt-12 border-t border-ink md:mt-16">
+          {COURSES.map((c, i) => (
+            <Reveal key={c.title} delay={i * 80}>
+              <CourseRow course={c} number={String(i + 1).padStart(2, "0")} />
+            </Reveal>
+          ))}
+        </ol>
+
+        <p className="mt-10 text-sm text-muted">{t(COURSES_UI.note)}</p>
       </div>
     </section>
   );
 }
 
-/** One course. Date, link and certificate image only show when set in content.ts. */
-function CourseItem({ course, number }: { course: Course; number: string }) {
+/** One course as a row. Date, link and certificate image only show when set in content.ts. */
+function CourseRow({ course, number }: { course: Course; number: string }) {
   const t = useT();
 
   return (
-    <li className="group flex h-full flex-col border-t border-ink pt-5">
-      <div className="flex items-center justify-between font-mono text-xs text-muted">
-        <span>{number}</span>
-        <span className="uppercase tracking-[0.14em]">{t(COURSES_UI.certificate)}</span>
-      </div>
+    <li className="group border-b border-line">
+      <div className="grid items-baseline gap-x-8 gap-y-3 py-7 transition-[padding] duration-300 md:grid-cols-[4rem_1fr_16rem_9rem] md:py-9 md:hover:pl-3">
+        <span className="font-mono text-xs text-muted">{number}</span>
 
-      <h3 className="mt-8 font-serif text-[clamp(1.9rem,2.8vw,2.75rem)] leading-[1.05] tracking-[-0.01em] transition-[font-style] group-hover:italic">
-        {course.title}
-      </h3>
-      <p className="mt-3 text-sm text-muted">{course.institution}</p>
+        <h3 className="font-serif text-[clamp(1.8rem,3.2vw,3.2rem)] leading-[1.05] tracking-[-0.01em] transition-[font-style,color] group-hover:italic group-hover:text-accent">
+          {course.title}
+        </h3>
 
-      <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-10 text-sm">
-        {course.date && <span className="font-mono text-xs text-muted">{course.date}</span>}
-        {course.url && (
-          <a href={course.url} target="_blank" rel="noopener noreferrer" className="link">
-            {t(COURSES_UI.verify)}{" "}
-            <span
-              aria-hidden="true"
-              className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        <p className="text-sm text-muted">
+          {course.institution}
+          {course.date && <span className="block font-mono text-xs">{course.date}</span>}
+        </p>
+
+        <div className="md:text-right">
+          {course.url && (
+            <a
+              href={course.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link inline-flex items-center gap-1.5 text-sm"
             >
-              ↗
-            </span>
-            <span className="sr-only"> {course.title} (opens in a new tab)</span>
-          </a>
-        )}
+              {t(COURSES_UI.verify)}
+              <span aria-hidden="true" className="nudge">
+                ↗
+              </span>
+              <span className="sr-only"> {course.title} (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
 
       {course.image && (
-        <details className="mt-6">
+        <details className="pb-7 md:pl-[6rem]">
           <summary className="cursor-pointer text-sm text-accent">{t(COURSES_UI.show)}</summary>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={course.image}
             alt={course.title}
             loading="lazy"
-            className="mt-4 w-full rounded border border-line"
+            className="mt-4 w-full max-w-xl rounded border border-line"
           />
         </details>
       )}

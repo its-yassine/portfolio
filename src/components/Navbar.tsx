@@ -11,11 +11,18 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
+  const [dark, setDark] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
+      // Is the bar currently over a dark section?
+      const over = Array.from(document.querySelectorAll<HTMLElement>("[data-dark]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 32 && r.bottom >= 32;
+      });
+      setDark(over);
       // Thin reading-progress line under the bar
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (bar.current && max > 0) {
@@ -59,8 +66,20 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        open ? "bg-paper" : scrolled ? "bg-paper/85 backdrop-blur-md" : ""
-      } ${scrolled && !open ? "border-b border-line/70" : "border-b border-transparent"}`}
+        open
+          ? "bg-paper text-ink"
+          : dark
+            ? "bg-ink/80 text-paper backdrop-blur-md"
+            : scrolled
+              ? "bg-paper/85 backdrop-blur-md"
+              : ""
+      } ${
+        scrolled && !open
+          ? dark
+            ? "border-b border-nightline"
+            : "border-b border-line/70"
+          : "border-b border-transparent"
+      }`}
     >
       <nav
         aria-label="Main"
@@ -79,10 +98,10 @@ export default function Navbar() {
                 <a
                   href={`#${link.id}`}
                   aria-current={active === link.id ? "true" : undefined}
-                  className={`relative py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300 hover:text-ink ${
+                  className={`relative py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left ${dark && !open ? "after:bg-paper hover:text-paper" : "after:bg-ink hover:text-ink"} after:transition-transform after:duration-300 ${
                     active === link.id
-                      ? "text-ink after:scale-x-100"
-                      : "text-muted after:scale-x-0 hover:after:scale-x-100"
+                      ? `${dark && !open ? "text-paper" : "text-ink"} after:scale-x-100`
+                      : `${dark && !open ? "text-sand" : "text-muted"} after:scale-x-0 hover:after:scale-x-100`
                   }`}
                 >
                   {t(link.label)}
@@ -95,13 +114,17 @@ export default function Navbar() {
             <a
               href={SITE.resumeUrl}
               download
-              className="hidden rounded-full border border-ink px-4 py-1.5 text-sm transition-colors hover:bg-ink hover:text-paper md:inline-block"
+              className={`hidden rounded-full border px-4 py-1.5 text-sm transition-colors md:inline-block ${
+                dark && !open
+                  ? "border-paper hover:bg-paper hover:text-ink"
+                  : "border-ink hover:bg-ink hover:text-paper"
+              }`}
             >
               {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
             </a>
           )}
 
-          <LanguageToggle />
+          <LanguageToggle dark={dark && !open} />
 
           <button
             type="button"

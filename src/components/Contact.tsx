@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { useT } from "@/context/LanguageContext";
-import { CONTACT } from "@/data/content";
+import { CONTACT, RESUME_LABEL } from "@/data/content";
 import { SITE } from "@/data/site";
+import LiveClock from "./LiveClock";
+import Magnetic from "./Magnetic";
 import Reveal, { RevealHeading } from "./Reveal";
 
 export default function Contact() {
@@ -27,33 +29,34 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-line py-28 md:py-44">
-      <div className="mx-auto grid max-w-[88rem] gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-x-10">
-        <p className="eyebrow lg:col-span-3">05 — {t(CONTACT.label)}</p>
+    <section id="contact" data-dark="" className="scroll-mt-16 bg-ink py-28 text-paper md:py-44">
+      <div className="mx-auto max-w-[88rem] px-6 md:px-10">
+        <p className="eyebrow !text-sand">05 — {t(CONTACT.label)}</p>
 
-        <Reveal className="lg:col-span-9">
-          <h2 className="font-serif text-[clamp(3rem,6.4vw,6.25rem)] leading-[0.97] tracking-[-0.02em]">
-            <RevealHeading>
-              {t(CONTACT.title.pre)}
-              <em>{t(CONTACT.title.em)}</em>
-            </RevealHeading>
-          </h2>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-ink/80 md:text-lg">
+        <h2 className="mt-8 max-w-5xl font-serif text-[clamp(3.2rem,8.4vw,8.6rem)] leading-[0.93] tracking-[-0.02em]">
+          <RevealHeading>
+            {t(CONTACT.title.pre)}
+            <em className="text-glow">{t(CONTACT.title.em)}</em>
+          </RevealHeading>
+        </h2>
+
+        <Reveal>
+          <p className="mt-8 max-w-lg text-base leading-relaxed text-paper/80 md:text-lg">
             {t(CONTACT.message)}
           </p>
 
           {/* Email: big, with a copy button */}
-          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-nightline pt-10">
             <a
               href={`mailto:${SITE.email}`}
-              className="link break-all font-serif text-[clamp(1.8rem,4vw,3.75rem)] leading-tight"
+              className="break-all font-serif text-[clamp(1.7rem,4.4vw,4.4rem)] leading-tight underline decoration-nightline decoration-1 underline-offset-[10px] transition-colors hover:text-glow hover:decoration-glow"
             >
               {SITE.email}
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="rounded-full border border-line px-4 py-1.5 text-sm transition-colors hover:border-ink"
+              className="rounded-full border border-nightline px-4 py-1.5 text-sm transition-colors hover:border-paper"
             >
               {copied ? t(CONTACT.copied) : t(CONTACT.copy)}
             </button>
@@ -62,25 +65,46 @@ export default function Contact() {
             </span>
           </div>
 
-          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+          <ul className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
+            {SITE.resumeUrl && (
+              <li>
+                <Magnetic>
+                  <a href={SITE.resumeUrl} download className="pill bg-paper text-ink hover:bg-glow">
+                    {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
+                  </a>
+                </Magnetic>
+              </li>
+            )}
             <li>
-              <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className="link">
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-glow hover:decoration-glow"
+              >
                 GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
             <li>
               {SITE.linkedinUrl ? (
-                <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="link">
+                <a
+                  href={SITE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-glow hover:decoration-glow"
+                >
                   LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
                 // Placeholder until linkedinUrl is set in src/data/site.ts
-                <span className="rounded border border-dashed border-muted/50 px-2 py-0.5 text-muted">
+                <span className="rounded border border-dashed border-sand/50 px-2 py-0.5 text-sand">
                   LinkedIn: {t(CONTACT.linkedinMissing)}
                 </span>
               )}
             </li>
           </ul>
+
+          <LiveClock className="mt-16 text-sand" />
         </Reveal>
       </div>
     </section>

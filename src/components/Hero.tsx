@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useT } from "@/context/LanguageContext";
 import { HERO, RESUME_LABEL } from "@/data/content";
 import { SITE } from "@/data/site";
+import Magnetic from "./Magnetic";
 
 /**
  * First screen. Layers, back to front: a flat paper-toned disc, the huge name,
@@ -179,9 +180,11 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="#projects" className="pill bg-ink text-paper hover:bg-accent">
-              {t(HERO.explore)} <span aria-hidden="true">↓</span>
-            </a>
+            <Magnetic>
+              <a href="#projects" className="pill bg-ink text-paper hover:bg-accent">
+                {t(HERO.explore)} <span aria-hidden="true">↓</span>
+              </a>
+            </Magnetic>
             {SITE.resumeUrl && (
               <a href={SITE.resumeUrl} download className="link text-sm">
                 {t(RESUME_LABEL)} ↓
