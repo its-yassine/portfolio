@@ -145,6 +145,25 @@
   transform: none;
 }
 
+/* Statement text that fills in word by word while scrolling */
+.fill-text.armed .fw {
+  opacity: 0.2;
+  transition: opacity 0.35s ease-out;
+}
+.fill-text.armed .fw.on {
+  opacity: 1;
+}
+
+/* Arrow that slides on hover (rows and links) */
+.nudge {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.group:hover .nudge,
+.group:focus-visible .nudge {
+  transform: translate(3px, -3px);
+}
+
 /* Project preview animations */
 @keyframes grow {
   from {
@@ -182,6 +201,9 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .fill-text.armed .fw {
+    opacity: 1;
   }
   .pulse-dot,
   .grow,

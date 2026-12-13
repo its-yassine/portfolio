@@ -17,17 +17,17 @@ export default function Skills() {
             {SKILLS.groups.map((g, i) => (
               <div
                 key={i}
-                className="grid gap-2 border-b border-line py-5 first:border-t sm:grid-cols-[11rem_1fr] sm:items-baseline"
+                className="grid gap-2 border-b border-line py-6 first:border-t sm:grid-cols-[11rem_1fr] sm:items-baseline md:py-8"
               >
                 <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                   {t(g.title)}
                 </dt>
-                <dd className="flex flex-wrap gap-x-5 gap-y-1 font-serif text-[clamp(1.9rem,3vw,3rem)] leading-tight">
+                <dd className="flex flex-wrap gap-x-6 gap-y-1 font-serif text-[clamp(2.2rem,4.2vw,4.4rem)] leading-[1.02] tracking-[-0.01em]">
                   {g.items.map((item, k) => (
-                    <span key={item} className="transition-colors hover:italic hover:text-accent">
+                    <span key={item} className="transition-colors duration-300 hover:italic hover:text-accent">
                       {item}
                       {k < g.items.length - 1 && (
-                        <span aria-hidden="true" className="ml-5 text-line">
+                        <span aria-hidden="true" className="ml-6 text-line">
                           /
                         </span>
                       )}

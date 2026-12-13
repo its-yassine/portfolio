@@ -236,6 +236,10 @@ export const CONTACT = {
   } as Text,
 };
 
+export const CLOCK = {
+  label: { en: "Local time", de: "Ortszeit" } as Text,
+};
+
 export const FOOTER = {
   tagline: { en: "Built with curiosity and Python.", de: "Mit Neugier und Python gebaut." } as Text,
   top: { en: "Back to top", de: "Nach oben" } as Text,

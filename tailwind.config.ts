@@ -11,6 +11,10 @@ const config: Config = {
         muted: "#6A645B", // secondary text
         line: "#D8D2C6", // hairlines
         accent: "#1F4A3F", // deep green, used sparingly
+        night: "#1B1814", // raised surface on dark sections
+        nightline: "#322D26", // hairlines on dark sections
+        sand: "#A8A093", // secondary text on dark sections
+        glow: "#8FC4B3", // accent green, lightened for dark backgrounds
       },
       fontFamily: {
         serif: ['"Instrument Serif"', "Georgia", "serif"],

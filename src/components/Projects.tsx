@@ -5,33 +5,14 @@ import { useT } from "@/context/LanguageContext";
 import { PROJECTS, PROJECTS_UI, type Project } from "@/data/content";
 import { SITE } from "@/data/site";
 import BrowserMockup from "./BrowserMockup";
+import Magnetic from "./Magnetic";
 import Reveal, { RevealHeading } from "./Reveal";
 
 /*
- * Each project gets its own composition:
- *  0  large preview on the left, narrow text on the right
- *  1  text on the left, preview running off the right edge of the screen
- *  2  very wide preview, text panel overlapping its lower right corner
+ * Dark section. On large screens each project is a panel that sticks near the
+ * top while the next one slides over it, so the three apps read as a stack of
+ * cards. On smaller screens the panels simply follow each other.
  */
-const BLEED = "lg:-mr-[calc(max(0px,(100vw_-_88rem)/2)_+_2.5rem)]";
-const LAYOUTS = [
-  {
-    preview: "lg:col-span-8",
-    text: "lg:col-span-4",
-    panel: "",
-  },
-  {
-    preview: `lg:col-span-8 lg:col-start-5 lg:row-start-1 ${BLEED}`,
-    text: "lg:col-span-4 lg:col-start-1 lg:row-start-1",
-    panel: "",
-  },
-  {
-    preview: "lg:col-span-10",
-    text: "lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:-mt-24",
-    panel: "lg:border lg:border-line lg:bg-paper lg:p-9",
-  },
-];
-
 export default function Projects() {
   const t = useT();
   const sectionRef = useRef<HTMLElement>(null);
@@ -95,34 +76,40 @@ export default function Projects() {
     <section
       ref={sectionRef}
       id="projects"
-      className="scroll-mt-16 overflow-x-clip border-t border-line py-28 md:py-44"
+      data-dark=""
+      className="scroll-mt-16 bg-ink py-28 text-paper md:py-40"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
         <Reveal>
-          <p className="eyebrow">01 — {t(PROJECTS_UI.label)}</p>
+          <p className="eyebrow !text-sand">01 — {t(PROJECTS_UI.label)}</p>
         </Reveal>
-        <h2 className="mt-6 max-w-4xl font-serif text-[clamp(3rem,7.4vw,7rem)] leading-[0.95] tracking-[-0.02em]">
+        <h2 className="mt-6 max-w-5xl font-serif text-[clamp(3rem,8vw,8rem)] leading-[0.93] tracking-[-0.02em]">
           <RevealHeading>
             {t(PROJECTS_UI.title.pre)}
-            <em>{t(PROJECTS_UI.title.em)}</em>
+            <em className="text-glow">{t(PROJECTS_UI.title.em)}</em>
           </RevealHeading>
         </h2>
 
-        <div className="mt-20 space-y-28 md:mt-32 md:space-y-48">
+        <div className="mt-16 md:mt-24">
           {PROJECTS.map((p, i) => (
-            <ProjectRow
+            <ProjectPanel
               key={p.name}
               project={p}
               index={i}
-              layout={LAYOUTS[i % LAYOUTS.length]}
+              total={PROJECTS.length}
               cursorText={t(PROJECTS_UI.cursor)}
             />
           ))}
         </div>
 
-        <p className="mt-28 border-t border-line pt-6 text-sm text-muted">
+        <p className="mt-20 border-t border-nightline pt-6 text-sm text-sand">
           {t(PROJECTS_UI.cliPre)}
-          <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className="link text-ink">
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-paper hover:decoration-paper"
+          >
             {t(PROJECTS_UI.cliLink)}
           </a>
         </p>
@@ -132,34 +119,43 @@ export default function Projects() {
       <div
         ref={labelRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[110] rounded-full bg-ink px-3.5 py-1.5 text-xs text-paper opacity-0 transition-opacity duration-200"
+        className="pointer-events-none fixed left-0 top-0 z-[110] rounded-full bg-paper px-3.5 py-1.5 text-xs text-ink opacity-0 transition-opacity duration-200"
       />
     </section>
   );
 }
 
-function ProjectRow({
+function ProjectPanel({
   project,
   index,
-  layout,
+  total,
   cursorText,
 }: {
   project: Project;
   index: number;
-  layout: (typeof LAYOUTS)[number];
+  total: number;
   cursorText: string;
 }) {
   const t = useT();
   const host = new URL(project.liveUrl).host;
   const newTab = t(PROJECTS_UI.newTab);
-  const [active, setActive] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [inView, setInView] = useState(false);
+  const articleRef = useRef<HTMLElement>(null);
   const previewRef = useRef<HTMLAnchorElement>(null);
   const canTilt = useRef(false);
+  const flip = index % 2 === 1;
 
   useEffect(() => {
     canTilt.current =
       window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const el = articleRef.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.55 });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   // Slight 3D tilt that follows the pointer
@@ -177,18 +173,23 @@ function ProjectRow({
     previewRef.current?.style.setProperty("--rx", "0deg");
   };
 
+  const nameHead = project.name.slice(0, project.name.lastIndexOf(" ") + 1);
+  const nameTail = project.name.slice(project.name.lastIndexOf(" ") + 1);
+
   return (
-    <Reveal>
-      <article
-        className="group grid items-start gap-8 md:gap-14 lg:grid-cols-12"
-        onPointerEnter={(e) => e.pointerType === "mouse" && setActive(true)}
-        onPointerLeave={() => {
-          setActive(false);
-          resetTilt();
-        }}
-        onFocus={() => setActive(true)}
-        onBlur={() => setActive(false)}
-      >
+    <article
+      ref={articleRef}
+      className="group relative mb-8 border border-nightline bg-night p-6 sm:p-8 md:mb-12 lg:sticky lg:p-10"
+      style={{ top: `calc(5.5rem + ${index * 1.1}rem)` }}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+      onPointerLeave={() => {
+        setHover(false);
+        resetTilt();
+      }}
+      onFocus={() => setHover(true)}
+      onBlur={() => setHover(false)}
+    >
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Preview: also a link to the live app for mouse users */}
         <a
           ref={previewRef}
@@ -199,7 +200,7 @@ function ProjectRow({
           aria-hidden="true"
           data-cursor={cursorText}
           onPointerMove={onMove}
-          className={`block lg:row-start-1 ${layout.preview}`}
+          className={`block min-w-0 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
           style={{
             transform: "perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
             transition: "transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1)",
@@ -209,35 +210,37 @@ function ProjectRow({
             kind={project.mockup}
             host={host}
             screenshot={project.screenshot}
-            active={active}
+            active={hover || inView}
           />
         </a>
 
         {/* Text */}
-        <div className={`relative z-10 self-center ${layout.text} ${layout.panel}`}>
-          <div className="flex items-center gap-4 font-mono text-xs text-muted">
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <span aria-hidden="true" className="h-px w-10 bg-line transition-all duration-500 group-hover:w-16 group-hover:bg-accent" />
+        <div className={`min-w-0 lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+          <div className="flex items-center gap-4 font-mono text-xs text-sand">
+            <span>
+              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-px w-10 bg-nightline transition-all duration-500 group-hover:w-16 group-hover:bg-glow"
+            />
             <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-glow" />
               {t(PROJECTS_UI.live)}
             </span>
           </div>
 
-          <h3 className="mt-5 font-serif text-[clamp(2.4rem,4.2vw,4.25rem)] leading-[1] tracking-[-0.015em]">
+          <h3 className="mt-5 font-serif text-[clamp(2.4rem,4vw,4rem)] leading-[1] tracking-[-0.015em]">
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block transition-[font-style] group-hover:italic"
             >
-              {project.name.slice(0, project.name.lastIndexOf(" ") + 1)}
+              {nameHead}
               <span className="whitespace-nowrap">
-                {project.name.slice(project.name.lastIndexOf(" ") + 1)}
-                <span
-                  aria-hidden="true"
-                  className="ml-2 inline-block text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                >
+                {nameTail}
+                <span aria-hidden="true" className="nudge ml-2 text-glow">
                   ↗
                 </span>
               </span>
@@ -245,36 +248,43 @@ function ProjectRow({
             </a>
           </h3>
 
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-ink/80 md:text-base">
+          <p className="mt-5 text-[15px] leading-relaxed text-paper/85 md:text-base">
             {t(project.summary)}
           </p>
 
-          <ul className="mt-6 space-y-2 text-sm text-muted">
+          <ul className="mt-5 space-y-2 text-sm text-sand">
             {project.points.map((pt, i) => (
               <li key={i} className="flex gap-3">
-                <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-muted/60" />
+                <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-sand/60" />
                 {t(pt)}
               </li>
             ))}
           </ul>
 
-          <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-sand">
             {project.stack.join(" / ")}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Magnetic>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pill bg-paper text-ink hover:bg-glow"
+              >
+                {t(PROJECTS_UI.launch)} <span aria-hidden="true">↗</span>
+                <span className="sr-only">
+                  : {project.name} {newTab}
+                </span>
+              </a>
+            </Magnetic>
             <a
-              href={project.liveUrl}
+              href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="pill bg-ink text-paper hover:bg-accent"
+              className="text-sm underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-glow hover:decoration-glow"
             >
-              {t(PROJECTS_UI.launch)} <span aria-hidden="true">↗</span>
-              <span className="sr-only">
-                : {project.name} {newTab}
-              </span>
-            </a>
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="link text-sm">
               {t(PROJECTS_UI.source)} ↗
               <span className="sr-only">
                 : {project.name} {newTab}
@@ -282,7 +292,7 @@ function ProjectRow({
             </a>
           </div>
         </div>
-      </article>
-    </Reveal>
+      </div>
+    </article>
   );
 }
