@@ -25,8 +25,8 @@ export const HERO = {
     de: "Casablanca → Deutschland",
   } as Text,
   intro: {
-    en: "Python developer focused on practical web apps, SQL and REST APIs. I turn real problems into working projects — and I am ready for an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
-    de: "Python-Entwickler mit Fokus auf praktische Web-Apps, SQL und REST-APIs. Ich setze konkrete Probleme in funktionierende Projekte um – und bin bereit für eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
+     en: "I build small, practical web apps with Python and learn by shipping them. Next step: an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
+    de: "Ich baue kleine, praktische Web-Apps mit Python und lerne, indem ich sie veröffentliche. Nächster Schritt: eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
   } as Text,
   focusLabel: { en: "Focus", de: "Fokus" } as Text,
   focus: ["Python", "SQL", "Streamlit", "REST APIs"],
