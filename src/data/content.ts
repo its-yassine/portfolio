@@ -25,8 +25,8 @@ export const HERO = {
     de: "Casablanca → Deutschland",
   } as Text,
   intro: {
-    en: "I build small, practical web apps with Python and learn by shipping them. Next step: an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
-    de: "Ich baue kleine, praktische Web-Apps mit Python und lerne, indem ich sie veröffentliche. Nächster Schritt: eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
+    en: "Python developer focused on practical web apps, SQL and REST APIs. I turn real problems into working projects — and I am ready for an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
+    de: "Python-Entwickler mit Fokus auf praktische Web-Apps, SQL und REST-APIs. Ich setze konkrete Probleme in funktionierende Projekte um – und bin bereit für eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
   } as Text,
   focusLabel: { en: "Focus", de: "Fokus" } as Text,
   focus: ["Python", "SQL", "Streamlit", "REST APIs"],
@@ -81,13 +81,13 @@ export const PROJECTS: Project[] = [
   {
     name: "German Invoice Generator",
     summary: {
-      en: "A Streamlit app that builds printable German invoices (Rechnungen) from editable sender, client and line-item data. The calculation logic lives in its own Python module: it computes net, VAT and gross totals at 19%, 7% or 0% (with the § 19 UStG note), formats amounts the German way and escapes all input before generating the HTML invoice.",
-      de: "Eine Streamlit-App, die aus frei bearbeitbaren Absender-, Kunden- und Leistungsdaten druckbare deutsche Rechnungen erstellt. Die Berechnungslogik liegt in einem eigenen Python-Modul: Es ermittelt Netto-, MwSt.- und Bruttobetrag bei 19 %, 7 % oder 0 % (mit Hinweis nach § 19 UStG), formatiert Beträge nach deutscher Schreibweise und maskiert alle Eingaben, bevor die HTML-Rechnung erzeugt wird.",
+      en: "A practical invoice tool for German freelancers and small businesses. It calculates VAT, formats every amount locally and generates a clean printable invoice from editable data.",
+      de: "Ein praktisches Rechnungsprogramm für deutsche Freelancer und Kleinunternehmen. Es berechnet die MwSt., formatiert alle Beträge nach deutschem Standard und erzeugt aus editierbaren Daten eine übersichtliche, druckbare Rechnung.",
     },
     points: [
       { en: "MwSt. at 19%, 7% or 0% (§ 19 UStG)", de: "MwSt. mit 19 %, 7 % oder 0 % (§ 19 UStG)" },
-      { en: "Live preview and HTML download (print to PDF)", de: "Live-Vorschau und HTML-Download (als PDF druckbar)" },
-      { en: "Separate calculation module, German number format", de: "Eigenes Rechenmodul, deutsches Zahlenformat" },
+      { en: "Live preview and PDF-ready HTML export", de: "Live-Vorschau und PDF-fähiger HTML-Export" },
+      { en: "Reusable calculation module and input escaping", de: "Wiederverwendbares Rechenmodul und sichere Eingaben" },
     ],
     stack: ["Python", "Streamlit", "HTML/CSS"],
     liveUrl: "https://german-invoice-generator.streamlit.app/",
@@ -97,11 +97,11 @@ export const PROJECTS: Project[] = [
   {
     name: "Ausbildung Tracker",
     summary: {
-      en: "A Streamlit app for managing Ausbildung applications, backed by a SQLite database. It implements full CRUD operations with parameterized SQL queries, stores the entries in a SQLite file and calculates the status overview with SQL GROUP BY. The database layer is kept in its own module, separate from the interface.",
-      de: "Eine Streamlit-App zur Verwaltung von Ausbildungsbewerbungen mit SQLite-Datenbank. Sie setzt vollständige CRUD-Operationen mit parametrisierten SQL-Abfragen um, speichert die Einträge in einer SQLite-Datei und berechnet die Statusübersicht per SQL GROUP BY. Die Datenbankschicht liegt getrennt von der Oberfläche in einem eigenen Modul.",
+      en: "A focused application tracker built around the German Ausbildung search. It keeps applications organized in SQLite and turns status data into a clear, filterable overview.",
+      de: "Ein gezieltes Bewerbungs-Tracker-Tool für die deutsche Ausbildungsuche. Es organisiert Bewerbungen in SQLite und wandelt Statusdaten in eine klare, filterbare Übersicht.",
     },
     points: [
-      { en: "Create, change status and delete applications (CRUD)", de: "Bewerbungen anlegen, Status ändern und löschen (CRUD)" },
+      { en: "Full CRUD with parameterized SQL queries", de: "Vollständiges CRUD mit parametrisierten SQL-Abfragen" },
       { en: "Status overview with SQL GROUP BY", de: "Statusübersicht per SQL GROUP BY" },
       { en: "Filter by city, data stored in SQLite", de: "Nach Stadt filtern, Daten in SQLite gespeichert" },
     ],
@@ -113,13 +113,13 @@ export const PROJECTS: Project[] = [
   {
     name: "GitHub Repository Explorer",
     summary: {
-      en: "A Streamlit dashboard that loads public GitHub profiles and repositories from the GitHub REST API and processes the JSON responses with Requests and Pandas. It handles errors such as unknown users, rate limits and connection problems, and lets users filter by language and stars, sort the results and view a language chart. The API calls are kept in a separate module.",
-      de: "Ein Streamlit-Dashboard, das öffentliche GitHub-Profile und Repositories über die GitHub-REST-API lädt und die JSON-Antworten mit Requests und Pandas verarbeitet. Es behandelt Fehler wie unbekannte Nutzer, Rate-Limits und Verbindungsprobleme und erlaubt Filter nach Sprache und Sternen, Sortierung sowie ein Sprachdiagramm. Die API-Aufrufe liegen in einem eigenen Modul.",
+      en: "A data dashboard that connects to the GitHub REST API, transforms JSON responses and helps developers discover repositories by language, popularity and activity.",
+      de: "Ein Daten-Dashboard, das sich mit der GitHub-REST-API verbindet, JSON-Antworten aufbereitet und Entwickler dabei unterstützt, Repositorys nach Sprache, Popularität und Aktivität zu entdecken.",
     },
     points: [
       { en: "Search public GitHub users", de: "Öffentliche GitHub-Nutzer suchen" },
-      { en: "Filter by language and stars, sort results", de: "Nach Sprache und Sternen filtern, Ergebnisse sortieren" },
-      { en: "Error handling for 404, rate limit and network issues", de: "Fehlerbehandlung für 404, Rate-Limit und Netzwerkprobleme" },
+      { en: "Filter, sorting and language distribution chart", de: "Filter, Sortierung und Diagramm zur Sprachverteilung" },
+      { en: "Handled 404, rate-limit and network errors", de: "Behandlung von 404-, Rate-Limit- und Netzwerkfehlern" },
     ],
     stack: ["Python", "Streamlit", "REST API", "Requests", "Pandas"],
     liveUrl: "https://repository-explorer.streamlit.app/",
@@ -133,12 +133,12 @@ export const PROJECTS: Project[] = [
 export const ABOUT = {
   label: { en: "About", de: "Über mich" } as Text,
   lead: {
-    en: { pre: "I learn by ", em: "solving real problems", post: ": I take a concrete need, break it down and build a working solution with Python, SQL and Git." },
-    de: { pre: "Ich lerne, indem ich ", em: "echte Probleme löse", post: ": Ich nehme einen konkreten Bedarf, zerlege ihn und baue mit Python, SQL und Git eine funktionierende Lösung." },
+    en: { pre: "I learn by ", em: "solving real problems", post: ": I break down a concrete need and ship a working solution with Python, SQL and Git." },
+    de: { pre: "Ich lerne, indem ich ", em: "echte Probleme löse", post: ": Ich zerlege konkrete Anforderungen und realisiere mit Python, SQL und Git eine funktionierende Lösung." },
   },
   body: {
-    en: "With a bachelor's degree in Marketing and Commerce, I'm now focused on software development. I enjoy building practical applications, exploring databases and APIs, and writing clean, readable code. I'm working toward an Ausbildung as a Fachinformatiker für Anwendungsentwicklung in Germany.",
-    de: "Mit einem Bachelorabschluss in Marketing und Handel konzentriere ich mich nun auf die Softwareentwicklung. Ich entwickle gerne praktische Anwendungen, beschäftige mich mit Datenbanken und APIs und schreibe sauberen, gut lesbaren Code. Mein Ziel ist es, eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland zu absolvieren.",
+    en: "With a bachelor's degree in Marketing and Commerce, I bring a structured approach to learning software development. I enjoy working with databases and APIs, writing readable code and turning a clear requirement into a useful application.",
+    de: "Mit einem Bachelorabschluss in Marketing und Handel bringe ich eine strukturierte Herangehensweise in die Softwareentwicklung ein. Ich arbeite gerne mit Datenbanken und APIs, schreibe gut lesbaren Code und setze klare Anforderungen in nützliche Anwendungen um.",
   } as Text,
   goalLabel: { en: "Goal", de: "Ziel" } as Text,
   goal: {
@@ -225,8 +225,8 @@ export const CONTACT = {
     em: { en: "Let's talk.", de: "Sprechen wir." } as Text,
   },
   message: {
-    en: "I'd be happy to hear from you. Write to me, or have a look at my code on GitHub.",
-    de: "Ich freue mich über Ihre Nachricht. Schreiben Sie mir oder sehen Sie sich meinen Code auf GitHub an.",
+    en: "I am looking for an Ausbildung opportunity where I can contribute, learn from experienced developers and grow with the team.",
+    de: "Ich suche eine Ausbildungsmöglichkeit, bei der ich mich einbringen, von erfahrenen Entwicklerinnen und Entwicklern lernen und gemeinsam mit dem Team wachsen kann.",
   } as Text,
   copy: { en: "Copy", de: "Kopieren" } as Text,
   copied: { en: "Copied ✓", de: "Kopiert ✓" } as Text,
@@ -241,6 +241,6 @@ export const CLOCK = {
 };
 
 export const FOOTER = {
-  tagline: { en: "Built with curiosity and Python.", de: "Mit Neugier und Python gebaut." } as Text,
+  tagline: { en: "Python, SQL and a growth mindset.", de: "Python, SQL und Lernbereitschaft." } as Text,
   top: { en: "Back to top", de: "Nach oben" } as Text,
 };
