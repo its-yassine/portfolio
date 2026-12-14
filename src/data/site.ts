@@ -18,5 +18,5 @@ export const SITE = {
 
   title: "Yassine El Mourabit — Aspiring Software Developer (Python)",
   description:
-    "Portfolio of Yassine El Mourabit: live Python web apps and courses. Looking for an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
+    "Python developer portfolio by Yassine El Mourabit: practical web apps, SQL projects and REST API work. Available for an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
 };
