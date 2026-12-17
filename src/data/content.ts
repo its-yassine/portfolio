@@ -201,6 +201,11 @@ export const COURSES: Course[] = [
     institution: "University of California, Davis · Coursera",
     url: "https://coursera.org/share/8ef6ca08dd8feb3dd29fab96c2f1870a",
   },
+  {
+    title: "Hands-on Introduction to Linux Commands and Shell Scripting",
+    institution: "IBM · Coursera",
+    url: "https://coursera.org/share/c32ced7b0a2de3fd5ffe1a6c6774820e",
+  },
 ];
 
 export const RESUME_LABEL = { en: "Resume", de: "Lebenslauf" } as Text;
