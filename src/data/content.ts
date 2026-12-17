@@ -145,15 +145,6 @@ export const ABOUT = {
     en: "Ausbildung as a Fachinformatiker für Anwendungsentwicklung in Germany.",
     de: "Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
   } as Text,
-  focusLabel: { en: "Currently working on", de: "Woran ich gerade arbeite" } as Text,
-  focus: [
-    { en: "Improving Python", de: "Python weiter vertiefen" },
-    { en: "Software development fundamentals", de: "Grundlagen der Softwareentwicklung" },
-    { en: "Git and GitHub", de: "Git und GitHub" },
-    { en: "Building practical projects", de: "Praxisnahe Projekte bauen" },
-    { en: "Problem-solving skills", de: "Problemlösungsfähigkeiten" },
-    { en: "Learning German", de: "Deutsch lernen" },
-  ] as Text[],
 };
 
 // Skills

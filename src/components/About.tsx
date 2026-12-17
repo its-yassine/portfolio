@@ -36,25 +36,6 @@ export default function About() {
               </p>
             </div>
           </Reveal>
-
-          <Reveal className="lg:col-span-6 lg:col-start-7" delay={120}>
-            <p className="eyebrow">{t(ABOUT.focusLabel)}</p>
-            <ol className="mt-5">
-              {ABOUT.focus.map((f, i) => (
-                <li
-                  key={i}
-                  className="group flex items-baseline gap-5 border-b border-line py-4 first:border-t transition-[padding] duration-300 hover:pl-3"
-                >
-                  <span className="font-mono text-[11px] text-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-base transition-colors group-hover:text-accent md:text-lg">
-                    {t(f)}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
         </div>
       </div>
     </section>
