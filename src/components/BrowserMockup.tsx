@@ -51,6 +51,7 @@ export default function BrowserMockup({
               {kind === "invoice" && <Invoice active={active} />}
               {kind === "tracker" && <Tracker active={active} />}
               {kind === "explorer" && <Explorer active={active} />}
+              {kind === "api" && <ApiResponse active={active} />}
             </div>
           }
         />
@@ -220,6 +221,48 @@ function Explorer({ active }: { active: boolean }) {
           <div key={r} className="flex items-center justify-between border-b border-line py-2 text-ink">
             <span>{r}</span>
             <span className="rounded-full border border-line px-2 py-0.5 text-xs text-muted">Python</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Highlights one line of a JSON answer at a time while active. */
+function ApiResponse({ active }: { active: boolean }) {
+  const lines = [
+    '{ "driver_id": "max_verstappen",',
+    '  "given_name": "Max",',
+    '  "family_name": "Verstappen",',
+    '  "nationality": "Dutch",',
+    '  "wins": 43 }',
+  ];
+  const [hi, setHi] = useState(-1);
+
+  useEffect(() => {
+    if (!active) {
+      setHi(-1);
+      return;
+    }
+    setHi(0);
+    const id = setInterval(() => setHi((v) => (v + 1) % lines.length), 700);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="mb-3 flex items-center gap-2 sm:mb-4">
+        <span className="rounded-full bg-ink px-2.5 py-0.5 font-mono text-paper">GET</span>
+        <span className="min-w-0 truncate font-mono text-ink">/drivers/max_verstappen</span>
+      </div>
+      <div className="flex-1 overflow-hidden rounded border border-line bg-paper/60 p-3 font-mono text-ink">
+        {lines.map((l, idx) => (
+          <div
+            key={idx}
+            className={`whitespace-pre transition-colors duration-300 ${hi === idx ? "bg-line" : ""}`}
+          >
+            {l}
           </div>
         ))}
       </div>

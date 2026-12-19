@@ -226,7 +226,7 @@ function ProjectPanel({
             />
             <span className="flex items-center gap-2">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-glow" />
-              {t(PROJECTS_UI.live)}
+              {t(project.kind === "api" ? PROJECTS_UI.liveApi : PROJECTS_UI.live)}
             </span>
           </div>
 
@@ -273,7 +273,7 @@ function ProjectPanel({
                 rel="noopener noreferrer"
                 className="pill bg-paper text-ink hover:bg-glow"
               >
-                {t(PROJECTS_UI.launch)} <span aria-hidden="true">↗</span>
+                {t(project.kind === "api" ? PROJECTS_UI.docsApi : PROJECTS_UI.launch)} <span aria-hidden="true">↗</span>
                 <span className="sr-only">
                   : {project.name} {newTab}
                 </span>

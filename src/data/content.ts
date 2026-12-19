@@ -39,7 +39,7 @@ export const HERO = {
 
 // Projects
 
-export type MockupKind = "tracker" | "invoice" | "explorer";
+export type MockupKind = "tracker" | "invoice" | "explorer" | "api";
 
 export type Project = {
   name: string;
@@ -51,6 +51,8 @@ export type Project = {
   /** Source code on GitHub */
   github: string;
   mockup: MockupKind;
+  /** "api" shows API labels (live docs instead of a live app) */
+  kind?: "app" | "api";
   /**
    * Optional real screenshot. Put the file in  public/projects/  and write
    * its path here, e.g. "/projects/tracker.webp". Without it, a drawn
@@ -62,10 +64,12 @@ export type Project = {
 export const PROJECTS_UI = {
   label: { en: "Selected projects", de: "Ausgewählte Projekte" } as Text,
   title: {
-    pre: { en: "Three live apps. ", de: "Drei Live-Apps. " } as Text,
+    pre: { en: "Four projects. ", de: "Vier Projekte. " } as Text,
     em: { en: "Try them.", de: "Probieren Sie sie aus." } as Text,
   },
   launch: { en: "Open live app", de: "Live-App öffnen" } as Text,
+  liveApi: { en: "Live API", de: "Live-API" } as Text,
+  docsApi: { en: "Open API docs", de: "API-Doku öffnen" } as Text,
   source: { en: "Source code", de: "Quellcode" } as Text,
   cursor: { en: "Open app ↗", de: "App öffnen ↗" } as Text,
   live: { en: "Live app", de: "Live-App" } as Text,
@@ -78,6 +82,23 @@ export const PROJECTS_UI = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    name: "F1 Stats API",
+    kind: "api",
+    summary: {
+      en: "A REST API that serves Formula 1 statistics from my own SQLite database. Every season, race, driver and circuit is a URL, so other programs can ask questions and get structured JSON back.",
+      de: "Eine REST-API, die Formel-1-Statistiken aus meiner eigenen SQLite-Datenbank bereitstellt. Jede Saison, jedes Rennen, jeder Fahrer und jede Strecke ist eine URL. Andere Programme können so Fragen stellen und strukturierte JSON-Antworten erhalten.",
+    },
+    points: [
+      { en: "Five endpoints with SQL JOINs, GROUP BY and parameterized queries", de: "Fünf Endpunkte mit SQL-JOINs, GROUP BY und parametrisierten Abfragen" },
+      { en: "Input validation with Pydantic and 404 / 422 error handling", de: "Eingabevalidierung mit Pydantic und Fehlerbehandlung (404 / 422)" },
+      { en: "Pytest tests on a separate database, no real API calls", de: "Pytest-Tests mit separater Datenbank, ohne echte API-Aufrufe" },
+    ],
+    stack: ["Python", "FastAPI", "SQLite", "Pytest", "Vercel"],
+    liveUrl: "https://f1-stats-api.vercel.app/docs",
+    github: "https://github.com/its-yassine/f1-stats-api",
+    mockup: "api",
+  },
   {
     name: "German Invoice Generator",
     summary: {
