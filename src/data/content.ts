@@ -195,7 +195,6 @@ export type Course = {
   date?: string;
   url?: string;
   image?: string;
-  skills?: string[];
 };
 
 export const COURSES: Course[] = [
@@ -203,25 +202,21 @@ export const COURSES: Course[] = [
     title: "Python for Everybody Specialization",
     institution: "University of Michigan · Coursera",
     url: "https://coursera.org/share/6164c8165fa451d668ff55f07ae13f9d",
-    skills: ["Python", "Data structures", "SQLite", "Web APIs"],
   },
   {
     title: "Introduction to Git and GitHub",
     institution: "Google · Coursera",
     url: "https://coursera.org/share/49795d32d41660ba3263715a314ecb3c",
-    skills: ["Git", "GitHub", "Version control", "Pull requests"],
   },
    {
     title: "SQL for Data Science",
     institution: "University of California, Davis · Coursera",
     url: "https://coursera.org/share/8ef6ca08dd8feb3dd29fab96c2f1870a",
-    skills: ["SQL", "Querying", "Joins", "Data analysis"],
   },
   {
     title: "Hands-on Introduction to Linux Commands and Shell Scripting",
     institution: "IBM · Coursera",
     url: "https://coursera.org/share/c32ced7b0a2de3fd5ffe1a6c6774820e",
-    skills: ["Linux CLI", "Shell scripting", "Bash", "File permissions"],
   },
 ];
 
