@@ -22,22 +22,8 @@ and my courses.
 - Respects `prefers-reduced-motion`, works with the keyboard and shows focus states
 - No analytics and no tracking
 
-## Run locally
 
-```bash
-npm install
-npm run dev         # http://localhost:3000
-npm run typecheck   # TypeScript check
-npm run build       # production build
-```
 
-## Where to edit
-
-- `src/data/content.ts`: all texts (EN and DE), projects, skills and courses
-- `src/data/site.ts`: name, email, GitHub and LinkedIn links, résumé path
-- `public/`: portrait (`portrait.webp`), résumé (`yassine-resume.pdf`). Course certificate images go in `public/courses/`.
-
-To add a course, copy an entry in `COURSES` in `src/data/content.ts`. The comment above the list explains the fields.
 
 ## Project structure
 
@@ -58,19 +44,13 @@ portfolio/
 
 ## How this was built
 
-I built this site with an AI coding assistant, Claude by Anthropic. Claude wrote most of the code.
-I directed the work:
+I built this site with an AI coding assistant.
 
 - **Scope and content:** I chose the projects, the positioning and the information on the page, and I
   checked the content against my repositories and certificates.
-- **Design direction:** I set the palette, the typography and the layout, and I asked for changes
-  when the result did not match what I wanted. For example, I asked for a second design pass after the
-  first one felt too close to the old version.
-- **Review:** I reviewed the changes and rejected some of them. An interactive courses section was
-  reverted because it made the page look worse. The decision is in [docs/DECISIONS.md](docs/DECISIONS.md).
+- **Design direction:** I set the palette, the typography and the layout.
 - **Checks:** Changes went through the TypeScript check and the production build, and I checked the
   result in the browser with screenshots before deploying.
 - **Deployment:** I pushed to `main`, which Vercel deploys.
 
-Commits that Claude made carry a `Co-Authored-By` trailer, so the AI's share of the work is visible
-in the git history.
+
