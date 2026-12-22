@@ -12,6 +12,14 @@ export const NAV_LINKS: { id: string; label: Text }[] = [
   { id: "contact", label: { en: "Contact", de: "Kontakt" } },
 ];
 
+/** Small interface labels shared by several components (navbar, hero, contact, links). */
+export const UI_LABELS = {
+  menu: { en: "Menu", de: "Menü" } as Text,
+  close: { en: "Close", de: "Schließen" } as Text,
+  email: { en: "Email", de: "E-Mail" } as Text,
+  newTab: { en: "(opens in a new tab)", de: "(öffnet in neuem Tab)" } as Text,
+};
+
 // Hero
 
 export const HERO = {
@@ -25,7 +33,7 @@ export const HERO = {
     de: "Casablanca → Deutschland",
   } as Text,
   intro: {
-     en: "I build small, practical web apps with Python and learn by shipping them. Next step: an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
+    en: "I build small, practical web apps with Python and learn by shipping them. Next step: an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
     de: "Ich baue kleine, praktische Web-Apps mit Python und lerne, indem ich sie veröffentliche. Nächster Schritt: eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
   } as Text,
   focusLabel: { en: "Focus", de: "Fokus" } as Text,
@@ -174,9 +182,10 @@ export const SKILLS = {
   label: { en: "Skills & technologies", de: "Kenntnisse & Technologien" } as Text,
   groups: [
     { title: { en: "Programming", de: "Programmierung" }, items: ["Python", "SQL"] },
-    { title: { en: "Web & frameworks", de: "Web & Frameworks" }, items: ["Streamlit", "HTML", "CSS"] },
+    { title: { en: "Web & frameworks", de: "Web & Frameworks" }, items: ["FastAPI", "Streamlit", "HTML", "CSS"] },
     { title: { en: "Databases", de: "Datenbanken" }, items: ["SQLite"] },
     { title: { en: "Tools", de: "Werkzeuge" }, items: ["Git", "GitHub"] },
+    { title: { en: "Testing & deployment", de: "Testen & Deployment" }, items: ["Pytest", "Pydantic", "Vercel"] },
     { title: { en: "Other", de: "Weiteres" }, items: ["REST APIs", "JSON", "Command line", "File handling"] },
   ] as { title: Text; items: string[] }[],
 };

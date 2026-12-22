@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useLang, useT } from "@/context/LanguageContext";
 import { ABOUT } from "@/data/content";
 import Reveal from "./Reveal";
@@ -9,6 +10,15 @@ export default function About() {
   const t = useT();
   const { lang } = useLang();
   const lead = ABOUT.lead[lang];
+  // Stable reference, so ScrollText does not re-attach its scroll listener on every render
+  const parts = useMemo(
+    () => [
+      { text: lead.pre },
+      { text: lead.em, em: true },
+      { text: lead.post },
+    ],
+    [lead]
+  );
 
   return (
     <section id="about" className="scroll-mt-16 py-28 md:py-44">
@@ -18,11 +28,7 @@ export default function About() {
         {/* The statement fills in while you scroll */}
         <ScrollText
           className="mt-10 max-w-6xl font-serif text-[clamp(2.1rem,5.2vw,5.4rem)] leading-[1.05] tracking-[-0.015em]"
-          parts={[
-            { text: lead.pre },
-            { text: lead.em, em: true },
-            { text: lead.post },
-          ]}
+          parts={parts}
         />
 
         <div className="mt-20 grid gap-14 border-t border-line pt-10 md:mt-28 lg:grid-cols-12 lg:gap-x-10">
