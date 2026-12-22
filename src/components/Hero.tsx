@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useT } from "@/context/LanguageContext";
-import { HERO, RESUME_LABEL } from "@/data/content";
+import { HERO, RESUME_LABEL, UI_LABELS } from "@/data/content";
 import { SITE } from "@/data/site";
 import Magnetic from "./Magnetic";
 
@@ -193,15 +193,15 @@ export default function Hero() {
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
-              GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
+              GitHub ↗<span className="sr-only"> {t(UI_LABELS.newTab)}</span>
             </a>
             {SITE.linkedinUrl && (
               <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
-                LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
+                LinkedIn ↗<span className="sr-only"> {t(UI_LABELS.newTab)}</span>
               </a>
             )}
             <a href={`mailto:${SITE.email}`} className="link text-sm">
-              Email
+              {t(UI_LABELS.email)}
             </a>
           </div>
         </div>

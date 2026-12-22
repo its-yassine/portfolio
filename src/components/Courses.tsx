@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/context/LanguageContext";
-import { COURSES, COURSES_UI, type Course } from "@/data/content";
+import { COURSES, COURSES_UI, UI_LABELS, type Course } from "@/data/content";
 import Reveal from "./Reveal";
 
 export default function Courses() {
@@ -14,9 +14,12 @@ export default function Courses() {
 
         <ol className="mt-12 border-t border-ink md:mt-16">
           {COURSES.map((c, i) => (
-            <Reveal key={c.title} delay={i * 80}>
-              <CourseRow course={c} number={String(i + 1).padStart(2, "0")} />
-            </Reveal>
+            <CourseRow
+              key={c.title}
+              course={c}
+              number={String(i + 1).padStart(2, "0")}
+              delay={i * 80}
+            />
           ))}
         </ol>
 
@@ -26,54 +29,70 @@ export default function Courses() {
   );
 }
 
-/** One course as a row. Date, link and certificate image only show when set in content.ts. */
-function CourseRow({ course, number }: { course: Course; number: string }) {
+/**
+ * One course as a list item. Date, link and certificate image only show when set in content.ts.
+ * The reveal animation sits inside the <li>, so the list only ever contains list items.
+ */
+function CourseRow({
+  course,
+  number,
+  delay,
+}: {
+  course: Course;
+  number: string;
+  delay: number;
+}) {
   const t = useT();
 
   return (
     <li className="group border-b border-line">
-      <div className="grid items-baseline gap-x-8 gap-y-3 py-7 transition-[padding] duration-300 md:grid-cols-[4rem_1fr_16rem_9rem] md:py-9 md:hover:pl-3">
-        <span className="font-mono text-xs text-muted">{number}</span>
+      <Reveal delay={delay}>
+        <div className="grid items-baseline gap-x-8 gap-y-3 py-7 transition-[padding] duration-300 md:grid-cols-[4rem_1fr_16rem_9rem] md:py-9 md:hover:pl-3">
+          <span className="font-mono text-xs text-muted">{number}</span>
 
-        <h3 className="font-serif text-[clamp(1.8rem,3.2vw,3.2rem)] leading-[1.05] tracking-[-0.01em] transition-[font-style,color] group-hover:italic group-hover:text-accent">
-          {course.title}
-        </h3>
+          <h3 className="font-serif text-[clamp(1.8rem,3.2vw,3.2rem)] leading-[1.05] tracking-[-0.01em] transition-[font-style,color] group-hover:italic group-hover:text-accent">
+            {course.title}
+          </h3>
 
-        <p className="text-sm text-muted">
-          {course.institution}
-          {course.date && <span className="block font-mono text-xs">{course.date}</span>}
-        </p>
+          <p className="text-sm text-muted">
+            {course.institution}
+            {course.date && <span className="block font-mono text-xs">{course.date}</span>}
+          </p>
 
-        <div className="md:text-right">
-          {course.url && (
-            <a
-              href={course.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link inline-flex items-center gap-1.5 text-sm"
-            >
-              {t(COURSES_UI.verify)}
-              <span aria-hidden="true" className="nudge">
-                ↗
-              </span>
-              <span className="sr-only"> {course.title} (opens in a new tab)</span>
-            </a>
-          )}
+          <div className="md:text-right">
+            {course.url && (
+              <a
+                href={course.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link inline-flex items-center gap-1.5 text-sm"
+              >
+                {t(COURSES_UI.verify)}
+                <span aria-hidden="true" className="nudge">
+                  ↗
+                </span>
+                <span className="sr-only">
+                  {" "}
+                  {course.title} {t(UI_LABELS.newTab)}
+                </span>
+              </a>
+            )}
+          </div>
         </div>
-      </div>
 
-      {course.image && (
-        <details className="pb-7 md:pl-[6rem]">
-          <summary className="cursor-pointer text-sm text-accent">{t(COURSES_UI.show)}</summary>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={course.image}
-            alt={course.title}
-            loading="lazy"
-            className="mt-4 w-full max-w-xl rounded border border-line"
-          />
-        </details>
-      )}
+        {course.image && (
+          <details className="pb-7 md:pl-[6rem]">
+            <summary className="cursor-pointer text-sm text-accent">{t(COURSES_UI.show)}</summary>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={course.image}
+              alt={course.title}
+              loading="lazy"
+              className="mt-4 w-full max-w-xl rounded border border-line"
+            />
+          </details>
+        )}
+      </Reveal>
     </li>
   );
 }

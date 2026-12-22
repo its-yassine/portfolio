@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useT } from "@/context/LanguageContext";
-import { CONTACT, RESUME_LABEL } from "@/data/content";
+import { CONTACT, RESUME_LABEL, UI_LABELS } from "@/data/content";
 import { SITE } from "@/data/site";
 import LiveClock from "./LiveClock";
 import Magnetic from "./Magnetic";
@@ -82,7 +82,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-glow hover:decoration-glow"
               >
-                GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
+                GitHub ↗<span className="sr-only"> {t(UI_LABELS.newTab)}</span>
               </a>
             </li>
             <li>
@@ -93,7 +93,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-glow hover:decoration-glow"
                 >
-                  LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
+                  LinkedIn ↗<span className="sr-only"> {t(UI_LABELS.newTab)}</span>
                 </a>
               ) : (
                 // Placeholder until linkedinUrl is set in src/data/site.ts

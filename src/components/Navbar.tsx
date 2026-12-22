@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/context/LanguageContext";
-import { NAV_LINKS, RESUME_LABEL } from "@/data/content";
+import { NAV_LINKS, RESUME_LABEL, UI_LABELS } from "@/data/content";
 import { SITE } from "@/data/site";
 import LanguageToggle from "./LanguageToggle";
 
@@ -133,7 +133,7 @@ export default function Navbar() {
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? "Close" : "Menu"}
+            {open ? t(UI_LABELS.close) : t(UI_LABELS.menu)}
           </button>
         </div>
       </nav>
