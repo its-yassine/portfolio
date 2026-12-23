@@ -50,7 +50,7 @@ function CourseRow({
         <div className="grid items-baseline gap-x-8 gap-y-3 py-7 transition-[padding] duration-300 md:grid-cols-[4rem_1fr_16rem_9rem] md:py-9 md:hover:pl-3">
           <span className="font-mono text-xs text-muted">{number}</span>
 
-          <h3 className="font-serif text-[clamp(1.8rem,3.2vw,3.2rem)] leading-[1.05] tracking-[-0.01em] transition-[font-style,color] group-hover:italic group-hover:text-accent">
+          <h3 className="font-serif text-[clamp(2.2rem,3.8vw,3.9rem)] leading-[1.05] tracking-[-0.01em] transition-[font-style,color] group-hover:italic group-hover:text-accent">
             {course.title}
           </h3>
 

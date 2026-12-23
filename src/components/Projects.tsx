@@ -230,7 +230,7 @@ function ProjectPanel({
             </span>
           </div>
 
-          <h3 className="mt-5 font-serif text-[clamp(2.4rem,4vw,4rem)] leading-[1] tracking-[-0.015em]">
+          <h3 className="mt-5 font-serif text-[clamp(2.8rem,5vw,5rem)] leading-[1] tracking-[-0.015em]">
             <a
               href={project.liveUrl}
               target="_blank"
