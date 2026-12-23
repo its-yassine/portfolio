@@ -35,9 +35,9 @@ export default function About() {
           <Reveal className="lg:col-span-5">
             <p className="text-base leading-relaxed text-ink/80 md:text-lg">{t(ABOUT.body)}</p>
 
-            <div className="mt-12">
-              <p className="eyebrow">{t(ABOUT.goalLabel)}</p>
-              <p className="mt-3 font-serif text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.12]">
+            <div className="mt-12 border-l-4 border-accent bg-card p-6 shadow-[0_1px_0_rgba(20,18,15,0.04)] md:p-9">
+              <p className="eyebrow text-accent">{t(ABOUT.goalLabel)}</p>
+              <p className="mt-4 font-serif text-[clamp(2rem,3.2vw,2.8rem)] leading-[1.1] tracking-[-0.01em] text-ink">
                 {t(ABOUT.goal)}
               </p>
             </div>
