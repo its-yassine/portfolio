@@ -24,7 +24,7 @@ export default function BrowserMockup({
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden rounded-lg border border-line bg-card shadow-[0_50px_80px_-50px_rgba(20,18,15,0.5)] transition-shadow duration-500 group-hover:shadow-[0_60px_90px_-45px_rgba(20,18,15,0.55)]"
+      className="overflow-hidden rounded-lg border border-line/90 bg-card shadow-[0_28px_64px_-44px_rgba(60,58,54,0.24)] transition-[border-color,box-shadow] duration-700 ease-editorial group-hover/preview:border-muted/45 group-hover/preview:shadow-[0_34px_72px_-46px_rgba(60,58,54,0.3)]"
     >
       <div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
         <div className="flex gap-1.5">
@@ -42,19 +42,21 @@ export default function BrowserMockup({
           kind === "invoice" ? "aspect-[16/10]" : "aspect-[16/10] lg:aspect-[2/1]"
         }`}
       >
-        <SafeImage
-          src={screenshot ?? ""}
-          alt=""
-          className="h-full w-full object-cover object-top"
-          fallback={
-            <div className="h-full p-4 text-[10px] leading-4 text-muted sm:p-6 sm:text-xs sm:leading-5 lg:p-8 lg:text-sm lg:leading-6">
-              {kind === "invoice" && <Invoice active={active} />}
-              {kind === "tracker" && <Tracker active={active} />}
-              {kind === "explorer" && <Explorer active={active} />}
-              {kind === "api" && <ApiResponse active={active} />}
-            </div>
-          }
-        />
+        <div className="h-full w-full transition-transform duration-700 ease-editorial group-hover/preview:scale-[1.03] group-focus-visible/preview:scale-[1.03]">
+          <SafeImage
+            src={screenshot ?? ""}
+            alt=""
+            className="h-full w-full object-cover object-top"
+            fallback={
+              <div className="h-full p-4 text-[10px] leading-4 text-muted sm:p-6 sm:text-xs sm:leading-5 lg:p-8 lg:text-sm lg:leading-6">
+                {kind === "invoice" && <Invoice active={active} />}
+                {kind === "tracker" && <Tracker active={active} />}
+                {kind === "explorer" && <Explorer active={active} />}
+                {kind === "api" && <ApiResponse active={active} />}
+              </div>
+            }
+          />
+        </div>
       </div>
     </div>
   );

@@ -15,24 +15,24 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F1EDE6",
-          color: "#14120F",
+          background: "#F1F0ED",
+          color: "#242321",
           padding: "72px 80px",
-          borderTop: "10px solid #1F4A3F",
+          borderTop: "2px solid #6B6863",
         }}
       >
-        <div style={{ display: "flex", fontSize: 30, color: "#6A645B" }}>
+        <div style={{ display: "flex", fontSize: 30, color: "#6B6863" }}>
           Yassine El Mourabit
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", fontSize: 84, lineHeight: 1.06, fontWeight: 700 }}>
           <span>Aspiring software developer</span>
-          <span style={{ color: "#6A645B" }}>
-            building practical solutions with&nbsp;<span style={{ color: "#1F4A3F" }}>Python.</span>
+          <span style={{ color: "#6B6863" }}>
+            building practical solutions with&nbsp;<span style={{ color: "#55534F" }}>Python.</span>
           </span>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#6A645B" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#6B6863" }}>
           <span>Ausbildung · Fachinformatiker für Anwendungsentwicklung</span>
           <span>github.com/its-yassine</span>
         </div>

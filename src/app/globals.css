@@ -3,10 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
-    background: #f1ede6;
+    overflow-x: clip;
+    background: #f1f0ed;
     text-rendering: optimizeLegibility;
   }
   body {
@@ -22,12 +26,15 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: rgba(31, 74, 63, 0.18);
+    background: rgba(85, 83, 79, 0.16);
   }
   :focus-visible {
-    outline: 2px solid #1f4a3f;
+    outline: 2px solid #55534f;
     outline-offset: 3px;
     border-radius: 2px;
+  }
+  button {
+    white-space: nowrap;
   }
 
   /* Very fine paper grain over the whole page */
@@ -42,16 +49,56 @@
   }
 }
 
+*,
+*::before,
+*::after {
+  transition-timing-function: var(--ease-editorial);
+  animation-timing-function: var(--ease-editorial);
+}
+
 @layer components {
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted;
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-muted;
   }
   .link {
-    @apply underline decoration-ink/30 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent;
+    @apply whitespace-nowrap underline decoration-ink/30 underline-offset-[5px] transition-colors ease-editorial hover:text-accent hover:decoration-accent;
   }
   .pill {
-    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[background-color,transform] duration-300 active:scale-[0.98];
+    @apply inline-flex whitespace-nowrap items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[background-color,transform] duration-300 ease-editorial active:scale-[0.98];
   }
+}
+
+.font-mono {
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+.eyebrow {
+  font-weight: 600;
+}
+
+.editorial-copy {
+  hanging-punctuation: first last;
+}
+
+.text-xs,
+.text-sm {
+  font-weight: 500;
+}
+
+.section-rhythm {
+  position: relative;
+}
+.section-rhythm::before {
+  position: absolute;
+  top: 0;
+  left: max(1.5rem, calc((100% - 82rem) / 2));
+  right: max(1.5rem, calc((100% - 82rem) / 2));
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(107, 104, 99, 0.24) 18%, rgba(107, 104, 99, 0.24) 82%, transparent);
+}
+.section-rhythm-dark::before {
+  background: linear-gradient(90deg, transparent, rgba(171, 168, 161, 0.18) 18%, rgba(171, 168, 161, 0.18) 82%, transparent);
 }
 
 /* Hero entrance */
@@ -64,7 +111,7 @@
 .name-line > span {
   display: block;
   transform: translateY(110%);
-  animation: rise 1.05s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+  animation: rise 0.62s var(--ease-editorial) forwards;
   animation-delay: var(--d, 0s);
 }
 @keyframes rise {
@@ -75,7 +122,7 @@
 .fade-up {
   opacity: 0;
   transform: translateY(16px);
-  animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+  animation: fadeUp 0.62s var(--ease-editorial) forwards;
   animation-delay: var(--d, 0s);
 }
 @keyframes fadeUp {
@@ -107,14 +154,14 @@
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(31, 74, 63, 0.35);
+    box-shadow: 0 0 0 0 rgba(85, 83, 79, 0.26);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(31, 74, 63, 0);
+    box-shadow: 0 0 0 5px rgba(85, 83, 79, 0);
   }
 }
 .pulse-dot {
-  animation: pulse-dot 2.8s ease-out infinite;
+  animation: pulse-dot 2.8s var(--ease-editorial) infinite;
 }
 
 /* Scroll reveals */
@@ -122,8 +169,8 @@
   opacity: 0;
   transform: translateY(18px);
   transition:
-    opacity 0.8s cubic-bezier(0.2, 0.7, 0.1, 1),
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+    opacity 0.8s var(--ease-editorial),
+    transform 0.8s var(--ease-editorial);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -139,7 +186,7 @@
 .mask-inner {
   display: block;
   transform: translateY(105%);
-  transition: transform 1s cubic-bezier(0.2, 0.7, 0.1, 1);
+  transition: transform 0.7s var(--ease-editorial);
 }
 .mask-line.is-visible > .mask-inner {
   transform: none;
@@ -148,7 +195,7 @@
 /* Statement text that fills in word by word while scrolling */
 .fill-text.armed .fw {
   opacity: 0.2;
-  transition: opacity 0.35s ease-out;
+  transition: opacity 0.35s var(--ease-editorial);
 }
 .fill-text.armed .fw.on {
   opacity: 1;
@@ -157,11 +204,11 @@
 /* Arrow that slides on hover (rows and links) */
 .nudge {
   display: inline-block;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+  transition: transform 0.35s var(--ease-editorial);
 }
 .group:hover .nudge,
 .group:focus-visible .nudge {
-  transform: translate(3px, -3px);
+  transform: translate(2px, -2px);
 }
 
 /* Project preview animations */
@@ -172,7 +219,7 @@
 }
 .grow {
   transform-origin: left;
-  animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation: grow 0.9s var(--ease-editorial) both;
   animation-delay: var(--d, 0s);
 }
 @keyframes tick {
@@ -182,7 +229,7 @@
   }
 }
 .tick {
-  animation: tick 0.35s ease-out both;
+  animation: tick 0.35s var(--ease-editorial) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

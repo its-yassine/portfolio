@@ -29,7 +29,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" data-dark="" className="scroll-mt-16 bg-ink py-28 text-paper md:py-44">
+    <section id="contact" data-dark="" className="section-rhythm section-rhythm-dark scroll-mt-16 bg-ink py-28 text-paper md:py-44">
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
         <p className="eyebrow !text-sand">05 — {t(CONTACT.label)}</p>
 

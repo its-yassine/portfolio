@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useT } from "@/context/LanguageContext";
 import { HERO, RESUME_LABEL, UI_LABELS } from "@/data/content";
 import { SITE } from "@/data/site";
+import { EASE } from "@/lib/motion";
 import Magnetic from "./Magnetic";
 
 /**
@@ -16,6 +18,12 @@ export default function Hero() {
   const t = useT();
   const ref = useRef<HTMLElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion === false ? 56 : 0]);
 
   useEffect(() => {
     const el = ref.current;
@@ -70,7 +78,7 @@ export default function Hero() {
           <div className="absolute left-1/2 top-[33%] aspect-square w-[64%] -translate-x-1/2 -translate-y-1/2">
             <div className="fade-up h-full w-full" style={{ ["--d" as string]: "0.2s" }}>
               <div
-                className="h-full w-full rounded-full bg-[#E7DFD0]"
+                className="h-full w-full rounded-full bg-[#E1DFDA]"
                 style={{
                   transform:
                     "translate3d(calc(var(--mx) * -14px), calc(var(--sy) * 0.04px + var(--my) * -8px), 0)",
@@ -81,11 +89,15 @@ export default function Hero() {
         </div>
 
         {/* Top line */}
-        <div
-          className="fade-up relative z-20 flex items-center justify-between"
-          style={{ ["--d" as string]: "0.1s" }}
-        >
-          <p className="eyebrow">{t(HERO.eyebrow)}</p>
+        <div className="relative z-20 flex items-center justify-between">
+          <m.p
+            className="eyebrow"
+            initial={reduceMotion ? false : { opacity: 0, y: 12, filter: "blur(5px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.58, delay: 0.04, ease: EASE }}
+          >
+            {t(HERO.eyebrow)}
+          </m.p>
           <p className="eyebrow hidden items-center gap-3 sm:flex">
             <span className="flex items-center gap-2 text-ink">
               <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />
@@ -97,74 +109,86 @@ export default function Hero() {
         </div>
 
         {/* The name */}
-        <h1
-          className="relative z-0 mt-8 font-serif text-[clamp(4.4rem,21vw,7.5rem)] leading-[0.86] tracking-[-0.025em] sm:text-[clamp(5rem,17vw,12rem)] lg:text-[clamp(7rem,min(15.2vw,27svh,13.7rem),22rem)]"
-          style={{
-            transform:
-              "translate3d(calc(var(--mx) * -8px), calc(var(--sy) * -0.05px + var(--my) * -4px), 0)",
-          }}
+        <m.div
+          initial={reduceMotion ? false : { opacity: 0, y: 18, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.68, delay: 0.1, ease: EASE }}
         >
-          <span className="name-line">
-            <span style={{ ["--d" as string]: "0.15s" }}>Yassine</span>
-          </span>
-          <span className="name-line">
-            <span style={{ ["--d" as string]: "0.28s" }}>
-              <em className="not-italic text-ink">El</em>{" "}
-              <em className="text-accent">Mourabit</em>
-            </span>
-          </span>
-        </h1>
-
-        {/* Portrait cut-out */}
-        <div
-          className="fade-up pointer-events-none relative z-10 -mt-[8vw] ml-auto w-[88%] sm:-mt-[1vw] sm:w-[70%] lg:pointer-events-auto lg:absolute lg:bottom-0 lg:-right-[2vw] lg:mt-0 lg:w-[min(51%,100svh)]"
-          style={{ ["--d" as string]: "0.45s" }}
-        >
-          <div
-            ref={portraitRef}
-            onPointerMove={onPortraitMove}
-            className="portrait-grain group max-lg:[-webkit-mask-image:linear-gradient(to_bottom,#000_80%,transparent)] max-lg:[mask-image:linear-gradient(to_bottom,#000_80%,transparent)] min-[1560px]:[-webkit-mask-image:linear-gradient(to_right,#000_80%,transparent_99%)] min-[1560px]:[mask-image:linear-gradient(to_right,#000_80%,transparent_99%)]"
+          <h1
+            className="relative z-0 mt-8 font-serif text-[clamp(4.4rem,21vw,7.5rem)] leading-[0.86] tracking-[-0.025em] sm:text-[clamp(5rem,17vw,12rem)] lg:text-[clamp(7rem,min(15.2vw,27svh,13.7rem),22rem)]"
             style={{
               transform:
-                "translate3d(calc(var(--mx) * 10px), calc(var(--sy) * 0.1px + var(--my) * 6px), 0)",
-              willChange: "transform",
+                "translate3d(calc(var(--mx) * -8px), calc(var(--sy) * -0.05px + var(--my) * -4px), 0)",
             }}
           >
-            {/* Monochrome base */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/portrait.webp"
-              alt={t(HERO.photoAlt)}
-              width={1200}
-              height={1165}
-              fetchPriority="high"
-              decoding="async"
-              className="block h-auto w-full select-none grayscale-[0.95] contrast-[1.06] sepia-[0.12]"
-            />
-            {/* Colour layer, revealed only inside a circle around the cursor */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/portrait.webp"
-              alt=""
-              aria-hidden="true"
-              width={1200}
-              height={1165}
-              decoding="async"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full select-none opacity-0 transition-opacity duration-500 [@media(hover:hover)]:block [@media(hover:hover)]:group-hover:opacity-100"
+            <span className="name-line">
+              <span style={{ ["--d" as string]: "0.15s" }}>Yassine</span>
+            </span>
+            <span className="name-line">
+              <span style={{ ["--d" as string]: "0.28s" }}>
+                <em className="not-italic text-ink">El</em>{" "}
+                <em className="text-accent">Mourabit</em>
+              </span>
+            </span>
+          </h1>
+        </m.div>
+
+        {/* Portrait cut-out */}
+        <m.div
+          className="pointer-events-none relative z-10 -mt-[8vw] ml-auto w-[88%] sm:-mt-[1vw] sm:w-[70%] lg:pointer-events-auto lg:absolute lg:bottom-0 lg:-right-[2vw] lg:mt-0 lg:w-[min(51%,100svh)]"
+          initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.68, delay: 0.24, ease: EASE }}
+        >
+          <m.div style={{ y: portraitY }}>
+            <div
+              ref={portraitRef}
+              onPointerMove={onPortraitMove}
+              className="portrait-grain group max-lg:[-webkit-mask-image:linear-gradient(to_bottom,#000_80%,transparent)] max-lg:[mask-image:linear-gradient(to_bottom,#000_80%,transparent)] min-[1560px]:[-webkit-mask-image:linear-gradient(to_right,#000_80%,transparent_99%)] min-[1560px]:[mask-image:linear-gradient(to_right,#000_80%,transparent_99%)]"
               style={{
-                WebkitMaskImage:
-                  "radial-gradient(circle 130px at var(--px, 50%) var(--py, 40%), #000 40%, transparent 100%)",
-                maskImage:
-                  "radial-gradient(circle 130px at var(--px, 50%) var(--py, 40%), #000 40%, transparent 100%)",
+                transform:
+                  "translate3d(calc(var(--mx) * 10px), calc(var(--sy) * 0.1px + var(--my) * 6px), 0)",
+                willChange: "transform",
               }}
-            />
-          </div>
-        </div>
+            >
+              {/* Monochrome base */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/portrait.webp"
+                alt={t(HERO.photoAlt)}
+                width={1200}
+                height={1165}
+                fetchPriority="high"
+                decoding="async"
+                className="block h-auto w-full select-none grayscale-[0.95] contrast-[1.06] sepia-[0.12]"
+              />
+              {/* Colour layer, revealed only inside a circle around the cursor */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/portrait.webp"
+                alt=""
+                aria-hidden="true"
+                width={1200}
+                height={1165}
+                decoding="async"
+                className="pointer-events-none absolute inset-0 hidden h-full w-full select-none opacity-0 transition-opacity duration-500 [@media(hover:hover)]:block [@media(hover:hover)]:group-hover:opacity-100"
+                style={{
+                  WebkitMaskImage:
+                    "radial-gradient(circle 130px at var(--px, 50%) var(--py, 40%), #000 40%, transparent 100%)",
+                  maskImage:
+                    "radial-gradient(circle 130px at var(--px, 50%) var(--py, 40%), #000 40%, transparent 100%)",
+                }}
+              />
+            </div>
+          </m.div>
+        </m.div>
 
         {/* Intro and links */}
-        <div
-          className="fade-up relative z-20 mt-8 max-w-md pb-10 lg:mt-auto lg:pb-12 lg:pt-8"
-          style={{ ["--d" as string]: "0.6s" }}
+        <m.div
+          className="relative z-20 mt-8 max-w-md pb-10 lg:mt-auto lg:pb-12 lg:pt-8"
+          initial={reduceMotion ? false : { opacity: 0, y: 16, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.62, delay: 0.32, ease: EASE }}
         >
           <p className="text-base leading-relaxed text-ink/80 md:text-[17px]">{t(HERO.intro)}</p>
 
@@ -204,7 +228,7 @@ export default function Hero() {
               {t(UI_LABELS.email)}
             </a>
           </div>
-        </div>
+        </m.div>
       </div>
     </section>
   );

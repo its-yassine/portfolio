@@ -32,7 +32,7 @@ export default function Magnetic({
       ref={ref}
       onPointerMove={move}
       onPointerLeave={reset}
-      className={`inline-block transition-transform duration-300 ease-out ${className}`}
+      className={`inline-block transition-transform duration-300 ease-editorial ${className}`}
     >
       {children}
     </span>

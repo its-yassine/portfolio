@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { m, useReducedMotion } from "framer-motion";
 import { useT } from "@/context/LanguageContext";
 import { PROJECTS, PROJECTS_UI, type Project } from "@/data/content";
 import { SITE } from "@/data/site";
+import { EASE } from "@/lib/motion";
 import BrowserMockup from "./BrowserMockup";
 import Magnetic from "./Magnetic";
 import Reveal, { RevealHeading } from "./Reveal";
@@ -77,7 +79,7 @@ export default function Projects() {
       ref={sectionRef}
       id="projects"
       data-dark=""
-      className="scroll-mt-16 bg-ink py-28 text-paper md:py-40"
+      className="section-rhythm section-rhythm-dark scroll-mt-16 bg-ink py-28 text-paper md:py-40"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
         <Reveal>
@@ -144,6 +146,7 @@ function ProjectPanel({
   const articleRef = useRef<HTMLElement>(null);
   const previewRef = useRef<HTMLAnchorElement>(null);
   const canTilt = useRef(false);
+  const reduceMotion = useReducedMotion();
   const flip = index % 2 === 1;
 
   useEffect(() => {
@@ -177,9 +180,13 @@ function ProjectPanel({
   const nameTail = project.name.slice(project.name.lastIndexOf(" ") + 1);
 
   return (
-    <article
+    <m.article
       ref={articleRef}
-      className="group relative mb-8 border border-nightline bg-night p-6 sm:p-8 md:mb-12 lg:sticky lg:p-10"
+      initial={reduceMotion ? false : { opacity: 0, y: 28, filter: "blur(6px)" }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.68, delay: index * 0.08, ease: EASE }}
+      className="group relative mb-8 border border-nightline bg-night p-6 transition-[border-color] duration-500 hover:border-sand/45 sm:p-8 md:mb-12 lg:sticky lg:p-10"
       style={{ top: `calc(5.5rem + ${index * 1.1}rem)` }}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
       onPointerLeave={() => {
@@ -200,17 +207,17 @@ function ProjectPanel({
           aria-hidden="true"
           data-cursor={cursorText}
           onPointerMove={onMove}
-          className={`block min-w-0 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
+          className={`group/preview block min-w-0 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
           style={{
             transform: "perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
-            transition: "transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1)",
+            transition: "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
           <BrowserMockup
             kind={project.mockup}
             host={host}
             screenshot={project.screenshot}
-            active={hover || inView}
+            active={!reduceMotion && (hover || inView)}
           />
         </a>
 
@@ -293,6 +300,6 @@ function ProjectPanel({
           </div>
         </div>
       </div>
-    </article>
+    </m.article>
   );
 }

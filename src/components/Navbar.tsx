@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { m, useReducedMotion } from "framer-motion";
 import { useT } from "@/context/LanguageContext";
 import { NAV_LINKS, RESUME_LABEL, UI_LABELS } from "@/data/content";
 import { SITE } from "@/data/site";
+import { EASE } from "@/lib/motion";
 import LanguageToggle from "./LanguageToggle";
 
 export default function Navbar() {
@@ -12,7 +14,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [dark, setDark] = useState(false);
-  const bar = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
@@ -23,11 +25,6 @@ export default function Navbar() {
         return r.top <= 32 && r.bottom >= 32;
       });
       setDark(over);
-      // Thin reading-progress line under the bar
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar.current && max > 0) {
-        bar.current.style.transform = `scaleX(${Math.min(window.scrollY / max, 1)})`;
-      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -98,13 +95,27 @@ export default function Navbar() {
                 <a
                   href={`#${link.id}`}
                   aria-current={active === link.id ? "true" : undefined}
-                  className={`relative py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left ${dark && !open ? "after:bg-paper hover:text-paper" : "after:bg-ink hover:text-ink"} after:transition-transform after:duration-300 ${
+                  className={`relative py-1 text-sm transition-colors duration-300 ease-editorial after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left ${dark && !open ? "after:bg-paper hover:text-paper" : "after:bg-ink hover:text-ink"} after:transition-transform after:duration-300 ${
                     active === link.id
-                      ? `${dark && !open ? "text-paper" : "text-ink"} after:scale-x-100`
+                      ? `${dark && !open ? "text-paper" : "text-ink"} after:scale-x-0`
                       : `${dark && !open ? "text-sand" : "text-muted"} after:scale-x-0 hover:after:scale-x-100`
                   }`}
                 >
                   {t(link.label)}
+                  {active === link.id &&
+                    (reduceMotion ? (
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 -bottom-0.5 h-px ${dark && !open ? "bg-paper" : "bg-ink"}`}
+                      />
+                    ) : (
+                      <m.span
+                        aria-hidden="true"
+                        layoutId="active-section-underline"
+                        transition={{ duration: 0.38, ease: EASE }}
+                        className={`absolute inset-x-0 -bottom-0.5 h-px ${dark && !open ? "bg-paper" : "bg-ink"}`}
+                      />
+                    ))}
                 </a>
               </li>
             ))}
@@ -114,7 +125,7 @@ export default function Navbar() {
             <a
               href={SITE.resumeUrl}
               download
-              className={`hidden rounded-full border px-4 py-1.5 text-sm transition-colors md:inline-block ${
+              className={`hidden whitespace-nowrap rounded-full border px-4 py-1.5 text-sm transition-colors md:inline-block ${
                 dark && !open
                   ? "border-paper hover:bg-paper hover:text-ink"
                   : "border-ink hover:bg-ink hover:text-paper"
@@ -137,12 +148,6 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
-
-      <div
-        ref={bar}
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent"
-      />
 
       {open && (
         <ul id="mobile-menu" className="border-t border-line px-6 pb-6 pt-2 md:hidden">

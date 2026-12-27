@@ -6,6 +6,8 @@ import "@fontsource-variable/jetbrains-mono";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { SITE } from "@/data/site";
 import { getSiteUrl } from "@/lib/site-url";
+import MotionProvider from "@/components/MotionProvider";
+import ScrollProgress from "@/components/ScrollProgress";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,20 +39,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F1EDE6",
+  themeColor: "#F1F0ED",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="overflow-x-clip">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
         >
           Skip to content
         </a>
-        <LanguageProvider>{children}</LanguageProvider>
+        <MotionProvider>
+          <LanguageProvider>
+            <ScrollProgress />
+            {children}
+          </LanguageProvider>
+        </MotionProvider>
       </body>
     </html>
   );

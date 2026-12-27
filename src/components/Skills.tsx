@@ -8,7 +8,7 @@ export default function Skills() {
   const t = useT();
 
   return (
-    <section id="skills" className="scroll-mt-16 border-t border-line py-28 md:py-44">
+    <section id="skills" className="section-rhythm scroll-mt-16 py-24 md:py-32">
       <div className="mx-auto grid max-w-[88rem] gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-x-10">
         <p className="eyebrow lg:col-span-3">03 — {t(SKILLS.label)}</p>
 
