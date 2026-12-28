@@ -72,7 +72,7 @@ export default function Hero() {
       {/* Decorative wordmark, sits behind the portrait (decorative, hidden from screen readers) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[8svh] flex select-none justify-center">
         <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(4.5rem,17vw,17rem)] font-extrabold uppercase leading-[0.8] tracking-[-0.02em] text-transparent">
-          PORTFOLIO
+          YASSINE
         </span>
       </div>
 

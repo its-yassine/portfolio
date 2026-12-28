@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useState, type PointerEvent, type ReactNode } from "react";
 import {
   AnimatePresence,
   motion,
@@ -11,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useT } from "@/context/LanguageContext";
-import { PROJECTS, PROJECTS_UI, UI_LABELS } from "@/data/content";
+import { PROJECTS, PROJECTS_UI } from "@/data/content";
 import { SITE } from "@/data/site";
 import BrowserMockup from "./BrowserMockup";
 
@@ -20,7 +20,6 @@ const TILT = 5; // degrees, hard cap for the pointer tilt
 
 /**
  * Preview frame that tilts toward the pointer (capped at ±TILT degrees).
- * The frame sits at the back, the glass sheen and border highlight sit in front.
  * Tilt and sheen are off for touch input and reduced motion.
  */
 function TiltPreview({
@@ -63,11 +62,9 @@ function TiltPreview({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-      className="group relative block min-w-0 rounded-2xl lg:col-span-7"
+      className="group relative block min-w-0 rounded-2xl"
     >
-      <div style={reduce ? undefined : { transform: "translateZ(30px)" }}>
-        {children}
-      </div>
+      <div style={reduce ? undefined : { transform: "translateZ(30px)" }}>{children}</div>
       {!reduce && (
         <motion.div
           className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 shadow-[inset_0_0_0_1px_rgba(245,244,240,0.22)] transition-opacity duration-500 group-hover:opacity-100"
@@ -79,61 +76,17 @@ function TiltPreview({
 }
 
 /**
- * Full-width project slideshow. Arrows, dots and the arrow keys change slide.
- * Slides turn in 3D as they change; the preview tilts toward the pointer.
+ * Projects as a stacked accordion. One row is open at a time; the open row shows
+ * its text on the left and its live preview on the right. Opening another row
+ * closes the previous one in place.
  */
 export default function ProjectCarousel() {
   const t = useT();
   const reduce = useReducedMotion() ?? false;
-  const [index, setIndex] = useState(0);
-  const [dir, setDir] = useState(1);
-  const total = PROJECTS.length;
-  const project = PROJECTS[index];
-  const isApi = project.kind === "api";
-  const host = new URL(project.liveUrl).host;
-
-  const go = (n: number) => {
-    const target = (n + total) % total;
-    // Shortest way round the loop decides which side the slide comes from
-    const forward = (target - index + total) % total <= total / 2;
-    setDir(forward ? 1 : -1);
-    setIndex(target);
-  };
-
-  const onKey = (e: KeyboardEvent<HTMLElement>) => {
-    if (e.key === "ArrowRight") go(index + 1);
-    if (e.key === "ArrowLeft") go(index - 1);
-  };
-
-  // Slides turn about the Y axis and scale in from the side they move toward.
-  // No filter here: a CSS filter would flatten the 3D stacking.
-  const variants = {
-    enter: (d: number) => ({
-      x: reduce ? 0 : d * 56,
-      rotateY: reduce ? 0 : d * -14,
-      scale: reduce ? 1 : 0.96,
-      opacity: 0,
-    }),
-    center: { x: 0, rotateY: 0, scale: 1, opacity: 1 },
-    exit: (d: number) => ({
-      x: reduce ? 0 : d * -56,
-      rotateY: reduce ? 0 : d * 14,
-      scale: reduce ? 1 : 0.96,
-      opacity: 0,
-    }),
-  };
-
-  const btn =
-    "grid h-11 w-11 place-items-center rounded-full border border-line bg-paper/70 text-ink backdrop-blur transition-colors hover:border-ink";
+  const [open, setOpen] = useState(0);
 
   return (
-    <section
-      id="projects"
-      aria-roledescription="carousel"
-      aria-label={t(PROJECTS_UI.label)}
-      onKeyDown={onKey}
-      className="scroll-mt-20 overflow-x-clip px-6 py-24 md:px-10 md:py-32"
-    >
+    <section id="projects" aria-label={t(PROJECTS_UI.label)} className="scroll-mt-20 overflow-x-clip px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-[90rem]">
         <div className="text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
@@ -148,48 +101,105 @@ export default function ProjectCarousel() {
           </h2>
         </div>
 
-        {/* overflow-clip (not hidden) so the 3D children are not flattened */}
-        <div
-          className="relative mt-12 overflow-clip rounded-[32px] border border-line bg-card md:rounded-[40px]"
-          style={{ perspective: 1200 }}
+        <ul className="mx-auto mt-12 flex max-w-6xl flex-col gap-4 md:gap-5">
+          {PROJECTS.map((project, i) => (
+            <ProjectRow
+              key={project.name}
+              index={i}
+              project={project}
+              isOpen={open === i}
+              reduce={reduce}
+              onToggle={() => setOpen(open === i ? -1 : i)}
+            />
+          ))}
+        </ul>
+
+        <p className="mt-10 text-center">
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill border border-line text-ink hover:border-ink"
+          >
+            {t(PROJECTS_UI.cliPre)}
+            {t(PROJECTS_UI.cliLink)} <span aria-hidden="true">↗</span>
+            <span className="sr-only"> {t(PROJECTS_UI.newTab)}</span>
+          </a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+type Project = (typeof PROJECTS)[number];
+
+function ProjectRow({
+  project,
+  index,
+  isOpen,
+  reduce,
+  onToggle,
+}: {
+  project: Project;
+  index: number;
+  isOpen: boolean;
+  reduce: boolean;
+  onToggle: () => void;
+}) {
+  const t = useT();
+  const isApi = project.kind === "api";
+  const host = new URL(project.liveUrl).host;
+  const btnId = `project-btn-${index}`;
+  const panelId = `project-panel-${index}`;
+  const number = String(index + 1).padStart(2, "0");
+
+  return (
+    <motion.li
+      layout={!reduce}
+      transition={{ layout: { duration: reduce ? 0 : 0.6, ease: EASE } }}
+      className={`overflow-clip rounded-[24px] border bg-card transition-colors duration-300 md:rounded-[32px] ${
+        isOpen ? "border-ink/25" : "border-line hover:border-muted"
+      }`}
+    >
+      <h3>
+        <button
+          id={btnId}
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={onToggle}
+          className="flex w-full items-center justify-between gap-6 p-6 text-left md:p-8"
         >
-          {/* Outlined background numeral, decorative */}
+          <span className="flex min-w-0 items-baseline gap-4">
+            <span className="font-mono text-xs text-accent">{number} /</span>
+            <span className="truncate font-display text-[clamp(1.5rem,3.2vw,2.6rem)] font-extrabold uppercase leading-none tracking-[-0.01em]">
+              {project.name}
+            </span>
+          </span>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -left-2 -top-8 select-none font-display text-[clamp(10rem,30vw,26rem)] font-extrabold leading-none text-transparent"
-            style={{ WebkitTextStroke: "1px rgba(245,244,240,0.14)" }}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-ink"
           >
-            {String(index + 1).padStart(2, "0")}
+            {isOpen ? "−" : "+"}
           </span>
+        </button>
+      </h3>
 
-          <AnimatePresence mode="wait" custom={dir} initial={false}>
-            <motion.div
-              key={project.name}
-              custom={dir}
-              variants={variants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: reduce ? 0 : 0.8, ease: EASE }}
-              style={{ transformStyle: "preserve-3d" }}
-              className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14"
-            >
-              {/* Text, sitting slightly forward of the card */}
-              <div
-                className="flex flex-col justify-end lg:col-span-5"
-                style={reduce ? undefined : { transform: "translateZ(12px)" }}
-              >
-                <p className="font-mono text-xs text-muted [font-variant-numeric:tabular-nums_slashed-zero]">
-                  {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                  <span className="mx-3 text-line">|</span>
-                  {t(isApi ? PROJECTS_UI.liveApi : PROJECTS_UI.live)}
-                </p>
-                <h3 className="mt-4 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.015em]">
-                  {project.name}
-                </h3>
-                <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink/80 md:text-base">
-                  {t(project.summary)}
-                </p>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            id={panelId}
+            role="region"
+            aria-labelledby={btnId}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.6, ease: EASE }}
+            className="overflow-hidden"
+          >
+            <div className="grid grid-cols-1 gap-10 px-6 pb-8 md:px-8 md:pb-10 lg:grid-cols-12 lg:gap-12">
+              <div className="flex flex-col justify-center lg:col-span-5">
+                <p className="max-w-md text-[15px] leading-relaxed text-ink/80 md:text-base">{t(project.summary)}</p>
 
                 <ul className="mt-6 space-y-2 text-sm text-ink/70">
                   {project.points.map((p, i) => (
@@ -206,7 +216,6 @@ export default function ProjectCarousel() {
                   ))}
                 </p>
 
-                {/* Links on every slide */}
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href={project.liveUrl}
@@ -229,58 +238,15 @@ export default function ProjectCarousel() {
                 </div>
               </div>
 
-              {/* Preview */}
-              <TiltPreview href={project.liveUrl} reduce={reduce}>
-                <BrowserMockup kind={project.mockup} host={host} screenshot={project.screenshot} active />
-              </TiltPreview>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Controls */}
-        <div className="mt-6 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={() => go(index - 1)} aria-label={t(UI_LABELS.prev)} className={btn}>
-              <span aria-hidden="true">←</span>
-            </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label={t(UI_LABELS.next)} className={btn}>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {PROJECTS.map((p, i) => (
-              <button
-                key={p.name}
-                type="button"
-                onClick={() => go(i)}
-                aria-label={`${t(UI_LABELS.slide)}: ${p.name}`}
-                aria-current={i === index ? "true" : undefined}
-                className="grid h-6 w-6 place-items-center"
-              >
-                <span
-                  className={`block h-1.5 rounded-full transition-all duration-500 ${
-                    i === index ? "w-8 bg-ink" : "w-1.5 bg-line hover:bg-muted"
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <p className="mt-10 text-center text-sm text-muted">
-          {t(PROJECTS_UI.cliPre)}
-          <a
-            href={SITE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-muted/50 underline-offset-[5px] transition-colors hover:text-ink hover:decoration-ink"
-          >
-            {t(PROJECTS_UI.cliLink)}
-            <span className="sr-only"> {t(PROJECTS_UI.newTab)}</span>
-          </a>
-        </p>
-      </div>
-    </section>
+              <div className="min-w-0 lg:col-span-7" style={{ perspective: 1200 }}>
+                <TiltPreview href={project.liveUrl} reduce={reduce}>
+                  <BrowserMockup kind={project.mockup} host={host} screenshot={project.screenshot} active={isOpen} />
+                </TiltPreview>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.li>
   );
 }
