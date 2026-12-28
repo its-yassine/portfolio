@@ -69,7 +69,14 @@ export default function Hero() {
         }}
       />
 
-      {/* Portrait cut-out, centred and anchored to the bottom */}
+      {/* Decorative wordmark, sits behind the portrait (decorative, hidden from screen readers) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[8svh] flex select-none justify-center">
+        <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(4.5rem,17vw,17rem)] font-extrabold uppercase leading-[0.8] tracking-[-0.02em] text-transparent">
+          PORTFOLIO
+        </span>
+      </div>
+
+      {/* Portrait cut-out, centred and anchored to the bottom, in front of the wordmark */}
       <motion.div
         {...(reduce
           ? {}
@@ -78,7 +85,7 @@ export default function Hero() {
               animate: { opacity: 1, filter: "blur(0px)", y: 0 },
               transition: { duration: 1.3, delay: 0.25, ease: EASE },
             })}
-        className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center"
+        className="pointer-events-none absolute inset-x-0 top-[6svh] z-[1] flex justify-center md:top-[4svh]"
       >
         <img
           src="/portrait.webp"
@@ -87,7 +94,7 @@ export default function Hero() {
           height={1165}
           fetchPriority="high"
           decoding="async"
-          className="block h-[70svh] w-auto max-w-none select-none object-contain grayscale-[0.2] contrast-[1.05] sm:h-[84svh] md:h-[94svh]"
+          className="block h-[58svh] w-auto max-w-none select-none object-contain grayscale-[0.2] contrast-[1.05] sm:h-[66svh] md:h-[70svh]"
           style={{
             transform:
               "translate3d(calc(var(--mx) * 10px), calc(var(--sy) * 0.12px + var(--my) * 6px), 0)",
@@ -99,10 +106,10 @@ export default function Hero() {
       {/* Veil: darkens the lower half and the edges so text sits on black */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-0"
+        className="pointer-events-none absolute inset-0 z-[2]"
         style={{
           background:
-            "linear-gradient(to top, #0A0A0A 8%, rgba(10,10,10,0.72) 38%, rgba(10,10,10,0.1) 70%, rgba(10,10,10,0.35) 100%)",
+            "radial-gradient(90% 75% at 50% 45%, transparent 55%, rgba(10,10,10,0.7) 100%), linear-gradient(to top, #0A0A0A 8%, rgba(10,10,10,0.72) 38%, rgba(10,10,10,0.1) 70%, transparent 100%)",
         }}
       />
 
@@ -117,14 +124,14 @@ export default function Hero() {
 
         <motion.h1
           {...rise(0.22)}
-          className="mt-6 font-display text-[clamp(4rem,13vw,11rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.02em] text-ink"
+          className="mt-5 font-display text-[clamp(2.6rem,7.2vw,6.5rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-ink"
           style={{
             transform:
               "translate3d(calc(var(--mx) * -6px), calc(var(--sy) * -0.04px + var(--my) * -3px), 0)",
           }}
         >
-          Yassine
-          <span className="mt-1 block font-serif text-[0.62em] italic normal-case leading-none tracking-[-0.01em] text-accent">
+          Yassine{" "}
+          <span className="font-serif text-[1.1em] italic normal-case tracking-[-0.01em] text-accent">
             El Mourabit
           </span>
         </motion.h1>
