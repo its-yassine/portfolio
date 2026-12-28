@@ -81,9 +81,9 @@ export default function Projects() {
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
         <Reveal>
-          <p className="eyebrow !text-sand">01 — {t(PROJECTS_UI.label)}</p>
+          <p className="eyebrow !text-sand text-center">01 — {t(PROJECTS_UI.label)}</p>
         </Reveal>
-        <h2 className="mt-6 max-w-5xl font-serif text-[clamp(3rem,8vw,8rem)] leading-[0.93] tracking-[-0.02em]">
+        <h2 className="mx-auto mt-6 max-w-5xl text-center font-serif text-[clamp(3rem,8vw,8rem)] leading-[0.93] tracking-[-0.02em]">
           <RevealHeading>
             {t(PROJECTS_UI.title.pre)}
             <em className="text-glow">{t(PROJECTS_UI.title.em)}</em>

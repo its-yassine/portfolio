@@ -10,7 +10,7 @@ export default function Courses() {
   return (
     <section id="courses" className="scroll-mt-16 border-t border-line py-28 md:py-44">
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
-        <p className="eyebrow">04 — {t(COURSES_UI.label)}</p>
+        <p className="eyebrow text-center">04 — {t(COURSES_UI.label)}</p>
 
         <ol className="mt-12 border-t border-ink md:mt-16">
           {COURSES.map((c, i) => (
@@ -23,7 +23,7 @@ export default function Courses() {
           ))}
         </ol>
 
-        <p className="mt-10 text-sm text-muted">{t(COURSES_UI.note)}</p>
+        <p className="mt-10 text-center text-sm text-muted">{t(COURSES_UI.note)}</p>
       </div>
     </section>
   );

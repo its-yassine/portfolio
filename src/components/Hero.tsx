@@ -82,7 +82,7 @@ export default function Hero() {
 
         {/* Top line */}
         <div
-          className="fade-up relative z-20 flex items-center justify-between"
+          className="fade-up relative z-20 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center"
           style={{ ["--d" as string]: "0.1s" }}
         >
           <p className="eyebrow">{t(HERO.eyebrow)}</p>
@@ -98,7 +98,7 @@ export default function Hero() {
 
         {/* The name */}
         <h1
-          className="relative z-0 mt-8 font-serif text-[clamp(4.4rem,21vw,7.5rem)] leading-[0.86] tracking-[-0.025em] sm:text-[clamp(5rem,17vw,12rem)] lg:text-[clamp(7rem,min(15.2vw,27svh,13.7rem),22rem)]"
+          className="relative z-0 mt-8 text-center font-serif text-[clamp(4.4rem,21vw,7.5rem)] leading-[0.86] tracking-[-0.025em] sm:text-[clamp(5rem,17vw,12rem)] lg:text-[clamp(7rem,min(15.2vw,27svh,13.7rem),22rem)]"
           style={{
             transform:
               "translate3d(calc(var(--mx) * -8px), calc(var(--sy) * -0.05px + var(--my) * -4px), 0)",
@@ -163,12 +163,12 @@ export default function Hero() {
 
         {/* Intro and links */}
         <div
-          className="fade-up relative z-20 mt-8 max-w-md pb-10 lg:mt-auto lg:pb-12 lg:pt-8"
+          className="fade-up relative z-20 mx-auto mt-8 max-w-md pb-10 text-center lg:mx-0 lg:ml-[4%] lg:mt-auto lg:max-w-[44%] lg:pb-12 lg:pt-8"
           style={{ ["--d" as string]: "0.6s" }}
         >
           <p className="text-base leading-relaxed text-ink/80 md:text-[17px]">{t(HERO.intro)}</p>
 
-          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
             <span>{t(HERO.focusLabel)}</span>
             <span aria-hidden="true">—</span>
             {HERO.focus.map((f, i) => (
@@ -179,7 +179,7 @@ export default function Hero() {
             ))}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
             <Magnetic>
               <a href="#projects" className="pill bg-ink text-paper hover:bg-accent">
                 {t(HERO.explore)} <span aria-hidden="true">↓</span>
@@ -191,7 +191,7 @@ export default function Hero() {
               </a>
             )}
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
               GitHub ↗<span className="sr-only"> {t(UI_LABELS.newTab)}</span>
             </a>

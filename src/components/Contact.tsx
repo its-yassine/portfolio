@@ -31,9 +31,9 @@ export default function Contact() {
   return (
     <section id="contact" data-dark="" className="scroll-mt-16 bg-ink py-28 text-paper md:py-44">
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
-        <p className="eyebrow !text-sand">05 — {t(CONTACT.label)}</p>
+        <p className="eyebrow !text-sand text-center">05 — {t(CONTACT.label)}</p>
 
-        <h2 className="mt-8 max-w-5xl font-serif text-[clamp(3.2rem,8.4vw,8.6rem)] leading-[0.93] tracking-[-0.02em]">
+        <h2 className="mx-auto mt-8 max-w-5xl text-center font-serif text-[clamp(3.2rem,8.4vw,8.6rem)] leading-[0.93] tracking-[-0.02em]">
           <RevealHeading>
             {t(CONTACT.title.pre)}
             <em className="text-glow">{t(CONTACT.title.em)}</em>
@@ -41,12 +41,12 @@ export default function Contact() {
         </h2>
 
         <Reveal>
-          <p className="mt-8 max-w-lg text-base leading-relaxed text-paper/80 md:text-lg">
+          <p className="mx-auto mt-8 max-w-lg text-center text-base leading-relaxed text-paper/80 md:text-lg">
             {t(CONTACT.message)}
           </p>
 
           {/* Email: big, with a copy button */}
-          <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-nightline pt-10">
+          <div className="mt-14 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 border-t border-nightline pt-10 text-center">
             <a
               href={`mailto:${SITE.email}`}
               className="break-all font-serif text-[clamp(1.7rem,4.4vw,4.4rem)] leading-tight underline decoration-nightline decoration-1 underline-offset-[10px] transition-colors hover:text-glow hover:decoration-glow"
@@ -65,7 +65,7 @@ export default function Contact() {
             </span>
           </div>
 
-          <ul className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
+          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm">
             {SITE.resumeUrl && (
               <li>
                 <Magnetic>
@@ -104,7 +104,9 @@ export default function Contact() {
             </li>
           </ul>
 
-          <LiveClock className="mt-16 text-sand" />
+          <div className="text-center">
+            <LiveClock className="mt-16 text-sand" />
+          </div>
         </Reveal>
       </div>
     </section>
