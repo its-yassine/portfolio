@@ -29,7 +29,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" data-dark="" className="scroll-mt-16 bg-ink py-28 text-paper md:py-44">
+    <section id="contact" className="scroll-mt-16 py-28 text-ink md:py-44">
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
         <p className="eyebrow !text-sand">05 — {t(CONTACT.label)}</p>
 
@@ -41,22 +41,22 @@ export default function Contact() {
         </h2>
 
         <Reveal>
-          <p className="mt-8 max-w-lg text-base leading-relaxed text-paper/80 md:text-lg">
+          <p className="mt-8 max-w-lg text-base leading-relaxed text-ink/80 md:text-lg">
             {t(CONTACT.message)}
           </p>
 
           {/* Email: big, with a copy button */}
-          <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-nightline pt-10">
+          <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line pt-10">
             <a
               href={`mailto:${SITE.email}`}
-              className="break-all font-serif text-[clamp(1.7rem,4.4vw,4.4rem)] leading-tight underline decoration-nightline decoration-1 underline-offset-[10px] transition-colors hover:text-glow hover:decoration-glow"
+              className="break-all font-serif text-[clamp(1.7rem,4.4vw,4.4rem)] leading-tight underline decoration-line decoration-1 underline-offset-[10px] transition-colors hover:text-glow hover:decoration-glow"
             >
               {SITE.email}
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="rounded-full border border-nightline px-4 py-1.5 text-sm transition-colors hover:border-paper"
+              className="rounded-full border border-line px-4 py-1.5 text-sm transition-colors hover:border-ink"
             >
               {copied ? t(CONTACT.copied) : t(CONTACT.copy)}
             </button>
@@ -69,7 +69,7 @@ export default function Contact() {
             {SITE.resumeUrl && (
               <li>
                 <Magnetic>
-                  <a href={SITE.resumeUrl} download className="pill bg-paper text-ink hover:bg-glow">
+                  <a href={SITE.resumeUrl} download className="pill whitespace-nowrap bg-ink text-paper hover:bg-sand">
                     {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
                   </a>
                 </Magnetic>

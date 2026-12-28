@@ -5,16 +5,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#F1EDE6", // page background (warm paper)
-        card: "#FBF9F5", // lighter surface (mockups)
-        ink: "#14120F", // main text
-        muted: "#6A645B", // secondary text
-        line: "#D8D2C6", // hairlines
-        accent: "#1F4A3F", // deep green, used sparingly
-        night: "#1B1814", // raised surface on dark sections
-        nightline: "#322D26", // hairlines on dark sections
-        sand: "#A8A093", // secondary text on dark sections
-        glow: "#8FC4B3", // accent green, lightened for dark backgrounds
+        // Dark base. Token names stay the same so components keep working.
+        paper: "#0A0A0A", // page background
+        card: "#141414", // raised surface (cards, mockups)
+        ink: "#F5F5F5", // main text
+        muted: "#878787", // secondary text
+        line: "#1F1F1F", // hairlines
+        accent: "#89AACC", // highlight blue, used only for accents and hover
+        night: "#141414", // raised surface
+        nightline: "#1F1F1F", // hairlines
+        sand: "#878787", // secondary text
+        glow: "#89AACC", // highlight blue
       },
       fontFamily: {
         serif: ['"Instrument Serif"', "Georgia", "serif"],

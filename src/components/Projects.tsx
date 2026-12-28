@@ -72,12 +72,46 @@ export default function Projects() {
     };
   }, []);
 
+  // Stacking: a card shrinks slightly while the next card slides over it (large screens only)
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-stack-card]"));
+    let raf = 0;
+    const update = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        // Where this card sticks, and how far the next card has come up to it
+        const stickTop = (5.5 + i * 1.1) * rem;
+        const gap = next.getBoundingClientRect().top - stickTop;
+        const covered = Math.min(1, Math.max(0, 1 - gap / (rem * 20)));
+        card.style.transform = `scale(${(1 - 0.06 * covered).toFixed(4)})`;
+      });
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <section
       ref={sectionRef}
       id="projects"
-      data-dark=""
-      className="scroll-mt-16 bg-ink py-28 text-paper md:py-40"
+      className="scroll-mt-16 py-28 text-ink md:py-40"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
         <Reveal>
@@ -102,13 +136,13 @@ export default function Projects() {
           ))}
         </div>
 
-        <p className="mt-20 border-t border-nightline pt-6 text-sm text-sand">
+        <p className="mt-20 border-t border-line pt-6 text-sm text-sand">
           {t(PROJECTS_UI.cliPre)}
           <a
             href={SITE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-paper hover:decoration-paper"
+            className="underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-ink hover:decoration-ink"
           >
             {t(PROJECTS_UI.cliLink)}
           </a>
@@ -119,7 +153,7 @@ export default function Projects() {
       <div
         ref={labelRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[110] rounded-full bg-paper px-3.5 py-1.5 text-xs text-ink opacity-0 transition-opacity duration-200"
+        className="pointer-events-none fixed left-0 top-0 z-[110] rounded-full bg-ink px-3.5 py-1.5 text-xs text-paper opacity-0 transition-opacity duration-200"
       />
     </section>
   );
@@ -179,7 +213,8 @@ function ProjectPanel({
   return (
     <article
       ref={articleRef}
-      className="group relative mb-8 border border-nightline bg-night p-6 sm:p-8 md:mb-12 lg:sticky lg:p-10"
+      data-stack-card
+      className="group relative mb-8 rounded-[32px] border border-line bg-card p-6 origin-top sm:p-8 md:mb-12 md:rounded-[40px] lg:sticky lg:p-10"
       style={{ top: `calc(5.5rem + ${index * 1.1}rem)` }}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
       onPointerLeave={() => {
@@ -200,9 +235,10 @@ function ProjectPanel({
           aria-hidden="true"
           data-cursor={cursorText}
           onPointerMove={onMove}
-          className={`block min-w-0 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
+          className={`tilt-card block min-w-0 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
           style={{
-            transform: "perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
+            transform:
+              "perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1))",
             transition: "transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1)",
           }}
         >
@@ -248,7 +284,7 @@ function ProjectPanel({
             </a>
           </h3>
 
-          <p className="mt-5 text-[15px] leading-relaxed text-paper/85 md:text-base">
+          <p className="mt-5 text-[15px] leading-relaxed text-ink/85 md:text-base">
             {t(project.summary)}
           </p>
 
@@ -271,7 +307,7 @@ function ProjectPanel({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pill bg-paper text-ink hover:bg-glow"
+                className="pill whitespace-nowrap border border-line bg-card/60 text-ink backdrop-blur-md hover:border-glow hover:bg-card"
               >
                 {t(project.kind === "api" ? PROJECTS_UI.docsApi : PROJECTS_UI.launch)} <span aria-hidden="true">↗</span>
                 <span className="sr-only">

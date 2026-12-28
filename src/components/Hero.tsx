@@ -26,7 +26,10 @@ export default function Hero() {
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        el.style.setProperty("--sy", String(Math.min(window.scrollY, window.innerHeight)));
+        const sy = Math.min(window.scrollY, window.innerHeight);
+        el.style.setProperty("--sy", String(sy));
+        // Progress for the hairline indicator, 0 at the top to 1 after one screen
+        el.style.setProperty("--p", String(sy / window.innerHeight));
       });
     };
     const onMove = (e: PointerEvent) => {
@@ -34,12 +37,30 @@ export default function Hero() {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", String(((e.clientX - r.left) / r.width - 0.5) * 2));
       el.style.setProperty("--my", String(((e.clientY - r.top) / r.height - 0.5) * 2));
+
+      // Magnet: the portrait leans gently toward the cursor when it is near
+      const box = portraitRef.current;
+      if (!box) return;
+      const pr = box.getBoundingClientRect();
+      const dx = e.clientX - (pr.left + pr.width / 2);
+      const dy = e.clientY - (pr.top + pr.height / 2);
+      const dist = Math.hypot(dx, dy);
+      const reach = 260;
+      const pull = dist < reach ? (1 - dist / reach) * 14 : 0;
+      box.style.setProperty("--ox", `${dist ? (dx / dist) * pull : 0}px`);
+      box.style.setProperty("--oy", `${dist ? (dy / dist) * pull : 0}px`);
+    };
+    const onLeave = () => {
+      portraitRef.current?.style.setProperty("--ox", "0px");
+      portraitRef.current?.style.setProperty("--oy", "0px");
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
     return () => {
       window.removeEventListener("scroll", onScroll);
       el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -62,6 +83,12 @@ export default function Hero() {
       style={{ ["--mx" as string]: 0, ["--my" as string]: 0, ["--sy" as string]: 0 }}
     >
       <div className="relative mx-auto flex min-h-[100svh] max-w-[88rem] flex-col px-6 pt-24 md:px-10 md:pt-28">
+        {/* Hairline scroll indicator, decorative */}
+        <div aria-hidden="true" className="absolute bottom-4 left-6 z-30 md:left-10">
+          <span className="hairline block">
+            <span />
+          </span>
+        </div>
         {/* Disc behind everything (same box as the portrait, so it stays behind the head) */}
         <div
           aria-hidden="true"
@@ -70,7 +97,7 @@ export default function Hero() {
           <div className="absolute left-1/2 top-[33%] aspect-square w-[64%] -translate-x-1/2 -translate-y-1/2">
             <div className="fade-up h-full w-full" style={{ ["--d" as string]: "0.2s" }}>
               <div
-                className="h-full w-full rounded-full bg-[#E7DFD0]"
+                className="h-full w-full rounded-full bg-card"
                 style={{
                   transform:
                     "translate3d(calc(var(--mx) * -14px), calc(var(--sy) * 0.04px + var(--my) * -8px), 0)",
@@ -126,7 +153,8 @@ export default function Hero() {
             className="portrait-grain group max-lg:[-webkit-mask-image:linear-gradient(to_bottom,#000_80%,transparent)] max-lg:[mask-image:linear-gradient(to_bottom,#000_80%,transparent)] min-[1560px]:[-webkit-mask-image:linear-gradient(to_right,#000_80%,transparent_99%)] min-[1560px]:[mask-image:linear-gradient(to_right,#000_80%,transparent_99%)]"
             style={{
               transform:
-                "translate3d(calc(var(--mx) * 10px), calc(var(--sy) * 0.1px + var(--my) * 6px), 0)",
+                "translate3d(calc(var(--mx) * 10px + var(--ox, 0px)), calc(var(--sy) * 0.1px + var(--my) * 6px + var(--oy, 0px)), 0)",
+              transition: "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
               willChange: "transform",
             }}
           >
@@ -181,7 +209,7 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Magnetic>
-              <a href="#projects" className="pill bg-ink text-paper hover:bg-accent">
+              <a href="#projects" className="pill bg-ink text-paper hover:bg-sand">
                 {t(HERO.explore)} <span aria-hidden="true">↓</span>
               </a>
             </Magnetic>
