@@ -5,18 +5,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#F1EDE6", // page background (warm paper)
-        card: "#FBF9F5", // lighter surface (mockups)
-        ink: "#14120F", // main text
-        muted: "#6A645B", // secondary text
-        line: "#D8D2C6", // hairlines
-        accent: "#1F4A3F", // deep green, used sparingly
-        night: "#1B1814", // raised surface on dark sections
-        nightline: "#322D26", // hairlines on dark sections
-        sand: "#A8A093", // secondary text on dark sections
-        glow: "#8FC4B3", // accent green, lightened for dark backgrounds
+        // Editorial dark palette. Token names are unchanged so every section reads the same tokens.
+        paper: "#0A0A0A", // page background, matte black
+        card: "#111111", // surface for cards and mockups
+        ink: "#F5F4F0", // main text, warm off-white
+        muted: "#8C8A85", // secondary text, one warm grey
+        line: "#262624", // hairlines
+        accent: "#FF5A36", // single vermilion accent: CTA dot, hover, emphasis
+        night: "#111111", // raised surface
+        nightline: "#262624", // hairlines
+        sand: "#8C8A85", // secondary text
+        glow: "#FF5A36", // accent
       },
       fontFamily: {
+        display: ['"Barlow Condensed"', "Impact", "sans-serif"],
         serif: ['"Instrument Serif"', "Georgia", "serif"],
         sans: ['"Inter Variable"', "Inter", "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],

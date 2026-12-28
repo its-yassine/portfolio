@@ -6,7 +6,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
-    background: #f1ede6;
+    background: #0a0a0a;
     text-rendering: optimizeLegibility;
   }
   body {
@@ -22,10 +22,10 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: rgba(31, 74, 63, 0.18);
+    background: rgba(255, 90, 54, 0.3);
   }
   :focus-visible {
-    outline: 2px solid #1f4a3f;
+    outline: 2px solid #ff5a36;
     outline-offset: 3px;
     border-radius: 2px;
   }

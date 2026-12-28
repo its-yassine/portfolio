@@ -18,6 +18,9 @@ export const UI_LABELS = {
   close: { en: "Close", de: "Schließen" } as Text,
   email: { en: "Email", de: "E-Mail" } as Text,
   newTab: { en: "(opens in a new tab)", de: "(öffnet in neuem Tab)" } as Text,
+  prev: { en: "Previous project", de: "Vorheriges Projekt" } as Text,
+  next: { en: "Next project", de: "Nächstes Projekt" } as Text,
+  slide: { en: "Show project", de: "Projekt anzeigen" } as Text,
 };
 
 // Hero

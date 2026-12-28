@@ -1,136 +1,53 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useT } from "@/context/LanguageContext";
 import { NAV_LINKS, RESUME_LABEL, UI_LABELS } from "@/data/content";
 import { SITE } from "@/data/site";
 import LanguageToggle from "./LanguageToggle";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * Minimal top bar: brand mark, EN / DE, and a MENU trigger that opens a
+ * full-screen overlay with the section links in large display type.
+ */
 export default function Navbar() {
   const t = useT();
+  const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
-  const [dark, setDark] = useState(false);
-  const bar = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      // Is the bar currently over a dark section?
-      const over = Array.from(document.querySelectorAll<HTMLElement>("[data-dark]")).some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top <= 32 && r.bottom >= 32;
-      });
-      setDark(over);
-      // Thin reading-progress line under the bar
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar.current && max > 0) {
-        bar.current.style.transform = `scaleX(${Math.min(window.scrollY / max, 1)})`;
-      }
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Underline the link of the section currently in view
-  useEffect(() => {
-    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    sections.forEach((s) => observer.observe(s));
-    // Nothing is "active" while the hero is in view
-    const onScroll = () => window.scrollY < 200 && setActive("");
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
+  // Escape closes the menu, and the page scroll is locked while it is open
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        open
-          ? "bg-paper text-ink"
-          : dark
-            ? "bg-ink/80 text-paper backdrop-blur-md"
-            : scrolled
-              ? "bg-paper/85 backdrop-blur-md"
-              : ""
-      } ${
-        scrolled && !open
-          ? dark
-            ? "border-b border-nightline"
-            : "border-b border-line/70"
-          : "border-b border-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-[88rem] items-center justify-between px-6 md:px-10"
+        className="mx-auto flex h-20 max-w-[90rem] items-center justify-between px-6 md:px-10"
       >
-        <a href="#home" className="font-serif text-2xl italic leading-none tracking-tight">
+        <a href="#home" className="font-display text-2xl font-extrabold uppercase leading-none tracking-tight">
           {SITE.shortName}
           <span className="text-accent">.</span>
-          <span className="sr-only"> — {SITE.name}</span>
+          <span className="sr-only"> {SITE.name}</span>
         </a>
 
-        <div className="flex items-center gap-8">
-          <ul className="hidden items-center gap-8 md:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  aria-current={active === link.id ? "true" : undefined}
-                  className={`relative py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left ${dark && !open ? "after:bg-paper hover:text-paper" : "after:bg-ink hover:text-ink"} after:transition-transform after:duration-300 ${
-                    active === link.id
-                      ? `${dark && !open ? "text-paper" : "text-ink"} after:scale-x-100`
-                      : `${dark && !open ? "text-sand" : "text-muted"} after:scale-x-0 hover:after:scale-x-100`
-                  }`}
-                >
-                  {t(link.label)}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          {SITE.resumeUrl && (
-            <a
-              href={SITE.resumeUrl}
-              download
-              className={`hidden rounded-full border px-4 py-1.5 text-sm transition-colors md:inline-block ${
-                dark && !open
-                  ? "border-paper hover:bg-paper hover:text-ink"
-                  : "border-ink hover:bg-ink hover:text-paper"
-              }`}
-            >
-              {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
-            </a>
-          )}
-
-          <LanguageToggle dark={dark && !open} />
-
+        <div className="flex items-center gap-6">
+          <LanguageToggle />
           <button
             type="button"
-            className="-mr-2 p-2 text-sm md:hidden"
+            className="whitespace-nowrap font-mono text-[12px] uppercase tracking-[0.16em] text-ink transition-colors hover:text-accent"
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls="menu-overlay"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? t(UI_LABELS.close) : t(UI_LABELS.menu)}
@@ -138,39 +55,48 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <div
-        ref={bar}
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent"
-      />
-
-      {open && (
-        <ul id="mobile-menu" className="border-t border-line px-6 pb-6 pt-2 md:hidden">
-          {NAV_LINKS.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                onClick={() => setOpen(false)}
-                className="block border-b border-line py-4 font-serif text-3xl"
-              >
-                {t(link.label)}
-              </a>
-            </li>
-          ))}
-          {SITE.resumeUrl && (
-            <li>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="menu-overlay"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="fixed inset-0 z-40 flex flex-col justify-center bg-paper/[0.97] px-6 md:px-10"
+          >
+            <ul className="flex flex-col gap-2">
+              {NAV_LINKS.map((link, i) => (
+                <motion.li
+                  key={link.id}
+                  initial={reduce ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.08 + i * 0.05, ease: EASE }}
+                >
+                  <a
+                    href={`#${link.id}`}
+                    onClick={() => setOpen(false)}
+                    className="group flex items-baseline gap-4 font-display text-[clamp(3rem,9vw,7rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.01em] transition-colors hover:text-accent"
+                  >
+                    <span className="font-mono text-xs text-muted">0{i + 1}</span>
+                    {t(link.label)}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            {SITE.resumeUrl && (
               <a
                 href={SITE.resumeUrl}
                 download
                 onClick={() => setOpen(false)}
-                className="block py-4 font-serif text-3xl"
+                className="mt-10 w-fit whitespace-nowrap rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-ink"
               >
                 {t(RESUME_LABEL)} ↓
               </a>
-            </li>
-          )}
-        </ul>
-      )}
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
