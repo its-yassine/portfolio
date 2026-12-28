@@ -21,7 +21,7 @@ export default function About() {
   );
 
   return (
-    <section id="about" className="scroll-mt-16 py-28 md:py-44">
+    <section id="about" className="scroll-mt-16 bg-[#16161A] py-28 md:py-44">
       <div className="mx-auto max-w-[88rem] px-6 text-center md:px-10">
         <p className="eyebrow">02 — {t(ABOUT.label)}</p>
 

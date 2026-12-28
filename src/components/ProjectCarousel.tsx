@@ -86,7 +86,12 @@ export default function ProjectCarousel() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="projects" aria-label={t(PROJECTS_UI.label)} className="scroll-mt-20 overflow-x-clip px-6 py-24 md:px-10 md:py-32">
+    <section
+      id="projects"
+      aria-label={t(PROJECTS_UI.label)}
+      className="relative scroll-mt-20 overflow-x-clip bg-[#111114] px-6 py-24 md:px-10 md:py-32"
+      style={{ backgroundImage: "radial-gradient(70% 40% at 50% 0%, rgba(255,90,54,0.07), transparent 70%)" }}
+    >
       <div className="mx-auto max-w-[90rem]">
         <div className="text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
@@ -197,7 +202,13 @@ function ProjectRow({
             transition={{ duration: reduce ? 0 : 0.6, ease: EASE }}
             className="overflow-hidden"
           >
-            <div className="grid grid-cols-1 gap-10 px-6 pb-8 md:px-8 md:pb-10 lg:grid-cols-12 lg:gap-12">
+            <motion.div
+              initial={{ y: -10, scale: 0.985 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: -6, scale: 0.985 }}
+              transition={{ duration: reduce ? 0 : 0.6, ease: EASE }}
+              className="grid grid-cols-1 gap-10 px-6 pb-8 md:px-8 md:pb-10 lg:grid-cols-12 lg:gap-12"
+            >
               <div className="flex flex-col justify-center lg:col-span-5">
                 <p className="max-w-md text-[15px] leading-relaxed text-ink/80 md:text-base">{t(project.summary)}</p>
 
@@ -243,7 +254,7 @@ function ProjectRow({
                   <BrowserMockup kind={project.mockup} host={host} screenshot={project.screenshot} active={isOpen} />
                 </TiltPreview>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -9,7 +9,7 @@ export default function Courses() {
   const t = useT();
 
   return (
-    <section id="courses" className="scroll-mt-16 border-t border-line py-28 md:py-44">
+    <section id="courses" className="scroll-mt-16 border-t border-line bg-[#111114] py-28 md:py-44">
       <div className="mx-auto max-w-[88rem] px-6 text-center md:px-10">
         <p className="eyebrow">04 — {t(COURSES_UI.label)}</p>
 

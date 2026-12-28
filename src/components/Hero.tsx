@@ -9,9 +9,10 @@ import { SITE } from "@/data/site";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Full-bleed first screen. Back to front: matte black with one warm glow, the
- * portrait cut-out centred, a veil that darkens the bottom so the text reads,
- * then the text block. The portrait leans slightly with the mouse and scroll.
+ * Full-bleed first screen. Back to front: matte black with one warm glow, the full
+ * name as a giant wordmark, the portrait cut-out in front of it, a veil that darkens
+ * the bottom, then the subtitle and buttons below the chin. The name is visible only
+ * once (the wordmark); a visually hidden h1 keeps it for screen readers.
  */
 export default function Hero() {
   const t = useT();
@@ -59,6 +60,9 @@ export default function Hero() {
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-paper"
       style={{ ["--mx" as string]: 0, ["--my" as string]: 0, ["--sy" as string]: 0 }}
     >
+      {/* Visually hidden heading keeps the name available to screen readers */}
+      <h1 className="sr-only">Yassine El Mourabit</h1>
+
       {/* Atmosphere: one warm glow behind the head, no hard shapes */}
       <div
         aria-hidden="true"
@@ -69,14 +73,17 @@ export default function Hero() {
         }}
       />
 
-      {/* Decorative wordmark, sits behind the portrait (decorative, hidden from screen readers) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[8svh] flex select-none justify-center">
-        <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(4.5rem,17vw,17rem)] font-extrabold uppercase leading-[0.8] tracking-[-0.02em] text-transparent">
+      {/* Decorative full-name wordmark, behind the portrait (hidden from screen readers) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[6svh] flex select-none flex-col items-center md:top-[5svh]">
+        <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(3.6rem,11.5vw,12rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.02em] text-transparent">
           YASSINE
+        </span>
+        <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(3.6rem,11.5vw,12rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.02em] text-transparent">
+          EL MOURABIT
         </span>
       </div>
 
-      {/* Portrait cut-out, centred and anchored to the bottom, in front of the wordmark */}
+      {/* Portrait cut-out, centred, in front of the wordmark */}
       <motion.div
         {...(reduce
           ? {}
@@ -114,37 +121,12 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col items-center justify-end px-6 pb-16 pt-28 text-center md:px-10 md:pb-20">
-        <motion.p
-          {...rise(0.1)}
-          className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted flex items-center gap-3"
-        >
-          <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />
-          {t(HERO.open)}
-        </motion.p>
-
-        <motion.h1
-          {...rise(0.22)}
-          className="mt-5 font-display text-[clamp(2.6rem,7.2vw,6.5rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-ink"
-          style={{
-            transform:
-              "translate3d(calc(var(--mx) * -6px), calc(var(--sy) * -0.04px + var(--my) * -3px), 0)",
-          }}
-        >
-          Yassine{" "}
-          <span className="font-serif text-[1.1em] italic normal-case tracking-[-0.01em] text-accent">
-            El Mourabit
-          </span>
-        </motion.h1>
-
-        <motion.p {...rise(0.36)} className="mt-6 max-w-xl text-base text-ink/80 md:text-lg">
+        <motion.p {...rise(0.22)} className="max-w-xl text-base text-ink/80 md:text-lg">
           {t(HERO.eyebrow)}
         </motion.p>
 
-        <motion.div {...rise(0.5)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#projects"
-            className="pill whitespace-nowrap bg-ink text-paper hover:bg-muted"
-          >
+        <motion.div {...rise(0.36)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a href="#projects" className="pill whitespace-nowrap bg-ink text-paper hover:bg-muted">
             {t(HERO.explore)} <span aria-hidden="true">↓</span>
           </a>
           {SITE.resumeUrl && (
@@ -157,13 +139,6 @@ export default function Hero() {
             </a>
           )}
         </motion.div>
-
-        <motion.p
-          {...rise(0.62)}
-          className="mt-10 font-mono text-[11px] uppercase tracking-[0.16em] text-muted [font-variant-numeric:tabular-nums_slashed-zero]"
-        >
-          {t(HERO.location)}
-        </motion.p>
       </div>
     </section>
   );

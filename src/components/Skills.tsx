@@ -9,7 +9,7 @@ export default function Skills() {
   const t = useT();
 
   return (
-    <section id="skills" className="scroll-mt-16 border-t border-line py-28 md:py-44">
+    <section id="skills" className="scroll-mt-16 border-t border-line bg-[#0E0E10] py-28 md:py-44">
       <div className="mx-auto max-w-[88rem] px-6 md:px-10">
         <p className="eyebrow text-center">03 — {t(SKILLS.label)}</p>
 
