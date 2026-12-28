@@ -6,14 +6,14 @@ const config: Config = {
     extend: {
       colors: {
         // Editorial dark palette. Token names are unchanged so every section reads the same tokens.
-        paper: "#0A0A0A", // page background, matte black
-        card: "#1B1B21", // surface for cards and mockups, lifted off the black
+        paper: "#0E0E10", // deepest charcoal page background
+        card: "#1A1A1F", // raised charcoal surface
         ink: "#F5F4F0", // main text, warm off-white
         muted: "#8C8A85", // secondary text, one warm grey
         line: "#2E2E36", // hairlines
         accent: "#FF5A36", // single vermilion accent: CTA dot, hover, emphasis
-        night: "#111111", // raised surface
-        nightline: "#262624", // hairlines
+        night: "#16161A", // intermediate charcoal surface
+        nightline: "#2E2E36", // subtle hairline borders
         sand: "#8C8A85", // secondary text
         glow: "#FF5A36", // accent
       },

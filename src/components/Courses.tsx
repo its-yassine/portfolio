@@ -43,7 +43,7 @@ function CourseCard({
   return (
     <li className="h-full">
       <Reveal delay={delay} className="h-full">
-        <article className="flex h-full flex-col rounded-[24px] border border-line bg-card p-7 transition-colors duration-300 hover:border-ink md:p-9">
+        <article className="flex h-full flex-col rounded-[18px] border border-[#2E2E36] bg-[#1A1A1F] p-7 transition-colors duration-300 hover:border-[#5A5962] md:p-9">
           <span className="font-mono text-xs text-muted">{number}</span>
 
           <h3 className="mt-6 font-serif text-[clamp(2rem,3vw,2.8rem)] leading-[1.08] tracking-[-0.01em]">

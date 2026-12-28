@@ -6,11 +6,11 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
-    background: #0a0a0a;
+    background: #0E0E10;
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-[#0E0E10] font-sans text-[#F5F4F0] antialiased;
     font-feature-settings: "cv11", "ss03";
   }
   h1,

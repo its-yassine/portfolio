@@ -89,7 +89,7 @@ export default function ProjectCarousel() {
     <section
       id="projects"
       aria-label={t(PROJECTS_UI.label)}
-      className="relative scroll-mt-20 overflow-x-clip bg-[#111114] px-6 py-24 md:px-10 md:py-32"
+      className="relative scroll-mt-20 overflow-x-clip border-y border-[#2E2E36] bg-[#111114] px-6 py-24 md:px-10 md:py-32"
       style={{ backgroundImage: "radial-gradient(70% 40% at 50% 0%, rgba(255,90,54,0.07), transparent 70%)" }}
     >
       <div className="mx-auto max-w-[90rem]">
@@ -162,8 +162,8 @@ function ProjectRow({
     <motion.li
       layout={!reduce}
       transition={{ layout: { duration: reduce ? 0 : 0.6, ease: EASE } }}
-      className={`overflow-clip rounded-[24px] border bg-card transition-colors duration-300 md:rounded-[32px] ${
-        isOpen ? "border-ink/25" : "border-line hover:border-muted"
+      className={`overflow-clip rounded-[18px] border bg-[#1A1A1F] shadow-[0_18px_55px_-42px_rgba(0,0,0,0.9)] transition-colors duration-300 md:rounded-[22px] ${
+        isOpen ? "border-[#55545D]" : "border-[#2E2E36] hover:border-[#55545D]"
       }`}
     >
       <h3>
@@ -173,7 +173,7 @@ function ProjectRow({
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-6 p-6 text-left md:p-8"
+          className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left md:px-7 md:py-6"
         >
           <span className="flex min-w-0 items-baseline gap-4">
             <span className="font-mono text-xs text-accent">{number} /</span>
@@ -183,7 +183,7 @@ function ProjectRow({
           </span>
           <span
             aria-hidden="true"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-ink"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#3A3A42] bg-[#151519] text-[#F5F4F0]"
           >
             {isOpen ? "−" : "+"}
           </span>
@@ -207,7 +207,7 @@ function ProjectRow({
               animate={{ y: 0, scale: 1 }}
               exit={{ y: -6, scale: 0.985 }}
               transition={{ duration: reduce ? 0 : 0.6, ease: EASE }}
-              className="grid grid-cols-1 gap-10 px-6 pb-8 md:px-8 md:pb-10 lg:grid-cols-12 lg:gap-12"
+              className="grid grid-cols-1 gap-8 border-t border-[#2E2E36] px-5 pb-6 pt-6 md:px-7 md:pb-8 lg:grid-cols-12 lg:gap-10"
             >
               <div className="flex flex-col justify-center lg:col-span-5">
                 <p className="max-w-md text-[15px] leading-relaxed text-ink/80 md:text-base">{t(project.summary)}</p>
@@ -221,7 +221,7 @@ function ProjectRow({
                   ))}
                 </ul>
 
-                <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                <p className="mt-6 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#C3C0C0]">
                   {project.stack.map((s) => (
                     <span key={s}>{s}</span>
                   ))}
@@ -232,7 +232,7 @@ function ProjectRow({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pill whitespace-nowrap bg-ink text-paper hover:bg-muted"
+                    className="pill whitespace-nowrap bg-[#F1EFEB] text-[#111114] hover:bg-white"
                   >
                     {t(isApi ? PROJECTS_UI.docsApi : PROJECTS_UI.launch)} <span aria-hidden="true">↗</span>
                     <span className="sr-only"> {t(PROJECTS_UI.newTab)}</span>
@@ -241,7 +241,7 @@ function ProjectRow({
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pill whitespace-nowrap border border-line text-ink hover:border-ink"
+                    className="pill whitespace-nowrap border border-[#45454D] bg-[#17171B] text-[#F5F4F0] hover:border-[#F5F4F0]"
                   >
                     {t(PROJECTS_UI.source)} <span aria-hidden="true">↗</span>
                     <span className="sr-only"> {t(PROJECTS_UI.newTab)}</span>

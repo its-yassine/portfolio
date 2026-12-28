@@ -18,7 +18,7 @@ export default function Skills() {
             {SKILLS.groups.map((g, i) => (
               <article
                 key={i}
-                className="flex h-full flex-col rounded-[24px] border border-line bg-card p-7 transition-colors duration-300 hover:border-ink md:p-8"
+                className="flex h-full flex-col rounded-[18px] border border-[#2E2E36] bg-[#1A1A1F] p-7 transition-colors duration-300 hover:border-[#5A5962] md:p-8"
               >
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{t(g.title)}</h3>
                 <ul className="mt-6 flex flex-1 flex-wrap content-start gap-x-6 gap-y-3 font-serif text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.1] tracking-[-0.01em]">

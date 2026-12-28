@@ -31,11 +31,11 @@ export default function About() {
           parts={parts}
         />
 
-        <Reveal className="mx-auto mt-20 max-w-2xl border-t border-line pt-10 md:mt-28">
+        <Reveal className="mx-auto mt-20 max-w-2xl border-t border-[#2E2E36] pt-10 md:mt-28">
           <p className="text-base leading-relaxed text-ink/80 md:text-lg">{t(ABOUT.body)}</p>
 
           {/* Left-aligned inside the card, the card itself is centred */}
-          <div className="mt-12 border-l-4 border-accent bg-card p-6 text-left shadow-[0_1px_0_rgba(20,18,15,0.04)] md:p-9">
+          <div className="mt-12 border-l-4 border-accent bg-[#1A1A1F] p-6 text-left shadow-[0_18px_55px_-42px_rgba(0,0,0,0.8)] md:p-9">
             <p className="eyebrow text-accent">{t(ABOUT.goalLabel)}</p>
             <p className="mt-4 font-serif text-[clamp(2rem,3.2vw,2.8rem)] leading-[1.1] tracking-[-0.01em] text-ink">
               {t(ABOUT.goal)}
