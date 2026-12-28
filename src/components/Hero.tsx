@@ -75,10 +75,10 @@ export default function Hero() {
 
       {/* Decorative full-name wordmark, behind the portrait (hidden from screen readers) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[6svh] flex select-none flex-col items-center md:top-[5svh]">
-        <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(3.8rem,11vw,10rem)] font-extrabold uppercase leading-[0.82] tracking-[0.04em] text-transparent">
+        <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(4.2rem,12vw,11rem)] font-extrabold uppercase leading-[0.82] tracking-[0.04em] text-transparent">
           YASSINE
         </span>
-        <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(3.8rem,11vw,10rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.02em] text-transparent">
+        <span className="whitespace-nowrap bg-[linear-gradient(90deg,#8C8A85_0%,#F5F4F0_42%,#FF8F73_78%,#FF5A36_100%)] bg-clip-text font-display text-[clamp(4.2rem,12vw,11rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.02em] text-transparent">
           EL MOURABIT
         </span>
       </div>
@@ -92,7 +92,7 @@ export default function Hero() {
               animate: { opacity: 1, filter: "blur(0px)", y: 0 },
               transition: { duration: 1.3, delay: 0.25, ease: EASE },
             })}
-        className="pointer-events-none absolute inset-x-0 top-[20svh] z-[1] flex justify-center sm:top-[26svh] md:top-[35svh]"
+        className="pointer-events-none absolute inset-x-0 top-[20svh] z-[1] flex justify-center sm:top-[26svh] md:top-[38svh]"
       >
         <img
           src="/portrait.webp"
@@ -101,7 +101,7 @@ export default function Hero() {
           height={1165}
           fetchPriority="high"
           decoding="async"
-          className="block h-[58svh] w-auto max-w-none select-none object-contain grayscale-[0.2] contrast-[1.05] sm:h-[62svh] md:h-[58svh]"
+          className="block h-[58svh] w-auto max-w-none select-none object-contain grayscale-[0.2] contrast-[1.05] sm:h-[60svh] md:h-[55svh]"
           style={{
             transform:
               "translate3d(calc(var(--mx) * 10px), calc(var(--sy) * 0.12px + var(--my) * 6px), 0)",
