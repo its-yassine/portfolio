@@ -1,21 +1,90 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { useT } from "@/context/LanguageContext";
 import { PROJECTS, PROJECTS_UI, UI_LABELS } from "@/data/content";
 import { SITE } from "@/data/site";
 import BrowserMockup from "./BrowserMockup";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const TILT = 5; // degrees, hard cap for the pointer tilt
+
+/**
+ * Preview frame that tilts toward the pointer (capped at ±TILT degrees).
+ * The frame sits at the back, the glass sheen and border highlight sit in front.
+ * Tilt and sheen are off for touch input and reduced motion.
+ */
+function TiltPreview({
+  href,
+  reduce,
+  children,
+}: {
+  href: string;
+  reduce: boolean;
+  children: ReactNode;
+}) {
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const sx = useSpring(px, { stiffness: 160, damping: 20, mass: 0.6 });
+  const sy = useSpring(py, { stiffness: 160, damping: 20, mass: 0.6 });
+  const rotateY = useTransform(sx, [0, 1], [-TILT, TILT]);
+  const rotateX = useTransform(sy, [0, 1], [TILT, -TILT]);
+  const sheenX = useTransform(sx, (v) => `${v * 100}%`);
+  const sheenY = useTransform(sy, (v) => `${v * 100}%`);
+  const sheen = useMotionTemplate`radial-gradient(520px circle at ${sheenX} ${sheenY}, rgba(245,244,240,0.14), transparent 55%)`;
+
+  const onMove = (e: PointerEvent<HTMLAnchorElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width);
+    py.set((e.clientY - r.top) / r.height);
+  };
+  const onLeave = () => {
+    px.set(0.5);
+    py.set(0.5);
+  };
+
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={-1}
+      aria-hidden="true"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+      className="group relative block min-w-0 rounded-2xl lg:col-span-7"
+    >
+      <div style={reduce ? undefined : { transform: "translateZ(30px)" }}>
+        {children}
+      </div>
+      {!reduce && (
+        <motion.div
+          className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 shadow-[inset_0_0_0_1px_rgba(245,244,240,0.22)] transition-opacity duration-500 group-hover:opacity-100"
+          style={{ background: sheen, transform: "translateZ(40px)" }}
+        />
+      )}
+    </motion.a>
+  );
+}
 
 /**
  * Full-width project slideshow. Arrows, dots and the arrow keys change slide.
- * Each slide carries a large outlined number and its live and source links.
+ * Slides turn in 3D as they change; the preview tilts toward the pointer.
  */
 export default function ProjectCarousel() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const total = PROJECTS.length;
@@ -36,11 +105,22 @@ export default function ProjectCarousel() {
     if (e.key === "ArrowLeft") go(index - 1);
   };
 
-  // The slide slides in from the side it is moving toward. Reduced motion: no slide.
+  // Slides turn about the Y axis and scale in from the side they move toward.
+  // No filter here: a CSS filter would flatten the 3D stacking.
   const variants = {
-    enter: (d: number) => ({ x: reduce ? 0 : d * 64, opacity: 0, filter: reduce ? "none" : "blur(6px)" }),
-    center: { x: 0, opacity: 1, filter: "blur(0px)" },
-    exit: (d: number) => ({ x: reduce ? 0 : -d * 64, opacity: 0, filter: reduce ? "none" : "blur(6px)" }),
+    enter: (d: number) => ({
+      x: reduce ? 0 : d * 56,
+      rotateY: reduce ? 0 : d * -14,
+      scale: reduce ? 1 : 0.96,
+      opacity: 0,
+    }),
+    center: { x: 0, rotateY: 0, scale: 1, opacity: 1 },
+    exit: (d: number) => ({
+      x: reduce ? 0 : d * -56,
+      rotateY: reduce ? 0 : d * 14,
+      scale: reduce ? 1 : 0.96,
+      opacity: 0,
+    }),
   };
 
   const btn =
@@ -52,21 +132,27 @@ export default function ProjectCarousel() {
       aria-roledescription="carousel"
       aria-label={t(PROJECTS_UI.label)}
       onKeyDown={onKey}
-      className="scroll-mt-20 px-6 py-24 md:px-10 md:py-32"
+      className="scroll-mt-20 overflow-x-clip px-6 py-24 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-[90rem]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-          <span aria-hidden="true" className="mr-3 inline-block h-px w-8 bg-accent align-middle" />
-          {t(PROJECTS_UI.label)}
-        </p>
-        <h2 className="mt-5 font-display text-[clamp(3rem,8vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.02em]">
-          {t(PROJECTS_UI.title.pre)}
-          <span className="block font-serif text-[0.9em] italic normal-case tracking-[-0.01em] text-accent">
-            {t(PROJECTS_UI.title.em)}
-          </span>
-        </h2>
+        <div className="text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="mr-3 inline-block h-px w-8 bg-accent align-middle" />
+            {t(PROJECTS_UI.label)}
+          </p>
+          <h2 className="mt-5 font-display text-[clamp(3rem,8vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.02em]">
+            {t(PROJECTS_UI.title.pre)}
+            <span className="block font-serif text-[0.9em] italic normal-case tracking-[-0.01em] text-accent">
+              {t(PROJECTS_UI.title.em)}
+            </span>
+          </h2>
+        </div>
 
-        <div className="relative mt-12 overflow-hidden rounded-[32px] border border-line bg-card md:rounded-[40px]">
+        {/* overflow-clip (not hidden) so the 3D children are not flattened */}
+        <div
+          className="relative mt-12 overflow-clip rounded-[32px] border border-line bg-card md:rounded-[40px]"
+          style={{ perspective: 1200 }}
+        >
           {/* Outlined background numeral, decorative */}
           <span
             aria-hidden="true"
@@ -84,11 +170,15 @@ export default function ProjectCarousel() {
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: reduce ? 0 : 0.7, ease: EASE }}
+              transition={{ duration: reduce ? 0 : 0.8, ease: EASE }}
+              style={{ transformStyle: "preserve-3d" }}
               className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14"
             >
-              {/* Text */}
-              <div className="flex flex-col justify-end lg:col-span-5">
+              {/* Text, sitting slightly forward of the card */}
+              <div
+                className="flex flex-col justify-end lg:col-span-5"
+                style={reduce ? undefined : { transform: "translateZ(12px)" }}
+              >
                 <p className="font-mono text-xs text-muted [font-variant-numeric:tabular-nums_slashed-zero]">
                   {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                   <span className="mx-3 text-line">|</span>
@@ -140,16 +230,9 @@ export default function ProjectCarousel() {
               </div>
 
               {/* Preview */}
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tabIndex={-1}
-                aria-hidden="true"
-                className="block min-w-0 lg:col-span-7"
-              >
+              <TiltPreview href={project.liveUrl} reduce={reduce}>
                 <BrowserMockup kind={project.mockup} host={host} screenshot={project.screenshot} active />
-              </a>
+              </TiltPreview>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -185,7 +268,7 @@ export default function ProjectCarousel() {
           </div>
         </div>
 
-        <p className="mt-10 text-sm text-muted">
+        <p className="mt-10 text-center text-sm text-muted">
           {t(PROJECTS_UI.cliPre)}
           <a
             href={SITE.githubUrl}

@@ -4,22 +4,18 @@ import { useT } from "@/context/LanguageContext";
 import { COURSES, COURSES_UI, UI_LABELS, type Course } from "@/data/content";
 import Reveal from "./Reveal";
 
+/** Courses as a 2×2 grid of equal cards. Each card's verify link sits at its bottom edge. */
 export default function Courses() {
   const t = useT();
 
   return (
     <section id="courses" className="scroll-mt-16 border-t border-line py-28 md:py-44">
-      <div className="mx-auto max-w-[88rem] px-6 md:px-10">
+      <div className="mx-auto max-w-[88rem] px-6 text-center md:px-10">
         <p className="eyebrow">04 — {t(COURSES_UI.label)}</p>
 
-        <ol className="mt-12 border-t border-ink md:mt-16">
+        <ol className="mt-12 grid list-none gap-5 text-left md:mt-16 md:grid-cols-2 md:gap-6">
           {COURSES.map((c, i) => (
-            <CourseRow
-              key={c.title}
-              course={c}
-              number={String(i + 1).padStart(2, "0")}
-              delay={i * 80}
-            />
+            <CourseCard key={c.title} course={c} number={String(i + 1).padStart(2, "0")} delay={i * 80} />
           ))}
         </ol>
 
@@ -33,7 +29,7 @@ export default function Courses() {
  * One course as a list item. Date, link and certificate image only show when set in content.ts.
  * The reveal animation sits inside the <li>, so the list only ever contains list items.
  */
-function CourseRow({
+function CourseCard({
   course,
   number,
   delay,
@@ -45,22 +41,35 @@ function CourseRow({
   const t = useT();
 
   return (
-    <li className="group border-b border-line">
-      <Reveal delay={delay}>
-        <div className="grid items-baseline gap-x-8 gap-y-3 py-7 transition-[padding] duration-300 md:grid-cols-[4rem_1fr_16rem_9rem] md:py-9 md:hover:pl-3">
+    <li className="h-full">
+      <Reveal delay={delay} className="h-full">
+        <article className="flex h-full flex-col rounded-[24px] border border-line bg-card p-7 transition-colors duration-300 hover:border-ink md:p-9">
           <span className="font-mono text-xs text-muted">{number}</span>
 
-          <h3 className="font-serif text-[clamp(2.2rem,3.8vw,3.9rem)] leading-[1.05] tracking-[-0.01em] transition-[font-style,color] group-hover:italic group-hover:text-accent">
+          <h3 className="mt-6 font-serif text-[clamp(2rem,3vw,2.8rem)] leading-[1.08] tracking-[-0.01em]">
             {course.title}
           </h3>
 
-          <p className="text-sm text-muted">
+          <p className="mt-4 text-sm text-muted">
             {course.institution}
             {course.date && <span className="block font-mono text-xs">{course.date}</span>}
           </p>
 
-          <div className="md:text-right">
-            {course.url && (
+          {course.image && (
+            <details className="mt-6">
+              <summary className="cursor-pointer text-sm text-accent">{t(COURSES_UI.show)}</summary>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={course.image}
+                alt={course.title}
+                loading="lazy"
+                className="mt-4 w-full rounded border border-line"
+              />
+            </details>
+          )}
+
+          {course.url && (
+            <div className="mt-auto pt-8">
               <a
                 href={course.url}
                 target="_blank"
@@ -76,22 +85,9 @@ function CourseRow({
                   {course.title} {t(UI_LABELS.newTab)}
                 </span>
               </a>
-            )}
-          </div>
-        </div>
-
-        {course.image && (
-          <details className="pb-7 md:pl-[6rem]">
-            <summary className="cursor-pointer text-sm text-accent">{t(COURSES_UI.show)}</summary>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={course.image}
-              alt={course.title}
-              loading="lazy"
-              className="mt-4 w-full max-w-xl rounded border border-line"
-            />
-          </details>
-        )}
+            </div>
+          )}
+        </article>
       </Reveal>
     </li>
   );

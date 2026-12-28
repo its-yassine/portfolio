@@ -87,7 +87,7 @@ export default function Hero() {
           height={1165}
           fetchPriority="high"
           decoding="async"
-          className="block h-[78svh] w-auto max-w-none select-none object-contain grayscale-[0.2] contrast-[1.05]"
+          className="block h-[70svh] w-auto max-w-none select-none object-contain grayscale-[0.2] contrast-[1.05] sm:h-[84svh] md:h-[94svh]"
           style={{
             transform:
               "translate3d(calc(var(--mx) * 10px), calc(var(--sy) * 0.12px + var(--my) * 6px), 0)",
