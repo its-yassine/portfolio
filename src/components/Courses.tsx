@@ -5,24 +5,24 @@ import { COURSES, COURSES_UI, UI_LABELS, type Course } from "@/data/content";
 import Reveal from "./Reveal";
 
 /**
- * Courses as a numbered ledger on a deep green band, so they don't read like
+ * Courses as a numbered ledger on a warm beige band, so they don't read like
  * the skills cards above. A whole row is the verify link and inverts on hover.
  */
 export default function Courses() {
   const t = useT();
 
   return (
-    <section id="courses" data-dark="" className="scroll-mt-16 bg-accent py-28 text-paper md:py-40">
+    <section id="courses" className="scroll-mt-16 border-t border-line bg-[#E7DFD0] py-28 md:py-40">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
-        <p className="eyebrow text-center !text-paper/75">04 — {t(COURSES_UI.label)}</p>
+        <p className="eyebrow text-center">04 — {t(COURSES_UI.label)}</p>
 
-        <ol className="mt-12 list-none border-t border-paper/25 md:mt-16">
+        <ol className="mt-12 list-none border-t border-ink/20 md:mt-16">
           {COURSES.map((c, i) => (
             <CourseRow key={c.title} course={c} number={String(i + 1).padStart(2, "0")} delay={i * 80} />
           ))}
         </ol>
 
-        <p className="mt-10 text-center text-sm text-paper/75">{t(COURSES_UI.note)}</p>
+        <p className="mt-10 text-center text-sm text-muted">{t(COURSES_UI.note)}</p>
       </div>
     </section>
   );
@@ -33,12 +33,12 @@ function CourseRow({ course, number, delay }: { course: Course; number: string; 
   const t = useT();
 
   return (
-    <li className="border-b border-paper/25">
+    <li className="border-b border-ink/20">
       <Reveal delay={delay}>
-        <article className="group relative grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 px-2 py-8 transition-colors duration-300 focus-within:bg-paper focus-within:text-ink hover:bg-paper hover:text-ink md:grid-cols-[7rem_1fr_auto] md:gap-x-8 md:px-6 md:py-10">
+        <article className="group relative grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 px-2 py-8 transition-colors duration-300 focus-within:bg-ink focus-within:text-paper hover:bg-ink hover:text-paper md:grid-cols-[7rem_1fr_auto] md:gap-x-8 md:px-6 md:py-10">
           <span
             aria-hidden="true"
-            className="self-start font-serif text-5xl italic leading-none text-glow transition-colors duration-300 group-focus-within:text-accent group-hover:text-accent md:self-center md:text-7xl"
+            className="self-start font-serif text-5xl italic leading-none text-accent transition-colors duration-300 group-focus-within:text-glow group-hover:text-glow md:self-center md:text-7xl"
           >
             {number}
           </span>
@@ -67,7 +67,7 @@ function CourseRow({ course, number, delay }: { course: Course; number: string; 
               href={course.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="col-start-2 inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full border border-current px-5 py-2.5 text-sm transition-colors duration-300 after:absolute after:inset-0 group-focus-within:border-ink group-focus-within:bg-ink group-focus-within:text-paper group-hover:border-ink group-hover:bg-ink group-hover:text-paper md:col-start-3"
+              className="col-start-2 inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full border border-current px-5 py-2.5 text-sm transition-colors duration-300 after:absolute after:inset-0 focus-visible:outline-glow group-focus-within:border-paper group-focus-within:bg-paper group-focus-within:text-ink group-hover:border-paper group-hover:bg-paper group-hover:text-ink md:col-start-3"
             >
               {t(COURSES_UI.verify)}
               <span aria-hidden="true" className="nudge">
