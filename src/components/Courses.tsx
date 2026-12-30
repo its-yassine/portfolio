@@ -4,88 +4,80 @@ import { useT } from "@/context/LanguageContext";
 import { COURSES, COURSES_UI, UI_LABELS, type Course } from "@/data/content";
 import Reveal from "./Reveal";
 
-/** Courses as a 2×2 grid of equal cards, using main's tokens. Verify links sit at each card's bottom edge. */
+/**
+ * Courses as a numbered ledger on a deep green band, so they don't read like
+ * the skills cards above. A whole row is the verify link and inverts on hover.
+ */
 export default function Courses() {
   const t = useT();
 
   return (
-    <section id="courses" className="scroll-mt-16 border-t border-line py-28 md:py-44">
-      <div className="mx-auto max-w-[88rem] px-6 md:px-10">
-        <p className="eyebrow text-center">04 — {t(COURSES_UI.label)}</p>
+    <section id="courses" data-dark="" className="scroll-mt-16 bg-accent py-28 text-paper md:py-40">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <p className="eyebrow text-center !text-paper/75">04 — {t(COURSES_UI.label)}</p>
 
-        <ol className="mt-12 grid list-none gap-5 text-left md:mt-16 md:grid-cols-2 md:gap-6">
+        <ol className="mt-12 list-none border-t border-paper/25 md:mt-16">
           {COURSES.map((c, i) => (
-            <CourseCard key={c.title} course={c} number={String(i + 1).padStart(2, "0")} delay={i * 80} />
+            <CourseRow key={c.title} course={c} number={String(i + 1).padStart(2, "0")} delay={i * 80} />
           ))}
         </ol>
 
-        <p className="mt-10 text-center text-sm text-muted">{t(COURSES_UI.note)}</p>
+        <p className="mt-10 text-center text-sm text-paper/75">{t(COURSES_UI.note)}</p>
       </div>
     </section>
   );
 }
 
-/**
- * One course as a list item card. Date, link and certificate image only show when set in content.ts.
- * The reveal animation sits inside the <li>, so the list only ever contains list items.
- */
-function CourseCard({
-  course,
-  number,
-  delay,
-}: {
-  course: Course;
-  number: string;
-  delay: number;
-}) {
+/** One course. Date, link and certificate image only show when set in content.ts. */
+function CourseRow({ course, number, delay }: { course: Course; number: string; delay: number }) {
   const t = useT();
 
   return (
-    <li className="h-full">
-      <Reveal delay={delay} className="h-full">
-        <article className="flex h-full flex-col rounded-[24px] border border-line bg-card p-7 transition-colors duration-300 hover:border-ink md:p-9">
-          <span className="font-mono text-xs text-muted">{number}</span>
+    <li className="border-b border-paper/25">
+      <Reveal delay={delay}>
+        <article className="group relative grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 px-2 py-8 transition-colors duration-300 focus-within:bg-paper focus-within:text-ink hover:bg-paper hover:text-ink md:grid-cols-[7rem_1fr_auto] md:gap-x-8 md:px-6 md:py-10">
+          <span
+            aria-hidden="true"
+            className="self-start font-serif text-5xl italic leading-none text-glow transition-colors duration-300 group-focus-within:text-accent group-hover:text-accent md:self-center md:text-7xl"
+          >
+            {number}
+          </span>
 
-          <h3 className="mt-6 font-serif text-[clamp(2rem,3vw,2.8rem)] leading-[1.08] tracking-[-0.01em]">
-            {course.title}
-          </h3>
+          <div className="min-w-0">
+            <h3 className="font-serif text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.08] tracking-[-0.01em]">
+              {course.title}
+            </h3>
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] opacity-75">
+              {course.institution}
+              {course.date && <span className="block">{course.date}</span>}
+            </p>
 
-          <p className="mt-4 text-sm text-muted">
-            {course.institution}
-            {course.date && <span className="block font-mono text-xs">{course.date}</span>}
-          </p>
-
-          {course.image && (
-            <details className="mt-6">
-              <summary className="cursor-pointer text-sm text-accent">{t(COURSES_UI.show)}</summary>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={course.image}
-                alt={course.title}
-                loading="lazy"
-                className="mt-4 w-full rounded border border-line"
-              />
-            </details>
-          )}
+            {course.image && (
+              <details className="relative z-10 mt-4">
+                <summary className="cursor-pointer text-sm underline">{t(COURSES_UI.show)}</summary>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={course.image} alt={course.title} loading="lazy" className="mt-4 w-full rounded" />
+              </details>
+            )}
+          </div>
 
           {course.url && (
-            <div className="mt-auto pt-8">
-              <a
-                href={course.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link inline-flex items-center gap-1.5 text-sm"
-              >
-                {t(COURSES_UI.verify)}
-                <span aria-hidden="true" className="nudge">
-                  ↗
-                </span>
-                <span className="sr-only">
-                  {" "}
-                  {course.title} {t(UI_LABELS.newTab)}
-                </span>
-              </a>
-            </div>
+            // The ::after layer stretches the link over the whole row
+            <a
+              href={course.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-start-2 inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full border border-current px-5 py-2.5 text-sm transition-colors duration-300 after:absolute after:inset-0 group-focus-within:border-ink group-focus-within:bg-ink group-focus-within:text-paper group-hover:border-ink group-hover:bg-ink group-hover:text-paper md:col-start-3"
+            >
+              {t(COURSES_UI.verify)}
+              <span aria-hidden="true" className="nudge">
+                ↗
+              </span>
+              <span className="sr-only">
+                {" "}
+                {course.title} {t(UI_LABELS.newTab)}
+              </span>
+            </a>
           )}
         </article>
       </Reveal>
