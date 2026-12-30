@@ -8,7 +8,8 @@ import Magnetic from "./Magnetic";
 
 /**
  * First screen. Layers, back to front: a flat paper-toned disc, the huge name,
- * then the portrait cut-out, so the lettering sits partly behind the head.
+ * then the portrait cut-out. The name is left-aligned on wide screens and sits
+ * above the portrait on narrow ones, so no letters are hidden.
  * The portrait is monochrome; a small circle of full colour follows the cursor.
  * Mouse and scroll move the layers by slightly different amounts (parallax).
  */
@@ -98,7 +99,7 @@ export default function Hero() {
 
         {/* The name */}
         <h1
-          className="relative z-0 mt-8 text-center font-serif text-[clamp(4.4rem,21vw,7.5rem)] leading-[0.86] tracking-[-0.025em] sm:text-[clamp(5rem,17vw,12rem)] lg:text-[clamp(7rem,min(15.2vw,27svh,13.7rem),22rem)]"
+          className="relative z-0 mt-8 text-center font-serif lg:text-left text-[clamp(4.4rem,21vw,7.5rem)] leading-[0.86] tracking-[-0.025em] sm:text-[clamp(5rem,17vw,12rem)] lg:text-[clamp(7rem,min(15.2vw,27svh,13.7rem),22rem)]"
           style={{
             transform:
               "translate3d(calc(var(--mx) * -8px), calc(var(--sy) * -0.05px + var(--my) * -4px), 0)",
@@ -117,7 +118,7 @@ export default function Hero() {
 
         {/* Portrait cut-out */}
         <div
-          className="fade-up pointer-events-none relative z-10 -mt-[8vw] ml-auto w-[88%] sm:-mt-[1vw] sm:w-[70%] lg:pointer-events-auto lg:absolute lg:bottom-0 lg:-right-[2vw] lg:mt-0 lg:w-[min(51%,100svh)]"
+          className="fade-up pointer-events-none relative z-10 mt-2 ml-auto w-[88%] sm:-mt-[1vw] sm:w-[70%] lg:pointer-events-auto lg:absolute lg:bottom-0 lg:-right-[2vw] lg:mt-0 lg:w-[min(51%,100svh)]"
           style={{ ["--d" as string]: "0.45s" }}
         >
           <div
