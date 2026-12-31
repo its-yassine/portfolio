@@ -28,7 +28,7 @@ export default function Footer() {
         {/* Large wordmark, cropped by the bottom edge. Decorative. */}
         <p
           aria-hidden="true"
-          className="select-none whitespace-nowrap pb-0 font-serif text-[clamp(2.6rem,13.4vw,16rem)] leading-[0.92] tracking-[-0.03em] text-paper/95"
+          className="select-none whitespace-nowrap pb-0 font-display text-[clamp(1.6rem,8.4vw,7.8rem)] leading-[0.92] tracking-[-0.03em] text-paper/95"
           style={{ marginBottom: "-0.14em" }}
         >
           Yassine <em className="text-glow">El Mourabit</em>

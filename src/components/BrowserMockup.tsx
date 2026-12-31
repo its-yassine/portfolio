@@ -108,7 +108,7 @@ function Invoice({ active }: { active: boolean }) {
       </div>
       <div className="rounded border border-line bg-white p-3 text-ink shadow-sm sm:p-4">
         <div className="flex justify-between font-medium">
-          <span className="font-serif text-base sm:text-xl">Rechnung</span>
+          <span className="font-display text-base sm:text-xl">Rechnung</span>
           <span className="text-muted">Nr. 0001</span>
         </div>
         <div className="mt-3 space-y-1 border-t border-line pt-2 text-muted sm:mt-4">
@@ -158,7 +158,7 @@ function Tracker({ active }: { active: boolean }) {
   return (
     <div className="flex h-full flex-col">
       <div className="mb-3 flex items-center justify-between sm:mb-4">
-        <span className="font-serif text-base text-ink sm:text-xl">Applications</span>
+        <span className="font-display text-base text-ink sm:text-xl">Applications</span>
         <span className="rounded-full bg-ink px-3 py-0.5 text-paper">+ New</span>
       </div>
       <div className="grid grid-cols-[1.2fr_1fr_0.9fr] border-b border-line px-2 pb-1 text-muted">

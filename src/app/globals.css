@@ -43,6 +43,14 @@
 }
 
 @layer components {
+  /* Headline weight and spacing; size utilities are set where it is used */
+  .font-display {
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  em {
+    font-style: normal;
+  }
   .eyebrow {
     @apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted;
   }

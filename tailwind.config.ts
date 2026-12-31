@@ -17,8 +17,8 @@ const config: Config = {
         glow: "#8FC4B3", // accent green, lightened for dark backgrounds
       },
       fontFamily: {
-        serif: ['"Instrument Serif"', "Georgia", "serif"],
-        sans: ['"Inter Variable"', "Inter", "system-ui", "sans-serif"],
+        display: ['"Plus Jakarta Sans Variable"', "system-ui", "sans-serif"],
+        sans: ['"Plus Jakarta Sans Variable"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
       },
     },

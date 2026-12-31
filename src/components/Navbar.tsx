@@ -85,7 +85,7 @@ export default function Navbar() {
         aria-label="Main"
         className="mx-auto flex h-16 max-w-[88rem] items-center justify-between px-6 md:px-10"
       >
-        <a href="#home" className="font-serif text-2xl italic leading-none tracking-tight">
+        <a href="#home" className="font-display text-2xl leading-none tracking-tight">
           {SITE.shortName}
           <span className="text-accent">.</span>
           <span className="sr-only"> — {SITE.name}</span>
@@ -151,7 +151,7 @@ export default function Navbar() {
               <a
                 href={`#${link.id}`}
                 onClick={() => setOpen(false)}
-                className="block border-b border-line py-4 font-serif text-3xl"
+                className="block border-b border-line py-4 font-display text-3xl"
               >
                 {t(link.label)}
               </a>
@@ -163,7 +163,7 @@ export default function Navbar() {
                 href={SITE.resumeUrl}
                 download
                 onClick={() => setOpen(false)}
-                className="block py-4 font-serif text-3xl"
+                className="block py-4 font-display text-3xl"
               >
                 {t(RESUME_LABEL)} ↓
               </a>
