@@ -23,6 +23,7 @@ export const UI_LABELS = {
 // Hero
 
 export const HERO = {
+  greeting: { en: "Hi, I’m", de: "Hallo, ich bin" } as Text,
   eyebrow: {
     en: "Ausbildung applicant · Application development",
     de: "Ausbildungsbewerber · Anwendungsentwicklung",
