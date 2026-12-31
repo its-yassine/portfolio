@@ -16,7 +16,7 @@ export const SITE = {
   // name here, e.g. "/Yassine-El-Mourabit-Resume.pdf". Leave empty ("") to hide the buttons.
   resumeUrl: "/yassine-resume.pdf",
 
-  title: "Yassine El Mourabit — Aspiring Software Developer (Python)",
+  title: "Yassine El Mourabit — Ausbildung applicant, application development",
   description:
-    "Python developer portfolio by Yassine El Mourabit: practical web apps, SQL projects and REST API work. Available for an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
+    "Yassine El Mourabit is looking for an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany. Practice projects and completed courses.",
 };

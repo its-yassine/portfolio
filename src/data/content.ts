@@ -24,8 +24,8 @@ export const UI_LABELS = {
 
 export const HERO = {
   eyebrow: {
-    en: "Aspiring software developer · Python",
-    de: "Angehender Softwareentwickler · Python",
+    en: "Ausbildung applicant · Application development",
+    de: "Ausbildungsbewerber · Anwendungsentwicklung",
   } as Text,
   open: { en: "Open to Ausbildung", de: "Offen für eine Ausbildung" } as Text,
   location: {
@@ -33,11 +33,11 @@ export const HERO = {
     de: "Casablanca → Deutschland",
   } as Text,
   intro: {
-    en: "I build small, practical web apps with Python and learn by shipping them. Next step: an Ausbildung as Fachinformatiker für Anwendungsentwicklung in Germany.",
-    de: "Ich baue kleine, praktische Web-Apps mit Python und lerne, indem ich sie veröffentliche. Nächster Schritt: eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
+    en: "I studied marketing and commerce, and now I am learning to program. I practise with small projects. My goal is an Ausbildung as a Fachinformatiker für Anwendungsentwicklung in Germany.",
+    de: "Ich habe Marketing und Handel studiert und lerne jetzt Programmieren. Dabei übe ich mit kleinen Projekten. Mein Ziel ist eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
   } as Text,
-  focusLabel: { en: "Focus", de: "Fokus" } as Text,
-  focus: ["Python", "SQL", "Streamlit", "REST APIs"],
+  focusLabel: { en: "Learning", de: "Ich lerne" } as Text,
+  focus: ["Python", "SQL", "Git"],
   explore: { en: "Explore projects", de: "Projekte ansehen" } as Text,
   photoAlt: {
     en: "Portrait of Yassine El Mourabit",
@@ -70,7 +70,7 @@ export type Project = {
 };
 
 export const PROJECTS_UI = {
-  label: { en: "Selected projects", de: "Ausgewählte Projekte" } as Text,
+  label: { en: "Practice projects", de: "Übungsprojekte" } as Text,
   title: {
     pre: { en: "Four projects. ", de: "Vier Projekte. " } as Text,
     em: { en: "Try them.", de: "Probieren Sie sie aus." } as Text,
@@ -82,10 +82,10 @@ export const PROJECTS_UI = {
   cursor: { en: "Open app ↗", de: "App öffnen ↗" } as Text,
   live: { en: "Live app", de: "Live-App" } as Text,
   newTab: { en: "(opens in a new tab)", de: "(öffnet in neuem Tab)" } as Text,
-  cliPre: { en: "Looking for command-line tools? ", de: "Suchen Sie Kommandozeilen-Tools? " } as Text,
+  cliPre: { en: "Looking for more? ", de: "Noch mehr sehen? " } as Text,
   cliLink: {
-    en: "3 more Python CLI utilities on GitHub →",
-    de: "3 weitere Python-CLI-Programme auf GitHub →",
+    en: "3 more small exercises on GitHub →",
+    de: "3 weitere kleine Übungen auf GitHub →",
   } as Text,
 };
 
@@ -94,13 +94,13 @@ export const PROJECTS: Project[] = [
     name: "F1 Stats API",
     kind: "api",
     summary: {
-      en: "A REST API that serves Formula 1 statistics from my own SQLite database. Every season, race, driver and circuit is a URL, so other programs can ask questions and get structured JSON back.",
-      de: "Eine REST-API, die Formel-1-Statistiken aus meiner eigenen SQLite-Datenbank bereitstellt. Jede Saison, jedes Rennen, jeder Fahrer und jede Strecke ist eine URL. Andere Programme können so Fragen stellen und strukturierte JSON-Antworten erhalten.",
+      en: "A small web service that returns Formula 1 data from a database. With it I practise how programs exchange data.",
+      de: "Ein kleiner Webdienst, der Formel-1-Daten aus einer Datenbank liefert. Damit übe ich, wie Programme Daten austauschen.",
     },
     points: [
-      { en: "Five endpoints with SQL JOINs, GROUP BY and parameterized queries", de: "Fünf Endpunkte mit SQL-JOINs, GROUP BY und parametrisierten Abfragen" },
-      { en: "Input validation with Pydantic and 404 / 422 error handling", de: "Eingabevalidierung mit Pydantic und Fehlerbehandlung (404 / 422)" },
-      { en: "Pytest tests on a separate database, no real API calls", de: "Pytest-Tests mit separater Datenbank, ohne echte API-Aufrufe" },
+      { en: "Data about drivers, races and circuits", de: "Daten zu Fahrern, Rennen und Strecken" },
+      { en: "Error messages for wrong input", de: "Fehlermeldungen bei falschen Eingaben" },
+      { en: "Checked with automated tests", de: "Mit automatischen Tests geprüft" },
     ],
     stack: ["Python", "FastAPI", "SQLite", "Pytest", "Vercel"],
     liveUrl: "https://f1-stats-api.vercel.app/docs",
@@ -110,13 +110,13 @@ export const PROJECTS: Project[] = [
   {
     name: "German Invoice Generator",
     summary: {
-      en: "A practical invoice tool for German freelancers and small businesses. It calculates VAT, formats every amount locally and generates a clean printable invoice from editable data.",
-      de: "Ein praktisches Rechnungsprogramm für deutsche Freelancer und Kleinunternehmen. Es berechnet die MwSt., formatiert alle Beträge nach deutschem Standard und erzeugt aus editierbaren Daten eine übersichtliche, druckbare Rechnung.",
+      en: "A tool that creates a simple invoice in the German format and calculates the VAT automatically.",
+      de: "Ein Programm, das eine einfache Rechnung im deutschen Format erstellt und die Mehrwertsteuer automatisch berechnet.",
     },
     points: [
-      { en: "MwSt. at 19%, 7% or 0% (§ 19 UStG)", de: "MwSt. mit 19 %, 7 % oder 0 % (§ 19 UStG)" },
-      { en: "Live preview and PDF-ready HTML export", de: "Live-Vorschau und PDF-fähiger HTML-Export" },
-      { en: "Reusable calculation module and input escaping", de: "Wiederverwendbares Rechenmodul und sichere Eingaben" },
+      { en: "VAT at 19%, 7% or 0% (§ 19 UStG)", de: "MwSt. mit 19 %, 7 % oder 0 % (§ 19 UStG)" },
+      { en: "Preview of the invoice", de: "Vorschau der Rechnung" },
+      { en: "Export as a printable file", de: "Export als druckbare Datei" },
     ],
     stack: ["Python", "Streamlit", "HTML/CSS"],
     liveUrl: "https://german-invoice-generator.streamlit.app/",
@@ -126,13 +126,13 @@ export const PROJECTS: Project[] = [
   {
     name: "Ausbildung Tracker",
     summary: {
-      en: "A focused application tracker built around the German Ausbildung search. It keeps applications organized in SQLite and turns status data into a clear, filterable overview.",
-      de: "Ein gezieltes Bewerbungs-Tracker-Tool für die deutsche Ausbildungsuche. Es organisiert Bewerbungen in SQLite und wandelt Statusdaten in eine klare, filterbare Übersicht.",
+      en: "A tool to keep track of Ausbildung applications: which company, which city and what the current status is.",
+      de: "Ein Programm, um Bewerbungen für eine Ausbildung im Blick zu behalten: welche Firma, welche Stadt und welcher Stand.",
     },
     points: [
-      { en: "Full CRUD with parameterized SQL queries", de: "Vollständiges CRUD mit parametrisierten SQL-Abfragen" },
-      { en: "Status overview with SQL GROUP BY", de: "Statusübersicht per SQL GROUP BY" },
-      { en: "Filter by city, data stored in SQLite", de: "Nach Stadt filtern, Daten in SQLite gespeichert" },
+      { en: "Add, edit and delete applications", de: "Bewerbungen anlegen, ändern und löschen" },
+      { en: "Overview by status", de: "Übersicht nach Status" },
+      { en: "Filter by city", de: "Nach Stadt filtern" },
     ],
     stack: ["Python", "Streamlit", "SQLite"],
     liveUrl: "https://ausbildung-tracker.streamlit.app/",
@@ -142,13 +142,13 @@ export const PROJECTS: Project[] = [
   {
     name: "GitHub Repository Explorer",
     summary: {
-      en: "A data dashboard that connects to the GitHub REST API, transforms JSON responses and helps developers discover repositories by language, popularity and activity.",
-      de: "Ein Daten-Dashboard, das sich mit der GitHub-REST-API verbindet, JSON-Antworten aufbereitet und Entwickler dabei unterstützt, Repositorys nach Sprache, Popularität und Aktivität zu entdecken.",
+      en: "A small app that looks up public GitHub users and shows their projects in a list and a chart.",
+      de: "Eine kleine App, die öffentliche GitHub-Nutzer sucht und ihre Projekte als Liste und Diagramm zeigt.",
     },
     points: [
-      { en: "Search public GitHub users", de: "Öffentliche GitHub-Nutzer suchen" },
-      { en: "Filter, sorting and language distribution chart", de: "Filter, Sortierung und Diagramm zur Sprachverteilung" },
-      { en: "Handled 404, rate-limit and network errors", de: "Behandlung von 404-, Rate-Limit- und Netzwerkfehlern" },
+      { en: "Search, filter and sort", de: "Suchen, filtern und sortieren" },
+      { en: "Chart of the programming languages used", de: "Diagramm der verwendeten Programmiersprachen" },
+      { en: "A clear message when something goes wrong", de: "Eine klare Meldung, wenn etwas nicht klappt" },
     ],
     stack: ["Python", "Streamlit", "REST API", "Requests", "Pandas"],
     liveUrl: "https://repository-explorer.streamlit.app/",
@@ -162,12 +162,12 @@ export const PROJECTS: Project[] = [
 export const ABOUT = {
   label: { en: "About", de: "Über mich" } as Text,
   lead: {
-    en: { pre: "I learn by ", em: "solving real problems", post: ": I break down a concrete need and ship a working solution with Python, SQL and Git." },
-    de: { pre: "Ich lerne, indem ich ", em: "echte Probleme löse", post: ": Ich zerlege konkrete Anforderungen und realisiere mit Python, SQL und Git eine funktionierende Lösung." },
+    en: { pre: "I am ", em: "at the beginning ", post: "and want to learn this profession properly." },
+    de: { pre: "Ich stehe ", em: "am Anfang ", post: "und möchte diesen Beruf richtig lernen." },
   },
   body: {
-    en: "With a bachelor's degree in Marketing and Commerce, I bring a structured approach to learning software development. I enjoy working with databases and APIs, writing readable code and turning a clear requirement into a useful application.",
-    de: "Mit einem Bachelorabschluss in Marketing und Handel bringe ich eine strukturierte Herangehensweise in die Softwareentwicklung ein. Ich arbeite gerne mit Datenbanken und APIs, schreibe gut lesbaren Code und setze klare Anforderungen in nützliche Anwendungen um.",
+    en: "After my bachelor's degree in Marketing and Commerce, I started learning to program with online courses and small projects. I enjoy turning an idea into something that works. In an Ausbildung I want to build solid basics and learn from experienced colleagues.",
+    de: "Nach meinem Bachelorabschluss in Marketing und Handel habe ich angefangen, mit Online-Kursen und kleinen Projekten Programmieren zu lernen. Es macht mir Freude, aus einer Idee etwas zu machen, das funktioniert. In einer Ausbildung möchte ich solide Grundlagen aufbauen und von erfahrenen Kolleginnen und Kollegen lernen.",
   } as Text,
   goalLabel: { en: "Goal", de: "Ziel" } as Text,
   goal: {
@@ -179,14 +179,14 @@ export const ABOUT = {
 // Skills
 
 export const SKILLS = {
-  label: { en: "Skills & technologies", de: "Kenntnisse & Technologien" } as Text,
+  label: { en: "What I have worked with", de: "Womit ich gearbeitet habe" } as Text,
   groups: [
-    { title: { en: "Programming", de: "Programmierung" }, items: ["Python", "SQL"] },
-    { title: { en: "Web & frameworks", de: "Web & Frameworks" }, items: ["FastAPI", "Streamlit", "HTML", "CSS"] },
+    { title: { en: "Programming basics", de: "Programmiergrundlagen" }, items: ["Python", "SQL"] },
+    { title: { en: "Web basics", de: "Web-Grundlagen" }, items: ["HTML", "CSS"] },
+    { title: { en: "Used in my projects", de: "In Projekten genutzt" }, items: ["FastAPI", "Streamlit"] },
     { title: { en: "Databases", de: "Datenbanken" }, items: ["SQLite"] },
-    { title: { en: "Tools", de: "Werkzeuge" }, items: ["Git", "GitHub"] },
-    { title: { en: "Testing & deployment", de: "Testen & Deployment" }, items: ["Pytest", "Pydantic", "Vercel"] },
-    { title: { en: "Other", de: "Weiteres" }, items: ["REST APIs", "JSON", "Command line", "File handling"] },
+    { title: { en: "Tools", de: "Werkzeuge" }, items: ["Git", "GitHub", "Linux"] },
+    { title: { en: "Getting to know", de: "Erste Erfahrungen" }, items: ["REST APIs", "Pytest", "Vercel"] },
   ] as { title: Text; items: string[] }[],
 };
 
@@ -267,6 +267,6 @@ export const CLOCK = {
 };
 
 export const FOOTER = {
-  tagline: { en: "Python, SQL and a growth mindset.", de: "Python, SQL und Lernbereitschaft." } as Text,
+  tagline: { en: "Learning step by step.", de: "Schritt für Schritt lernen." } as Text,
   top: { en: "Back to top", de: "Nach oben" } as Text,
 };
