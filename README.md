@@ -1,56 +1,131 @@
-# Yassine El Mourabit — Portfolio
+<!-- Header Banner -->
+<p align="center">
+  <a href="https://f1-stats-api.vercel.app" target="_blank">
+    <img src="./assets/banner.png" width="100%" alt="Yassine El Mourabit — Software & Backend Developer" style="border-radius: 12px;" />
+  </a>
+</p>
 
-Single-page portfolio in English and German, built for my application for an Ausbildung as
-*Fachinformatiker für Anwendungsentwicklung* in Germany. It presents my Python projects, my skills
-and my courses.
+<!-- Quick Status & Badges -->
+<p align="center">
+  <img src="https://img.shields.io/badge/Focus-Backend_Development_%7C_Python-FF5A36?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Goal-Ausbildung_Germany_2025--2026-16161A?style=for-the-badge&logo=germany&logoColor=white" />
+  <img src="https://img.shields.io/badge/Location-Casablanca,_Morocco-16161A?style=for-the-badge" />
+</p>
 
-**Live:** https://portfolio-jet-iota-kvb3o3i2yd.vercel.app/
+<!-- Social Links -->
+<p align="center">
+  <a href="https://linkedin.com/in/elmourabityassine" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+  </a>
+  <a href="https://github.com/its-yassine" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+  <a href="mailto:elmourabityassine1@gmail.com">
+    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
+  </a>
+</p>
 
-## Stack
+---
 
-- Next.js 15 (App Router, statically generated) with React 19 and TypeScript in strict mode
-- Tailwind CSS 3
-- Fonts (Instrument Serif, Inter, JetBrains Mono) self-hosted through `@fontsource`, so the page makes no third-party requests
-- Deployed on Vercel from the `main` branch
+### ✦ About Me
 
-## Features
+I'm **Yassine El Mourabit**, a Python and backend developer based in Casablanca, Morocco. I specialize in building practical, reliable backend REST APIs, automated pipelines, and database solutions. 
 
-- Light editorial design with two dark sections (Projects and Contact)
-- EN / DE switch. The choice is saved, and German browsers start in German.
-- Four projects: three Streamlit apps and one FastAPI REST API, each with a live link and source code
-- Skills, courses with links to the Coursera certificates, and a contact section with a copy button
-- Respects `prefers-reduced-motion`, works with the keyboard and shows focus states
-- No analytics and no tracking
+* 🇩🇪 **Targeting:** Ausbildung as a **Fachinformatiker für Anwendungsentwicklung** in Germany (2025 – 2026).
+* 🗣 **Languages:** Arabic, English, German (A2, studying B1).
+* ⚙️ **Philosophy:** *"Solving real problems: from concrete need to working code."*
 
+---
 
+### 🛠 Core Tech Stack
 
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
+  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+</p>
 
-## Project structure
+---
 
-```
-portfolio/
-├── public/                     portrait, résumé PDF
-├── src/
-│   ├── app/                    layout, page, global styles, favicon, share image, robots, sitemap
-│   ├── components/             Navbar, Hero, Projects, About, Skills, Courses, Contact, Footer
-│   │                           plus small helpers (Reveal, ScrollText, Magnetic, LiveClock, ...)
-│   ├── context/                LanguageContext: EN/DE state and text helper
-│   ├── data/
-│   │   ├── content.ts          all translatable content
-│   │   └── site.ts             contact details and links
-│   └── lib/site-url.ts         base URL for metadata (custom domain or Vercel URL)
-└── docs/DECISIONS.md           log of the main design and content decisions
-```
+### 🏎️ Featured Projects
 
-## How this was built
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>01 / F1 Stats API</h4>
+      <p>Formula 1 statistics REST API providing real-time standings, race results, and historical data.</p>
+      <p>
+        <code>Python</code> • <code>FastAPI</code> • <code>SQLite</code> • <code>Pytest</code>
+      </p>
+      <p>
+        <a href="https://f1-stats-api.vercel.app" target="_blank"><strong>Try Live Demo ↗</strong></a> &nbsp;|&nbsp;
+        <a href="https://github.com/its-yassine" target="_blank"><strong>View Code ↗</strong></a>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>02 / German Invoice Generator</h4>
+      <p>Automated business invoice billing platform generating compliant PDF receipts.</p>
+      <p>
+        <code>Python</code> • <code>Streamlit</code> • <code>HTML/CSS</code> • <code>PDFGen</code>
+      </p>
+      <p>
+        <a href="https://github.com/its-yassine" target="_blank"><strong>View Repository ↗</strong></a>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>03 / Ausbildung Tracker</h4>
+      <p>Application pipeline and tracking dashboard for training programs in Germany.</p>
+      <p>
+        <code>Python</code> • <code>SQLite</code> • <code>Bash</code>
+      </p>
+      <p>
+        <a href="https://github.com/its-yassine" target="_blank"><strong>View Repository ↗</strong></a>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>04 / GitHub Repository Explorer</h4>
+      <p>CLI and web interface utility for exploring and analyzing repository metrics.</p>
+      <p>
+        <code>Python</code> • <code>REST API</code> • <code>Pandas</code>
+      </p>
+      <p>
+        <a href="https://github.com/its-yassine" target="_blank"><strong>View Repository ↗</strong></a>
+      </p>
+    </td>
+  </tr>
+</table>
 
-I built this site with an AI coding assistant.
+<details>
+  <summary><strong>⚙️ Technical Architecture Highlights</strong></summary>
+  <br>
+  <ul>
+    <li><strong>F1 Stats API:</strong> Structured endpoints with schema validation (Pydantic), layered database caching, and automated CI test suites.</li>
+    <li><strong>Data Pipeline:</strong> Automated data extraction and transformation with Python scripting, logging, and environment management.</li>
+  </ul>
+</details>
 
-- **Scope and content:** I chose the projects, the positioning and the information on the page, and I
-  checked the content against my repositories and certificates.
-- **Design direction:** I set the palette, the typography and the layout.
-- **Checks:** Changes went through the TypeScript check and the production build, and I checked the
-  result in the browser with screenshots before deploying.
-- **Deployment:** I pushed to `main`, which Vercel deploys.
+---
 
+### 📊 GitHub Stats
 
+<p align="center">
+  <a href="https://github.com/its-yassine">
+    <img src="https://github-readme-stats.vercel.app/api?username=its-yassine&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0E0E10&title_color=FF5A36&icon_color=FF5A36&text_color=94A3B8" height="165" />
+    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=its-yassine&layout=compact&theme=tokyonight&hide_border=true&bg_color=0E0E10&title_color=FF5A36&text_color=94A3B8" height="165" />
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <em>"Let's turn your ideas into impact."</em><br>
+  <strong><a href="mailto:elmourabityassine1@gmail.com">Get in Touch →</a></strong>
+</p>
