@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 // Preview image shown when the link is shared (LinkedIn, WhatsApp, Slack, …).
-export const alt = "Yassine El Mourabit: aspiring software developer building practical solutions with Python";
+export const alt = "Yassine El Mourabit: Ausbildung applicant learning application development";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,9 +26,9 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", fontSize: 84, lineHeight: 1.06, fontWeight: 700 }}>
-          <span>Aspiring software developer</span>
+          <span>Ausbildung applicant</span>
           <span style={{ color: "#6A645B" }}>
-            building practical solutions with&nbsp;<span style={{ color: "#1F4A3F" }}>Python.</span>
+            learning application&nbsp;<span style={{ color: "#1F4A3F" }}>development.</span>
           </span>
         </div>
 
