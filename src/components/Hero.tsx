@@ -13,22 +13,23 @@ export default function Hero() {
 
   return (
     <section id="home" className="px-6 pb-20 pt-28 md:px-10 md:pb-28 md:pt-40">
-      <div className="mx-auto grid max-w-6xl items-start gap-8 md:grid-cols-[minmax(0,15rem)_1fr] md:gap-14">
-        {/* Portrait card */}
-        <div
-          className="fade-up mx-auto w-44 overflow-hidden rounded-3xl border border-line bg-[#E7DFD0] sm:w-52 md:w-full"
-          style={delay(0.1)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/portrait.webp"
-            alt={t(HERO.photoAlt)}
-            width={1200}
-            height={1165}
-            fetchPriority="high"
-            decoding="async"
-            className="block aspect-[4/5] w-full select-none object-cover object-top pt-4 grayscale-[0.95] contrast-[1.06] sepia-[0.12]"
-          />
+      <div className="mx-auto grid max-w-6xl items-start gap-8 md:grid-cols-[minmax(0,19rem)_1fr] md:items-center md:gap-16">
+        {/* Portrait card: full colour on a warm backdrop */}
+        <div className="fade-up relative mx-auto w-60 sm:w-72 md:w-full" style={delay(0.1)}>
+          {/* Offset block behind the card for depth */}
+          <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] bg-accent/15" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_50%_32%,#F6F0E4_0%,#E7DCC7_55%,#D3C3A6_100%)] shadow-[0_30px_60px_-25px_rgba(20,18,15,0.45)] ring-1 ring-ink/10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/portrait.webp"
+              alt={t(HERO.photoAlt)}
+              width={1200}
+              height={1165}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute bottom-0 left-1/2 h-[93%] w-auto max-w-none -translate-x-1/2 select-none contrast-[1.03] saturate-[1.04]"
+            />
+          </div>
         </div>
 
         <div className="min-w-0 text-center md:text-left">
@@ -37,11 +38,10 @@ export default function Hero() {
           </p>
 
           <h1
-            className="fade-up mt-4 text-balance font-serif text-[clamp(2.9rem,7vw,5.6rem)] leading-[1] tracking-[-0.02em]"
+            className="fade-up mt-4 text-balance font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1.05]"
             style={delay(0.22)}
           >
-            {t(HERO.greeting)} <em className="text-accent">{SITE.shortName}</em>.{" "}
-            <span className="block text-ink/40">{t(HERO.location)}.</span>
+            {t(HERO.greeting)} <em className="text-accent">{SITE.shortName}</em>.
           </h1>
 
           <p

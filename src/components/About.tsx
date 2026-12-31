@@ -27,7 +27,7 @@ export default function About() {
 
         {/* The statement fills in while you scroll */}
         <ScrollText
-          className="mx-auto mt-10 max-w-6xl text-center font-serif text-[clamp(2.1rem,5.2vw,5.4rem)] leading-[1.05] tracking-[-0.015em]"
+          className="mx-auto mt-10 max-w-6xl text-center font-display text-[clamp(1.8rem,3.8vw,3.5rem)] leading-[1.18]"
           parts={parts}
         />
 
@@ -38,7 +38,7 @@ export default function About() {
             {/* Left-aligned inside the card, the card itself is centred */}
             <div className="mt-12 border-l-4 border-accent bg-card p-6 text-left shadow-[0_1px_0_rgba(20,18,15,0.04)] md:p-9">
               <p className="eyebrow text-accent">{t(ABOUT.goalLabel)}</p>
-              <p className="mt-4 font-serif text-[clamp(2rem,3.2vw,2.8rem)] leading-[1.1] tracking-[-0.01em] text-ink">
+              <p className="mt-4 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-[1.25] text-ink">
                 {t(ABOUT.goal)}
               </p>
             </div>

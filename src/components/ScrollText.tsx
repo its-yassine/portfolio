@@ -62,7 +62,7 @@ export default function ScrollText({
   return (
     <p ref={ref} className={`fill-text ${className}`}>
       {words.map((x, i) => (
-        <span key={i} className={`fw ${x.em ? "italic text-accent" : ""}`}>
+        <span key={i} className={`fw ${x.em ? "text-accent" : ""}`}>
           {x.w}
         </span>
       ))}
