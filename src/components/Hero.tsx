@@ -40,7 +40,7 @@ export default function Hero() {
             className="fade-up mt-4 text-balance font-serif text-[clamp(2.9rem,7vw,5.6rem)] leading-[1] tracking-[-0.02em]"
             style={delay(0.22)}
           >
-            {t(HERO.greeting)} <em className="text-accent">{SITE.name}</em>.{" "}
+            {t(HERO.greeting)} <em className="text-accent">{SITE.shortName}</em>.{" "}
             <span className="block text-ink/40">{t(HERO.location)}.</span>
           </h1>
 
