@@ -55,7 +55,7 @@ export default function Hero() {
             <a href="#projects" className="pill bg-ink text-paper hover:bg-accent">
               {t(HERO.explore)} <span aria-hidden="true">↓</span>
             </a>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card px-5 py-2.5 text-sm">
               <span aria-hidden="true" className="pulse-dot h-2 w-2 rounded-full bg-accent" />
               {t(HERO.open)}
             </p>

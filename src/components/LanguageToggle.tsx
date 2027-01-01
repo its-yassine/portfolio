@@ -26,7 +26,7 @@ export default function LanguageToggle({ dark = false }: { dark?: boolean }) {
             aria-pressed={lang === o.value}
             aria-label={o.full}
             onClick={() => setLang(o.value)}
-            className={`px-1 py-1 tracking-wider transition-colors ${
+            className={`min-h-11 min-w-8 px-1.5 tracking-wider transition-colors ${
               lang === o.value
                 ? `${dark ? "text-paper" : "text-ink"} underline underline-offset-4`
                 : dark

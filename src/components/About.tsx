@@ -35,11 +35,13 @@ export default function About() {
           <Reveal>
             <p className="text-base leading-relaxed text-ink/80 md:text-lg">{t(ABOUT.body)}</p>
 
-            {/* Left-aligned inside the card, the card itself is centred */}
-            <div className="mt-12 border-l-4 border-accent bg-card p-6 text-left shadow-[0_1px_0_rgba(20,18,15,0.04)] md:p-9">
-              <p className="eyebrow text-accent">{t(ABOUT.goalLabel)}</p>
-              <p className="mt-4 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-[1.25] text-ink">
-                {t(ABOUT.goal)}
+            {/* The goal as a speech bubble */}
+            <div className="goal-bubble mt-14 px-5 py-9 md:-mx-12 md:px-10 md:py-12">
+              <p className="eyebrow text-sand">{t(ABOUT.goalLabel)}</p>
+              <p className="mt-4 font-display text-[clamp(1.15rem,5.4vw,2.25rem)] leading-[1.3] text-paper">
+                {ABOUT.goal[lang].pre}
+                <span className="goal-mark">{ABOUT.goal[lang].em}</span>
+                {ABOUT.goal[lang].post}
               </p>
             </div>
           </Reveal>
