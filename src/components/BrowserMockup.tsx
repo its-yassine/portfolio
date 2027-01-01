@@ -107,7 +107,7 @@ function Invoice({ active }: { active: boolean }) {
         <div className="inline-block rounded-full bg-ink px-3 py-1 text-paper">Rechnung erstellen</div>
       </div>
       <div className="rounded border border-line bg-white p-3 text-ink shadow-sm sm:p-4">
-        <div className="flex justify-between font-medium">
+        <div className="flex justify-between font-semibold">
           <span className="font-display text-base sm:text-xl">Rechnung</span>
           <span className="text-muted">Nr. 0001</span>
         </div>
@@ -121,7 +121,7 @@ function Invoice({ active }: { active: boolean }) {
             <span>{fmt(vat)}</span>
           </div>
         </div>
-        <div className="mt-2 flex justify-between border-t border-ink pt-2 font-medium text-ink">
+        <div className="mt-2 flex justify-between border-t border-ink pt-2 font-semibold text-ink">
           <span>Brutto</span>
           <span key={rate} className="tick">
             {fmt(net + vat)}
