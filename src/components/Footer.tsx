@@ -28,7 +28,7 @@ export default function Footer() {
         {/* Oversized decorative wordmark with breathing room below the glyphs. */}
         <p
           aria-hidden="true"
-          className="select-none whitespace-nowrap pb-3 font-display text-[clamp(1.6rem,8.4vw,7.8rem)] leading-[1.05] tracking-[-0.03em] text-paper/95"
+          className="select-none whitespace-nowrap pb-3 text-center font-display text-[clamp(1.6rem,8.4vw,7.8rem)] leading-[1.05] tracking-[-0.03em] text-paper/95"
         >
           Yassine <em className="text-glow">El Mourabit</em>
         </p>
