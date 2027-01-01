@@ -138,7 +138,7 @@ export const PROJECTS: Project[] = [
       { en: "Filter by city", de: "Nach Stadt filtern" },
     ],
     stack: ["Python", "Streamlit", "SQLite"],
-    liveUrl: "https://ausbildung-tracker.streamlit.app/",
+    liveUrl: "https://ausbildung-tracker.vercel.app/",
     github: "https://github.com/its-yassine/Ausbildung-Tracker",
     mockup: "tracker",
   },
