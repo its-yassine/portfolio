@@ -62,15 +62,45 @@
   }
 
   /* Courses rail: a full-bleed scroller whose first card lines up with the 6xl container */
-  .course-rail {
+  .course-stage {
     --rail-pad: max(1.5rem, calc((100% - 72rem) / 2 + 1.5rem));
+  }
+  @media (min-width: 768px) {
+    .course-stage {
+      --rail-pad: max(2.5rem, calc((100% - 72rem) / 2 + 2.5rem));
+    }
+  }
+  .course-rail {
     padding-inline: var(--rail-pad);
     scroll-padding-inline: var(--rail-pad);
   }
-  @media (min-width: 768px) {
-    .course-rail {
-      --rail-pad: max(2.5rem, calc((100% - 72rem) / 2 + 2.5rem));
-    }
+  /* Edge fades that let peeking cards dissolve into the section background */
+  .course-fade {
+    position: absolute;
+    inset-block: 0;
+    width: var(--rail-pad);
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+  .course-fade-left {
+    left: 0;
+    background-image: linear-gradient(
+      to right,
+      #e7dfd0 0%,
+      #e7dfd0 8%,
+      rgba(231, 223, 208, 0.55) 30%,
+      rgba(231, 223, 208, 0) 68%
+    );
+  }
+  .course-fade-right {
+    right: 0;
+    background-image: linear-gradient(
+      to left,
+      #e7dfd0 0%,
+      #e7dfd0 8%,
+      rgba(231, 223, 208, 0.55) 30%,
+      rgba(231, 223, 208, 0) 68%
+    );
   }
   .no-scrollbar {
     scrollbar-width: none;
