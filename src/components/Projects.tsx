@@ -10,8 +10,8 @@ import Reveal, { RevealHeading } from "./Reveal";
 
 /*
  * Dark section. On large screens each project is a panel that sticks near the
- * top while the next one slides over it, so the three apps read as a stack of
- * cards. On smaller screens the panels simply follow each other.
+ * top while the next one slides over it, so the four projects read as a stack
+ * of cards. On smaller screens the panels simply follow each other.
  */
 export default function Projects() {
   const t = useT();

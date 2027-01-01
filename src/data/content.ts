@@ -57,7 +57,7 @@ export type Project = {
   summary: Text;
   points: Text[];
   stack: string[];
-  /** Streamlit app (opens in a new tab) */
+  /** Live app (opens in a new tab) */
   liveUrl: string;
   /** Source code on GitHub */
   github: string;
@@ -107,8 +107,9 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["Python", "FastAPI", "SQLite", "Pytest", "Vercel"],
     liveUrl: "https://f1-stats-api.vercel.app/docs",
-    github: "https://github.com/its-yassine/f1-stats-api",
+    github: "https://github.com/its-yassine/F1-stats-API",
     mockup: "api",
+    screenshot: "/projects/f1-stats-api.webp",
   },
   {
     name: "German Invoice Generator",
@@ -121,10 +122,11 @@ export const PROJECTS: Project[] = [
       { en: "Preview of the invoice", de: "Vorschau der Rechnung" },
       { en: "Export as a printable file", de: "Export als druckbare Datei" },
     ],
-    stack: ["Python", "Streamlit", "HTML/CSS"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://german-invoice-generator.vercel.app",
-    github: "https://github.com/its-yassine/German-Invoice-Generator",
+    github: "https://github.com/its-yassine/German-invoice-Generator",
     mockup: "invoice",
+    screenshot: "/projects/german-invoice-generator.webp",
   },
   {
     name: "Ausbildung Tracker",
@@ -137,10 +139,11 @@ export const PROJECTS: Project[] = [
       { en: "Overview by status", de: "Übersicht nach Status" },
       { en: "Filter by city", de: "Nach Stadt filtern" },
     ],
-    stack: ["Python", "Streamlit", "SQLite"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://ausbildung-tracker.vercel.app/",
     github: "https://github.com/its-yassine/Ausbildung-Tracker",
     mockup: "tracker",
+    screenshot: "/projects/ausbildung-tracker.webp",
   },
   {
     name: "GitHub Repository Explorer",
@@ -153,10 +156,11 @@ export const PROJECTS: Project[] = [
       { en: "Chart of the programming languages used", de: "Diagramm der verwendeten Programmiersprachen" },
       { en: "A clear message when something goes wrong", de: "Eine klare Meldung, wenn etwas nicht klappt" },
     ],
-    stack: ["Python", "Streamlit", "REST API", "Requests", "Pandas"],
+    stack: ["Next.js", "React", "TypeScript", "GitHub REST API", "Tailwind CSS"],
     liveUrl: "https://github-repository-explorer-chi.vercel.app",
-    github: "https://github.com/its-yassine/GitHub-Repository-Explorer",
+    github: "https://github.com/its-yassine/Github-Repository-Explorer",
     mockup: "explorer",
+    screenshot: "/projects/github-repository-explorer.webp",
   },
 ];
 
@@ -186,10 +190,10 @@ export const SKILLS = {
   groups: [
     { title: { en: "Programming basics", de: "Programmiergrundlagen" }, items: ["Python", "SQL"] },
     { title: { en: "Web basics", de: "Web-Grundlagen" }, items: ["HTML", "CSS"] },
-    { title: { en: "Used in my projects", de: "In Projekten genutzt" }, items: ["FastAPI", "Streamlit"] },
+    { title: { en: "Used in my projects", de: "In Projekten genutzt" }, items: ["FastAPI", "Next.js", "React", "TypeScript", "Tailwind CSS"] },
     { title: { en: "Databases", de: "Datenbanken" }, items: ["SQLite"] },
-    { title: { en: "Tools", de: "Werkzeuge" }, items: ["Git", "GitHub", "Linux"] },
-    { title: { en: "Getting to know", de: "Erste Erfahrungen" }, items: ["REST APIs", "Pytest", "Vercel"] },
+    { title: { en: "Tools", de: "Werkzeuge" }, items: ["Git", "GitHub", "Linux", "Vercel"] },
+    { title: { en: "Getting to know", de: "Erste Erfahrungen" }, items: ["REST APIs", "Pytest"] },
   ] as { title: Text; items: string[] }[],
 };
 

@@ -1,10 +1,10 @@
 # Yassine El Mourabit — Portfolio
 
 Single-page portfolio in English and German, built for my application for an Ausbildung as
-*Fachinformatiker für Anwendungsentwicklung* in Germany. It presents my Python projects, my skills
+*Fachinformatiker für Anwendungsentwicklung* in Germany. It presents my practice projects, my skills
 and my courses.
 
-**Live:** https://portfolio-jet-iota-kvb3o3i2yd.vercel.app/
+**Live:** https://portfolio-version2-seven.vercel.app/
 
 ## Stack
 
@@ -17,7 +17,7 @@ and my courses.
 
 - Light editorial design with two dark sections (Projects and Contact)
 - EN / DE switch. The choice is saved, and German browsers start in German.
-- Four projects: three Streamlit apps and one FastAPI REST API, each with a live link and source code
+- Four projects: three Next.js apps and one FastAPI REST API, each with a live link, a screenshot and source code
 - Skills, courses with links to the Coursera certificates, and a contact section with a copy button
 - Respects `prefers-reduced-motion`, works with the keyboard and shows focus states
 - No analytics and no tracking
@@ -30,6 +30,7 @@ and my courses.
 ```
 portfolio/
 ├── public/                     portrait, résumé PDF
+│   └── projects/               screenshots of the four live projects
 ├── src/
 │   ├── app/                    layout, page, global styles, favicon, share image, robots, sitemap
 │   ├── components/             Navbar, Hero, Projects, About, Skills, Courses, Contact, Footer
@@ -39,7 +40,6 @@ portfolio/
 │   │   ├── content.ts          all translatable content
 │   │   └── site.ts             contact details and links
 │   └── lib/site-url.ts         base URL for metadata (custom domain or Vercel URL)
-└── docs/DECISIONS.md           log of the main design and content decisions
 ```
 
 ## How this was built
