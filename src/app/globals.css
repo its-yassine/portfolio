@@ -43,6 +43,14 @@
 }
 
 @layer components {
+  /* Headline weight and spacing; size utilities are set where it is used */
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  em {
+    font-style: normal;
+  }
   .eyebrow {
     @apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted;
   }
@@ -50,7 +58,7 @@
     @apply underline decoration-ink/30 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent;
   }
   .pill {
-    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[background-color,transform] duration-300 active:scale-[0.98];
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[background-color,transform] duration-200 ease-out active:scale-95;
   }
 }
 
@@ -115,6 +123,48 @@
 }
 .pulse-dot {
   animation: pulse-dot 2.8s ease-out infinite;
+}
+
+/* Goal speech bubble: a dark tile, one accent family, no drop shadow */
+.goal-bubble {
+  position: relative;
+  border-radius: 2.25rem;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(143, 196, 179, 0.22), transparent 62%),
+    #14120f;
+  transform: scale(0.94);
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1) 0.15s;
+}
+.is-visible .goal-bubble {
+  transform: none;
+}
+/* Speech bubble tail */
+.goal-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 1px);
+  width: 34px;
+  height: 17px;
+  transform: translateX(-50%);
+  background: #14120f;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+/* Coloured job title with a light passing over it */
+.goal-mark {
+  background: linear-gradient(100deg, #8fc4b3 38%, #eafff8 50%, #8fc4b3 62%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 5s linear infinite;
+}
+@keyframes sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -66% 0;
+  }
 }
 
 /* Scroll reveals */
@@ -197,6 +247,9 @@
     opacity: 1;
     transition: none;
   }
+  .goal-bubble {
+    transform: none;
+  }
   .reveal {
     opacity: 1;
     transform: none;
@@ -206,6 +259,7 @@
     opacity: 1;
   }
   .pulse-dot,
+  .goal-mark,
   .grow,
   .tick {
     animation: none;

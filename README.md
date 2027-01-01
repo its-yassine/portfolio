@@ -10,7 +10,7 @@ and my courses.
 
 - Next.js 15 (App Router, statically generated) with React 19 and TypeScript in strict mode
 - Tailwind CSS 3
-- Fonts (Instrument Serif, Inter, JetBrains Mono) self-hosted through `@fontsource`, so the page makes no third-party requests
+- Fonts (Plus Jakarta Sans, JetBrains Mono) self-hosted through `@fontsource`, so the page makes no third-party requests
 - Deployed on Vercel from the `main` branch
 
 ## Features

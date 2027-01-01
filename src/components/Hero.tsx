@@ -1,137 +1,24 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useT } from "@/context/LanguageContext";
 import { HERO, RESUME_LABEL, UI_LABELS } from "@/data/content";
 import { SITE } from "@/data/site";
-import Magnetic from "./Magnetic";
 
-/**
- * First screen. Layers, back to front: a flat paper-toned disc, the huge name,
- * then the portrait cut-out. The name is left-aligned on wide screens and sits
- * above the portrait on narrow ones, so no letters are hidden.
- * The portrait is monochrome; a small circle of full colour follows the cursor.
- * Mouse and scroll move the layers by slightly different amounts (parallax).
- */
+const delay = (s: number) => ({ ["--d" as string]: `${s}s` });
+
+/** Intro: a portrait card beside a spoken-style greeting, then actions. */
 export default function Hero() {
   const t = useT();
-  const ref = useRef<HTMLElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty("--sy", String(Math.min(window.scrollY, window.innerHeight)));
-      });
-    };
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", String(((e.clientX - r.left) / r.width - 0.5) * 2));
-      el.style.setProperty("--my", String(((e.clientY - r.top) / r.height - 0.5) * 2));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    el.addEventListener("pointermove", onMove);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      el.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  // Position of the colour spotlight inside the portrait box
-  const onPortraitMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
-    const box = portraitRef.current;
-    if (!box) return;
-    const r = box.getBoundingClientRect();
-    box.style.setProperty("--px", `${e.clientX - r.left}px`);
-    box.style.setProperty("--py", `${e.clientY - r.top}px`);
-  };
+  const link = "link text-sm";
 
   return (
-    <section
-      id="home"
-      ref={ref}
-      className="relative isolate overflow-hidden"
-      style={{ ["--mx" as string]: 0, ["--my" as string]: 0, ["--sy" as string]: 0 }}
-    >
-      <div className="relative mx-auto flex min-h-[100svh] max-w-[88rem] flex-col px-6 pt-24 md:px-10 md:pt-28">
-        {/* Disc behind everything (same box as the portrait, so it stays behind the head) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 z-0 hidden aspect-[1200/1165] lg:-right-[2vw] lg:block lg:w-[min(51%,100svh)]"
-        >
-          <div className="absolute left-1/2 top-[33%] aspect-square w-[64%] -translate-x-1/2 -translate-y-1/2">
-            <div className="fade-up h-full w-full" style={{ ["--d" as string]: "0.2s" }}>
-              <div
-                className="h-full w-full rounded-full bg-[#E7DFD0]"
-                style={{
-                  transform:
-                    "translate3d(calc(var(--mx) * -14px), calc(var(--sy) * 0.04px + var(--my) * -8px), 0)",
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Top line */}
-        <div
-          className="fade-up relative z-20 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center"
-          style={{ ["--d" as string]: "0.1s" }}
-        >
-          <p className="eyebrow">{t(HERO.eyebrow)}</p>
-          <p className="eyebrow hidden items-center gap-3 sm:flex">
-            <span className="flex items-center gap-2 text-ink">
-              <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />
-              {t(HERO.open)}
-            </span>
-            <span aria-hidden="true">·</span>
-            {t(HERO.location)}
-          </p>
-        </div>
-
-        {/* The name */}
-        <h1
-          className="relative z-0 mt-8 text-center font-serif lg:text-left text-[clamp(4.4rem,21vw,7.5rem)] leading-[0.86] tracking-[-0.025em] sm:text-[clamp(5rem,17vw,12rem)] lg:text-[clamp(7rem,min(15.2vw,27svh,13.7rem),22rem)]"
-          style={{
-            transform:
-              "translate3d(calc(var(--mx) * -8px), calc(var(--sy) * -0.05px + var(--my) * -4px), 0)",
-          }}
-        >
-          <span className="name-line">
-            <span style={{ ["--d" as string]: "0.15s" }}>Yassine</span>
-          </span>
-          <span className="name-line">
-            <span style={{ ["--d" as string]: "0.28s" }}>
-              <em className="not-italic text-ink">El</em>{" "}
-              <em className="text-accent">Mourabit</em>
-            </span>
-          </span>
-        </h1>
-
-        {/* Portrait cut-out */}
-        <div
-          className="fade-up pointer-events-none relative z-10 mt-2 ml-auto w-[88%] sm:-mt-[1vw] sm:w-[70%] lg:pointer-events-auto lg:absolute lg:bottom-0 lg:-right-[2vw] lg:mt-0 lg:w-[min(51%,100svh)]"
-          style={{ ["--d" as string]: "0.45s" }}
-        >
-          <div
-            ref={portraitRef}
-            onPointerMove={onPortraitMove}
-            className="portrait-grain group max-lg:[-webkit-mask-image:linear-gradient(to_bottom,#000_80%,transparent)] max-lg:[mask-image:linear-gradient(to_bottom,#000_80%,transparent)] min-[1560px]:[-webkit-mask-image:linear-gradient(to_right,#000_80%,transparent_99%)] min-[1560px]:[mask-image:linear-gradient(to_right,#000_80%,transparent_99%)]"
-            style={{
-              transform:
-                "translate3d(calc(var(--mx) * 10px), calc(var(--sy) * 0.1px + var(--my) * 6px), 0)",
-              willChange: "transform",
-            }}
-          >
-            {/* Monochrome base */}
+    <section id="home" className="px-6 pb-20 pt-24 md:px-10 md:pb-28 md:pt-40">
+      <div className="mx-auto grid max-w-6xl items-start gap-6 md:grid-cols-[minmax(0,19rem)_1fr] md:items-center md:gap-16">
+        {/* Portrait card: full colour on a warm backdrop */}
+        <div className="fade-up relative mx-auto w-52 sm:w-72 md:w-full" style={delay(0.1)}>
+          {/* Offset block behind the card for depth */}
+          <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] bg-accent/15" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_50%_32%,#F6F0E4_0%,#E7DCC7_55%,#D3C3A6_100%)] shadow-[0_30px_60px_-25px_rgba(20,18,15,0.45)] ring-1 ring-ink/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/portrait.webp"
@@ -140,68 +27,55 @@ export default function Hero() {
               height={1165}
               fetchPriority="high"
               decoding="async"
-              className="block h-auto w-full select-none grayscale-[0.95] contrast-[1.06] sepia-[0.12]"
-            />
-            {/* Colour layer, revealed only inside a circle around the cursor */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/portrait.webp"
-              alt=""
-              aria-hidden="true"
-              width={1200}
-              height={1165}
-              decoding="async"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full select-none opacity-0 transition-opacity duration-500 [@media(hover:hover)]:block [@media(hover:hover)]:group-hover:opacity-100"
-              style={{
-                WebkitMaskImage:
-                  "radial-gradient(circle 130px at var(--px, 50%) var(--py, 40%), #000 40%, transparent 100%)",
-                maskImage:
-                  "radial-gradient(circle 130px at var(--px, 50%) var(--py, 40%), #000 40%, transparent 100%)",
-              }}
+              className="absolute bottom-0 left-1/2 h-[93%] w-auto max-w-none -translate-x-1/2 select-none contrast-[1.03] saturate-[1.04]"
             />
           </div>
         </div>
 
-        {/* Intro and links */}
-        <div
-          className="fade-up relative z-20 mx-auto mt-8 max-w-md pb-10 text-center lg:mx-0 lg:ml-[4%] lg:mt-auto lg:max-w-[44%] lg:pb-12 lg:pt-8"
-          style={{ ["--d" as string]: "0.6s" }}
-        >
-          <p className="text-base leading-relaxed text-ink/80 md:text-[17px]">{t(HERO.intro)}</p>
-
-          <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-            <span>{t(HERO.focusLabel)}</span>
-            <span aria-hidden="true">—</span>
-            {HERO.focus.map((f, i) => (
-              <span key={f}>
-                {f}
-                {i < HERO.focus.length - 1 && <span aria-hidden="true"> ·</span>}
-              </span>
-            ))}
+        <div className="min-w-0 text-center md:text-left">
+          <p className="eyebrow fade-up" style={delay(0.15)}>
+            {t(HERO.eyebrow)}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-            <Magnetic>
-              <a href="#projects" className="pill bg-ink text-paper hover:bg-accent">
-                {t(HERO.explore)} <span aria-hidden="true">↓</span>
-              </a>
-            </Magnetic>
+          <h1
+            className="fade-up mt-4 text-balance font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1.05]"
+            style={delay(0.22)}
+          >
+            {t(HERO.greeting)} <em className="text-accent">{SITE.shortName}</em>.
+          </h1>
+
+          <p
+            className="fade-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/75 md:mx-0 md:text-xl"
+            style={delay(0.32)}
+          >
+            {t(HERO.intro)}
+          </p>
+
+          <div className="fade-up mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start" style={delay(0.42)}>
+            <a href="#projects" className="pill bg-ink text-paper hover:bg-accent">
+              {t(HERO.explore)} <span aria-hidden="true">↓</span>
+            </a>
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card px-5 py-2.5 text-sm">
+              <span aria-hidden="true" className="pulse-dot h-2 w-2 rounded-full bg-accent" />
+              {t(HERO.open)}
+            </p>
+          </div>
+
+          <div className="fade-up mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:justify-start" style={delay(0.5)}>
             {SITE.resumeUrl && (
-              <a href={SITE.resumeUrl} download className="link text-sm">
+              <a href={SITE.resumeUrl} download className={link}>
                 {t(RESUME_LABEL)} ↓
               </a>
             )}
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className={link}>
               GitHub ↗<span className="sr-only"> {t(UI_LABELS.newTab)}</span>
             </a>
             {SITE.linkedinUrl && (
-              <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
+              <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" className={link}>
                 LinkedIn ↗<span className="sr-only"> {t(UI_LABELS.newTab)}</span>
               </a>
             )}
-            <a href={`mailto:${SITE.email}`} className="link text-sm">
+            <a href={`mailto:${SITE.email}`} className={link}>
               {t(UI_LABELS.email)}
             </a>
           </div>

@@ -83,7 +83,7 @@ export default function Projects() {
         <Reveal>
           <p className="eyebrow !text-sand text-center">01 — {t(PROJECTS_UI.label)}</p>
         </Reveal>
-        <h2 className="mx-auto mt-6 max-w-5xl text-center font-serif text-[clamp(3rem,8vw,8rem)] leading-[0.93] tracking-[-0.02em]">
+        <h2 className="mx-auto mt-6 max-w-5xl text-center font-display text-[clamp(2.4rem,5.6vw,5rem)] leading-[1.05]">
           <RevealHeading>
             {t(PROJECTS_UI.title.pre)}
             <em className="text-glow">{t(PROJECTS_UI.title.em)}</em>
@@ -230,12 +230,12 @@ function ProjectPanel({
             </span>
           </div>
 
-          <h3 className="mt-5 font-serif text-[clamp(2.8rem,5vw,5rem)] leading-[1] tracking-[-0.015em]">
+          <h3 className="mt-5 font-display text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]">
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block transition-[font-style] group-hover:italic"
+              className="inline-block "
             >
               {nameHead}
               <span className="whitespace-nowrap">

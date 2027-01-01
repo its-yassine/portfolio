@@ -16,6 +16,8 @@ export const NAV_LINKS: { id: string; label: Text }[] = [
 export const UI_LABELS = {
   menu: { en: "Menu", de: "Menü" } as Text,
   close: { en: "Close", de: "Schließen" } as Text,
+  openMenu: { en: "Open navigation menu", de: "Navigationsmenü öffnen" } as Text,
+  closeMenu: { en: "Close navigation menu", de: "Navigationsmenü schließen" } as Text,
   email: { en: "Email", de: "E-Mail" } as Text,
   newTab: { en: "(opens in a new tab)", de: "(öffnet in neuem Tab)" } as Text,
 };
@@ -23,6 +25,7 @@ export const UI_LABELS = {
 // Hero
 
 export const HERO = {
+  greeting: { en: "Hi, I’m", de: "Hallo, ich bin" } as Text,
   eyebrow: {
     en: "Ausbildung applicant · Application development",
     de: "Ausbildungsbewerber · Anwendungsentwicklung",
@@ -33,8 +36,8 @@ export const HERO = {
     de: "Casablanca → Deutschland",
   } as Text,
   intro: {
-    en: "I studied marketing and commerce, and now I am learning to program. I practise with small projects. My goal is an Ausbildung as a Fachinformatiker für Anwendungsentwicklung in Germany.",
-    de: "Ich habe Marketing und Handel studiert und lerne jetzt Programmieren. Dabei übe ich mit kleinen Projekten. Mein Ziel ist eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
+    en: "I am learning to program. I practise with small projects. My goal is an Ausbildung as a Fachinformatiker für Anwendungsentwicklung in Germany.",
+    de: "Ich lerne Programmieren. Dabei übe ich mit kleinen Projekten. Mein Ziel ist eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
   } as Text,
   focusLabel: { en: "Learning", de: "Ich lerne" } as Text,
   focus: ["Python", "SQL", "Git"],
@@ -166,14 +169,14 @@ export const ABOUT = {
     de: { pre: "Ich stehe ", em: "am Anfang ", post: "und möchte diesen Beruf richtig lernen." },
   },
   body: {
-    en: "After my bachelor's degree in Marketing and Commerce, I started learning to program with online courses and small projects. I enjoy turning an idea into something that works. In an Ausbildung I want to build solid basics and learn from experienced colleagues.",
-    de: "Nach meinem Bachelorabschluss in Marketing und Handel habe ich angefangen, mit Online-Kursen und kleinen Projekten Programmieren zu lernen. Es macht mir Freude, aus einer Idee etwas zu machen, das funktioniert. In einer Ausbildung möchte ich solide Grundlagen aufbauen und von erfahrenen Kolleginnen und Kollegen lernen.",
+    en: "I started learning to program with online courses and small projects. I enjoy turning an idea into something that works. In an Ausbildung I want to build solid basics and learn from experienced colleagues. I also hold a bachelor's degree in Marketing and Commerce.",
+    de: "Ich habe angefangen, mit Online-Kursen und kleinen Projekten Programmieren zu lernen. Es macht mir Freude, aus einer Idee etwas zu machen, das funktioniert. In einer Ausbildung möchte ich solide Grundlagen aufbauen und von erfahrenen Kolleginnen und Kollegen lernen. Außerdem habe ich einen Bachelorabschluss in Marketing und Handel.",
   } as Text,
   goalLabel: { en: "Goal", de: "Ziel" } as Text,
   goal: {
-    en: "Ausbildung as a Fachinformatiker für Anwendungsentwicklung in Germany.",
-    de: "Ausbildung zum Fachinformatiker für Anwendungsentwicklung in Deutschland.",
-  } as Text,
+    en: { pre: "Ausbildung as a ", em: "Fachinformatiker für Anwendungsentwicklung", post: " in Germany." },
+    de: { pre: "Ausbildung zum ", em: "Fachinformatiker für Anwendungsentwicklung", post: " in Deutschland." },
+  },
 };
 
 // Skills

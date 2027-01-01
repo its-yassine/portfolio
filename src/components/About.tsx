@@ -27,7 +27,7 @@ export default function About() {
 
         {/* The statement fills in while you scroll */}
         <ScrollText
-          className="mx-auto mt-10 max-w-6xl text-center font-serif text-[clamp(2.1rem,5.2vw,5.4rem)] leading-[1.05] tracking-[-0.015em]"
+          className="mx-auto mt-10 max-w-6xl text-center font-display text-[clamp(1.8rem,3.8vw,3.5rem)] leading-[1.18]"
           parts={parts}
         />
 
@@ -35,11 +35,15 @@ export default function About() {
           <Reveal>
             <p className="text-base leading-relaxed text-ink/80 md:text-lg">{t(ABOUT.body)}</p>
 
-            {/* Left-aligned inside the card, the card itself is centred */}
-            <div className="mt-12 border-l-4 border-accent bg-card p-6 text-left shadow-[0_1px_0_rgba(20,18,15,0.04)] md:p-9">
-              <p className="eyebrow text-accent">{t(ABOUT.goalLabel)}</p>
-              <p className="mt-4 font-serif text-[clamp(2rem,3.2vw,2.8rem)] leading-[1.1] tracking-[-0.01em] text-ink">
-                {t(ABOUT.goal)}
+            {/* The goal as a speech bubble */}
+            <div className="goal-bubble mt-14 px-5 py-9 md:-mx-12 md:px-10 md:py-12">
+              <p className="font-mono text-base font-semibold uppercase tracking-[0.16em] text-sand md:text-lg">
+                {t(ABOUT.goalLabel)}
+              </p>
+              <p className="mt-4 font-display text-[clamp(1.15rem,5.4vw,2.25rem)] leading-[1.3] text-paper">
+                {ABOUT.goal[lang].pre}
+                <span className="goal-mark">{ABOUT.goal[lang].em}</span>
+                {ABOUT.goal[lang].post}
               </p>
             </div>
           </Reveal>
