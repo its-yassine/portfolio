@@ -167,8 +167,8 @@ export const ABOUT = {
     de: { pre: "Ich stehe ", em: "am Anfang ", post: "und möchte diesen Beruf richtig lernen." },
   },
   body: {
-    en: "I started learning to program with online courses and small projects. I enjoy turning an idea into something that works. In an Ausbildung I want to build solid basics and learn from experienced colleagues.",
-    de: "Ich habe angefangen, mit Online-Kursen und kleinen Projekten Programmieren zu lernen. Es macht mir Freude, aus einer Idee etwas zu machen, das funktioniert. In einer Ausbildung möchte ich solide Grundlagen aufbauen und von erfahrenen Kolleginnen und Kollegen lernen.",
+    en: "I started learning to program with online courses and small projects. I enjoy turning an idea into something that works. In an Ausbildung I want to build solid basics and learn from experienced colleagues. I also hold a bachelor's degree in Marketing and Commerce.",
+    de: "Ich habe angefangen, mit Online-Kursen und kleinen Projekten Programmieren zu lernen. Es macht mir Freude, aus einer Idee etwas zu machen, das funktioniert. In einer Ausbildung möchte ich solide Grundlagen aufbauen und von erfahrenen Kolleginnen und Kollegen lernen. Außerdem habe ich einen Bachelorabschluss in Marketing und Handel.",
   } as Text,
   goalLabel: { en: "Goal", de: "Ziel" } as Text,
   goal: {
