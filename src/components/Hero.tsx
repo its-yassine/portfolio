@@ -12,10 +12,10 @@ export default function Hero() {
   const link = "link text-sm";
 
   return (
-    <section id="home" className="px-6 pb-20 pt-28 md:px-10 md:pb-28 md:pt-40">
-      <div className="mx-auto grid max-w-6xl items-start gap-8 md:grid-cols-[minmax(0,19rem)_1fr] md:items-center md:gap-16">
+    <section id="home" className="px-6 pb-20 pt-24 md:px-10 md:pb-28 md:pt-40">
+      <div className="mx-auto grid max-w-6xl items-start gap-6 md:grid-cols-[minmax(0,19rem)_1fr] md:items-center md:gap-16">
         {/* Portrait card: full colour on a warm backdrop */}
-        <div className="fade-up relative mx-auto w-60 sm:w-72 md:w-full" style={delay(0.1)}>
+        <div className="fade-up relative mx-auto w-52 sm:w-72 md:w-full" style={delay(0.1)}>
           {/* Offset block behind the card for depth */}
           <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] bg-accent/15" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_50%_32%,#F6F0E4_0%,#E7DCC7_55%,#D3C3A6_100%)] shadow-[0_30px_60px_-25px_rgba(20,18,15,0.45)] ring-1 ring-ink/10">
