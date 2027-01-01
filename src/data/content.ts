@@ -200,14 +200,17 @@ export const SKILLS = {
 // Courses & Certifications
 
 /**
- * Courses. To add one, copy a block in COURSES below.
- * Required: title, institution. Optional: date (e.g. "March 2025"),
- * url (certificate link) and image (e.g. "/courses/python.png", file in public/courses/).
+ * Courses, shown as a horizontal card rail. To add one, append a block to
+ * COURSES below; the rail, counter and progress bar adjust on their own.
+ * Required: title, institution. Optional: provider (short label for the card pill,
+ * defaults to institution), date (e.g. "March 2025"), url (certificate link) and
+ * image (e.g. "/courses/python.png", file in public/courses/).
  * Optional fields only appear on the site when they are set.
  */
 export type Course = {
   title: string;
   institution: string;
+  provider?: string;
   date?: string;
   url?: string;
   image?: string;
@@ -217,21 +220,25 @@ export const COURSES: Course[] = [
   {
     title: "Python for Everybody Specialization",
     institution: "University of Michigan · Coursera",
+    provider: "Univ. of Michigan · Coursera",
     url: "https://coursera.org/share/6164c8165fa451d668ff55f07ae13f9d",
   },
   {
     title: "Introduction to Git and GitHub",
     institution: "Google · Coursera",
+    provider: "Google · Coursera",
     url: "https://coursera.org/share/49795d32d41660ba3263715a314ecb3c",
   },
-   {
+  {
     title: "SQL for Data Science",
     institution: "University of California, Davis · Coursera",
+    provider: "UC Davis · Coursera",
     url: "https://coursera.org/share/8ef6ca08dd8feb3dd29fab96c2f1870a",
   },
   {
     title: "Hands-on Introduction to Linux Commands and Shell Scripting",
     institution: "IBM · Coursera",
+    provider: "IBM · Coursera",
     url: "https://coursera.org/share/c32ced7b0a2de3fd5ffe1a6c6774820e",
   },
 ];
@@ -243,6 +250,9 @@ export const COURSES_UI = {
   verify: { en: "Verify credential", de: "Zertifikat prüfen" } as Text,
   certificate: { en: "Certificate", de: "Zertifikat" } as Text,
   show: { en: "Show certificate", de: "Zertifikat anzeigen" } as Text,
+  rail: { en: "Courses and certifications", de: "Kurse und Zertifikate" } as Text,
+  prev: { en: "Previous course", de: "Vorheriger Kurs" } as Text,
+  next: { en: "Next course", de: "Nächster Kurs" } as Text,
   note: {
     en: "Completed on Coursera. More to come.",
     de: "Abgeschlossen auf Coursera. Weitere folgen.",
