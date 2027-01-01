@@ -67,7 +67,7 @@ function CourseRow({ course, number, delay }: { course: Course; number: string; 
               href={course.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="col-start-2 inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full border border-current px-5 py-2.5 text-sm transition-colors duration-300 after:absolute after:inset-0 focus-visible:outline-glow group-focus-within:border-paper group-focus-within:bg-paper group-focus-within:text-ink group-hover:border-paper group-hover:bg-paper group-hover:text-ink md:col-start-3"
+              className="col-start-2 inline-flex min-h-11 w-fit items-center gap-2 whitespace-nowrap rounded-full border border-current px-5 py-2.5 text-sm transition-colors duration-300 after:absolute after:inset-0 focus-visible:outline-glow group-focus-within:border-paper group-focus-within:bg-paper group-focus-within:text-ink group-hover:border-paper group-hover:bg-paper group-hover:text-ink md:col-start-3"
             >
               {t(COURSES_UI.verify)}
               <span aria-hidden="true" className="nudge">

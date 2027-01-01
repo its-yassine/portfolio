@@ -56,7 +56,7 @@ export default function Contact() {
             <button
               type="button"
               onClick={copyEmail}
-              className="rounded-full border border-nightline px-4 py-1.5 text-sm transition-colors hover:border-paper"
+              className="min-h-11 rounded-full border border-nightline px-4 py-2 text-sm transition-colors hover:border-paper"
             >
               {copied ? t(CONTACT.copied) : t(CONTACT.copy)}
             </button>
