@@ -37,7 +37,9 @@ export default function About() {
 
             {/* The goal as a speech bubble */}
             <div className="goal-bubble mt-14 px-5 py-9 md:-mx-12 md:px-10 md:py-12">
-              <p className="eyebrow text-sand">{t(ABOUT.goalLabel)}</p>
+              <p className="font-mono text-base font-semibold uppercase tracking-[0.16em] text-sand md:text-lg">
+                {t(ABOUT.goalLabel)}
+              </p>
               <p className="mt-4 font-display text-[clamp(1.15rem,5.4vw,2.25rem)] leading-[1.3] text-paper">
                 {ABOUT.goal[lang].pre}
                 <span className="goal-mark">{ABOUT.goal[lang].em}</span>
