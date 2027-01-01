@@ -128,7 +128,8 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="-mr-2 p-2 text-sm md:hidden"
+            className="-mr-2 inline-flex min-h-11 min-w-11 items-center justify-center p-2 text-sm md:hidden"
+            aria-label={t(open ? UI_LABELS.closeMenu : UI_LABELS.openMenu)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}

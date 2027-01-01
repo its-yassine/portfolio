@@ -16,6 +16,8 @@ export const NAV_LINKS: { id: string; label: Text }[] = [
 export const UI_LABELS = {
   menu: { en: "Menu", de: "Menü" } as Text,
   close: { en: "Close", de: "Schließen" } as Text,
+  openMenu: { en: "Open navigation menu", de: "Navigationsmenü öffnen" } as Text,
+  closeMenu: { en: "Close navigation menu", de: "Navigationsmenü schließen" } as Text,
   email: { en: "Email", de: "E-Mail" } as Text,
   newTab: { en: "(opens in a new tab)", de: "(öffnet in neuem Tab)" } as Text,
 };
