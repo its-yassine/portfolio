@@ -122,7 +122,7 @@ export const PROJECTS: Project[] = [
       { en: "Export as a printable file", de: "Export als druckbare Datei" },
     ],
     stack: ["Python", "Streamlit", "HTML/CSS"],
-    liveUrl: "https://german-invoice-generator.streamlit.app/",
+    liveUrl: "https://github-repository-explorer-chi.vercel.app",
     github: "https://github.com/its-yassine/German-Invoice-Generator",
     mockup: "invoice",
   },
