@@ -19,8 +19,8 @@ export default function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             {SITE.resumeUrl && (
-              <a href={SITE.resumeUrl} download className="inline-flex min-h-11 items-center px-2 underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-paper hover:decoration-paper">
-                {t(RESUME_LABEL)}
+              <a href={SITE.resumeUrl} download className="pill bg-paper text-ink hover:bg-glow">
+                {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
               </a>
             )}
             <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub ${t(UI_LABELS.newTab)}`} title="GitHub" className="group inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-nightline text-paper transition-colors hover:border-glow hover:bg-glow hover:text-ink">

@@ -64,8 +64,12 @@ export default function Hero() {
 
           <div className="fade-up mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start" style={delay(0.5)}>
             {SITE.resumeUrl && (
-              <a href={SITE.resumeUrl} download className="link text-sm">
-                {t(RESUME_LABEL)}
+              <a
+                href={SITE.resumeUrl}
+                download
+                className="inline-flex min-h-11 items-center gap-1 rounded-full bg-paper px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-glow"
+              >
+                {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
               </a>
             )}
             <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub ${t(UI_LABELS.newTab)}`} title="GitHub" className={iconButton}>

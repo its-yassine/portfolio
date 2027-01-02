@@ -114,11 +114,7 @@ export default function Navbar() {
             <a
               href={SITE.resumeUrl}
               download
-              className={`hidden rounded-full border px-4 py-1.5 text-sm transition-colors md:inline-block ${
-                dark && !open
-                  ? "border-paper hover:bg-paper hover:text-ink"
-                  : "border-ink hover:bg-ink hover:text-paper"
-              }`}
+              className="pill hidden bg-paper text-ink hover:bg-glow md:inline-flex"
             >
               {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
             </a>
@@ -164,9 +160,9 @@ export default function Navbar() {
                 href={SITE.resumeUrl}
                 download
                 onClick={() => setOpen(false)}
-                className="block py-4 font-display text-3xl"
+                className="pill my-4 bg-paper text-ink hover:bg-glow"
               >
-                {t(RESUME_LABEL)} ↓
+                {t(RESUME_LABEL)} <span aria-hidden="true">↓</span>
               </a>
             </li>
           )}
