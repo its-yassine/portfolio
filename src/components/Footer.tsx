@@ -17,12 +17,6 @@ export default function Footer() {
             <span suppressHydrationWarning>{new Date().getFullYear()}</span> {SITE.name} ·{" "}
             {t(FOOTER.tagline)}
           </p>
-          <a
-            href="#home"
-            className="inline-flex min-h-11 w-fit items-center underline decoration-sand/50 underline-offset-[5px] transition-colors hover:text-paper hover:decoration-paper"
-          >
-            {t(FOOTER.top)} ↑
-          </a>
         </div>
 
         {/* Oversized decorative wordmark with breathing room below the glyphs. */}
