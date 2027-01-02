@@ -64,12 +64,8 @@ export default function Hero() {
 
           <div className="fade-up mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start" style={delay(0.5)}>
             {SITE.resumeUrl && (
-              <a href={SITE.resumeUrl} download aria-label={t(RESUME_LABEL)} title={t(RESUME_LABEL)} className={iconButton}>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M7 3.75h7l4 4v12.5H7z" />
-                  <path d="M14 3.75v4h4M10 13h5M10 16.5h5" />
-                </svg>
-                <span className={tooltip}>{t(RESUME_LABEL)}</span>
+              <a href={SITE.resumeUrl} download className="link text-sm">
+                {t(RESUME_LABEL)}
               </a>
             )}
             <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub ${t(UI_LABELS.newTab)}`} title="GitHub" className={iconButton}>
@@ -79,8 +75,11 @@ export default function Hero() {
               <span className={tooltip}>GitHub</span>
             </a>
             {SITE.linkedinUrl && (
-              <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
-                LinkedIn ↗<span className="sr-only"> {t(UI_LABELS.newTab)}</span>
+              <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn ${t(UI_LABELS.newTab)}`} title="LinkedIn" className={iconButton}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+                  <path d="M5.2 3.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM3.8 8.2h2.9v12.3H3.8zM9 8.2h2.8v1.7h.04a3.1 3.1 0 0 1 2.8-1.9c3 0 3.6 2 3.6 4.6v7.9h-2.9v-7c0-1.7 0-3.2-1.9-3.2s-2.2 1.5-2.2 3.1v7.1H9z" />
+                </svg>
+                <span className={tooltip}>LinkedIn</span>
               </a>
             )}
             <a href={`mailto:${SITE.email}`} aria-label={t(UI_LABELS.email)} title={t(UI_LABELS.email)} className={iconButton}>

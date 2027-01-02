@@ -81,7 +81,7 @@ export const PROJECTS_UI = {
   launch: { en: "Live Demo", de: "Live-Demo" } as Text,
   liveApi: { en: "Live API", de: "Live-API" } as Text,
   docsApi: { en: "Open API docs", de: "API-Doku öffnen" } as Text,
-  source: { en: "Code", de: "Quellcode" } as Text,
+  source: { en: "Source Code", de: "Quellcode" } as Text,
   cursor: { en: "Open app ↗", de: "App öffnen ↗" } as Text,
   live: { en: "Live app", de: "Live-App" } as Text,
   newTab: { en: "(opens in a new tab)", de: "(öffnet in neuem Tab)" } as Text,
